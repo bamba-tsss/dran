@@ -11,16 +11,18 @@ import type { AppState } from './useApp';
 import { Art, Btn, Row, Title, Top, c, font, s } from './ui';
 import { hush, useReader } from './voice';
 
-type Props = { app: AppState; t: T; story: Story; mode: 'listen' | 'read'; label?: string; done: (e: Omit<Entry, 'at'>) => void; close: () => void; test?: boolean };
+type Props = { app: AppState; t: T; story: Story; mode: 'listen' | 'read'; label?: string; done: (e: Omit<Entry, 'at'>) => void; close: () => void; test?: boolean; again?: boolean;
+  /** Called with a simpler version of the same text, when there was not one already. */
+  easier?: (x: Story) => void };
 
 type Stage = 'listen' | 'ask' | 'text' | 'pick';
 type Place = { stage: Stage; ask: number; picked: number | null; right: number; help: number; secs: number; readSecs: number; line: number; heard: boolean; y: number; result: Omit<Entry, 'at'> | null };
 
-/** Listening: hear it, answer, then read along. Reading: read it, answer. */
-export function Understand({ app, t, story, mode, label, done, close, test }: Props) {
+/** Listening: hear it, answer, then read along. Reading: read it, answer. `again`: only the text, once more, nothing is counted. */
+export function Understand({ app, t, story, mode, label, done, close, test, again, easier }: Props) {
   const { width } = useWindowDimensions();
-  const { before, now } = usePlace<Place>(app, placeOf('text', story.title));
-  const [stage, setStage] = useState<Stage>(before?.stage ?? (mode === 'listen' ? 'listen' : 'text'));
+  const { before, now } = usePlace<Place>(app, placeOf(again ? 'again' : 'text', story.easier ? `${story.title} *` : story.title));
+  const [stage, setStage] = useState<Stage>(before?.stage ?? (mode === 'listen' && !again ? 'listen' : 'text'));
   const [ask, setAsk] = useState(before?.ask ?? 0);
   const [picked, setPicked] = useState<number | null>(before?.picked ?? null);
   const [right, setRight] = useState(before?.right ?? 0);
@@ -39,17 +41,43 @@ export function Understand({ app, t, story, mode, label, done, close, test }: Pr
   const second = story.lines.find((l) => l.who && l.who !== story.lines.find((x) => x.who)?.who)?.who;
   const parts = useMemo(() => story.lines.flatMap((l, i) => sentences(l.text).map((text) => ({ text, line: i, second: !!second && l.who === second }))), [story, second]);
   const reader = useReader(parts, before);
+  const [making, setMaking] = useState<'' | 'now' | 'failed'>('');
+  const wish = useRef(0);
+  const stopMaking = () => { wish.current++; setMaking(''); };
+  const makeEasier = async () => {
+    const mine = ++wish.current;
+    reader.pause();
+    setProblem('');
+    setMaking('now');
+    try {
+      const x = await app.easier(story);
+      if (mine !== wish.current) return;
+      over.current = true;
+      easier!({ ...x, easier: true });
+    } catch (e) {
+      if (mine !== wish.current) return;
+      setProblem(e instanceof Error ? e.message : String(e));
+      setMaking('failed');
+    }
+  };
+  useEffect(() => () => { wish.current++; }, []);
   const closeWord = () => { asked.current++; setWord(null); };
-  useBack(word ? closeWord : close);
+  // One step back, never out of the exercise: a question leads back to the text or the listening it is about.
+  const goBack = () => {
+    if (mode === 'listen') return setStage('listen');
+    readFrom.current = Date.now() - readSecs.current * 1000;
+    setStage('text');
+  };
+  useBack(making ? stopMaking : word ? closeWord : stage === 'ask' ? goBack : close);
   useEffect(() => hush, []);
 
   const total = countWords(story.lines.map((l) => l.text).join(' '));
-  const top = <Top left={t.end} onLeft={close} right={label} />;
+  const top = <Top left={again ? t.back : t.end} onLeft={close} right={label} />;
   const voice = <Btn big label={reader.at !== null ? t.pause : reader.heard ? t.hearAgain : t.hear} onPress={() => (reader.at !== null ? reader.pause() : reader.play())} />;
   const mute = reader.failed ? <Text style={[s.bad, s.mid]}>{t.noVoice}</Text> : null;
   const result = useRef<Omit<Entry, 'at'> | null>(before?.result ?? null);
   const since = (from: number) => Math.round((Date.now() - from) / 1000);
-  const fresh = () => stage === (mode === 'listen' ? 'listen' : 'text') && y.current < 40 && !reader.where().line && !reader.heard;
+  const fresh = () => stage === (mode === 'listen' && !again ? 'listen' : 'text') && y.current < 40 && !reader.where().line && !reader.heard;
   now.current = () => (over.current || fresh() ? null : {
     stage, right, help: help.current, secs: since(began.current), readSecs: stage === 'text' ? since(readFrom.current) : readSecs.current, y: stage === 'text' ? y.current : 0, result: result.current, ...reader.where(),
     // An answer already given stays given, or it could be counted twice.
@@ -63,11 +91,25 @@ export function Understand({ app, t, story, mode, label, done, close, test }: Pr
     setStage('pick');
   };
   const measured = (): Omit<Entry, 'at'> => ({
-    kind: mode, right, of: story.questions.length, help: help.current, test,
+    kind: mode, right, of: story.questions.length, help: help.current, test, easier: story.easier,
     // Half an hour with the screen left open is not half an hour of training.
     secs: Math.min(1800, Math.round((Date.now() - began.current) / 1000)),
     wpm: mode === 'read' ? perMinute(total, readSecs.current) : undefined,
   });
+
+  if (making) {
+    return (
+      <>
+        <Top left={t.back} onLeft={stopMaking} />
+        <Page color={c.sky} foot={making === 'failed' ? <Btn kind="main" big label={t.again} onPress={makeEasier} /> : undefined}>
+          <Art scene={making === 'failed' ? 'ask' : 'think'} low={making === 'now'} />
+          <Title max={40} width={width - 64}>{making === 'failed' ? t.easier : t.makingEasier}</Title>
+          {problem ? <Text style={[s.bad, s.mid]}>{problem}</Text> : null}
+        </Page>
+      </>
+    );
+  }
+  const lost = easier && !story.easier ? <Btn kind="quiet" label={t.easier} onPress={makeEasier} /> : null;
 
   // In the test the words come after the questions, so marking them changes no result.
   if (stage === 'pick') return <Pick app={app} t={t} story={story} done={() => end(result.current!)} close={close} />;
@@ -84,6 +126,7 @@ export function Understand({ app, t, story, mode, label, done, close, test }: Pr
           </View>
           {mute}
           {voice}
+          {lost}
         </Page>
       </>
     );
@@ -97,7 +140,7 @@ export function Understand({ app, t, story, mode, label, done, close, test }: Pr
     };
     return (
       <>
-        <Top left={t.end} onLeft={close} right={`${ask + 1} / ${story.questions.length}`} />
+        <Top left={mode === 'listen' ? t.backToHear : t.backToText} onLeft={goBack} right={`${ask + 1} / ${story.questions.length}`} />
         <Page id={`q${ask}`} color={c.sky} foot={<Btn kind="main" big label={last && mode === 'listen' && !test ? t.toText : t.next} disabled={picked === null} onPress={next} />}>
           <View style={{ flexGrow: 1, justifyContent: 'center' }}><Title max={38} width={width - 64}>{q.ask}</Title></View>
           {q.options.map((o, i) => (
@@ -124,7 +167,7 @@ export function Understand({ app, t, story, mode, label, done, close, test }: Pr
       if (mine === asked.current) setProblem(e instanceof Error ? e.message : String(e));
     }
   }
-  const reading = mode === 'read';
+  const reading = mode === 'read' && !again;
   return (
     <>
       {top}
@@ -140,8 +183,9 @@ export function Understand({ app, t, story, mode, label, done, close, test }: Pr
               </Row>
             </View>
           ) : null}
-          <Btn kind="main" big label={reading ? t.finished : t.next} onPress={() => {
+          <Btn kind="main" big label={again ? t.back : reading ? t.finished : t.next} onPress={() => {
             hush();
+            if (again) return close();
             if (!reading) return finish();
             readSecs.current = Math.round((Date.now() - readFrom.current) / 1000);
             setWord(null);
@@ -164,6 +208,7 @@ export function Understand({ app, t, story, mode, label, done, close, test }: Pr
           </View>
         ))}
         {reading ? null : <>{mute}{voice}</>}
+        {lost}
       </Page>
     </>
   );

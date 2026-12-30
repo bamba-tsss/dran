@@ -9,7 +9,7 @@ A strict, calm trainer for people stuck in the middle of German. Du bist dran: i
 ## How it talks
 
 1. Say what to do or what happened. One or two short sentences, facts first.
-2. German first, at B1 level or below. Portuguese is one tap away.
+2. German first: the app's own words at B1 or below, the exercises at the person's level per skill. Portuguese is one tap away.
 3. No praise for showing up. "Der Tag zählt." is enough.
 4. No guilt, no begging, no countdown to losing something.
 5. No grammar talk and no reasons why. Show a sentence instead.
@@ -39,7 +39,7 @@ One topic a week, chosen from three suggestions or typed in. Five units, one a d
 | Ink | #1F1C1A | Text, the one big button |
 | Soft ink | #645D57 | Secondary text, on paper, empty or white |
 | White | #FFFFFF | Buttons, panels and inputs on a card |
-| Dark red | #9B1C2A | Error text, nothing else |
+| Dark red | #9B1C2A | Error text, and real mistakes in the person's German (crossed out). Never for a correct but unusual sentence |
 | Empty | #EFEAE1 | Weeks not won (with a pale print), plain parts |
 | Yellow | #FFD56B | Do this now |
 | Sky | #A2D2F4 | Questions, rest |

@@ -1,5 +1,6 @@
 // Asks Claude to complete captured words: what it means, its article and plural, sentences to meet it in.
 import { parse } from './claude.ts';
+import { talkAt } from './level.ts';
 import type { Info, Word } from './memory.ts';
 
 const obj = (properties: Record<string, unknown>) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
@@ -10,7 +11,7 @@ export const WORDS_SCHEMA = obj({
   words: list(obj({ id: str, found: { type: 'boolean' }, word: str, plural: str, german: str, portuguese: str, sentences: list(obj({ text: str, hit: str })) })),
 });
 
-export const WORDS_SYSTEM = `You prepare flash cards for a Brazilian adult whose German is at B1. They jot down German words and phrases they hear in daily life, often spelled by ear, sometimes with a note on where they heard them. If an entry has a sentence, the word was marked in it while reading: it is spelled correctly, use the meaning it has there, include the separated part if it belongs to a separable verb, and the note is the title of the text. Work out which word they most likely heard and complete it.
+export const wordsSystem = (step: number) => `You prepare flash cards for somebody learning German whose first language is Brazilian Portuguese. Their level is: ${talkAt(step)} They jot down German words and phrases they hear in daily life, often spelled by ear, sometimes with a note on where they heard them. If an entry has a sentence, the word was marked in it while reading: it is spelled correctly, use the meaning it has there, include the separated part if it belongs to a separable verb, and the note is the title of the text. Work out which word they most likely heard and complete it.
 
 For each entry, return its id and:
 - found: false if you cannot tell which German word or phrase was meant. Then leave the texts empty and the sentences list empty.
@@ -18,7 +19,7 @@ For each entry, return its id and:
 - plural: for nouns, the plural with article ("die Termine"). Otherwise empty.
 - german: what it means, in one short sentence of very simple German, without using the word itself.
 - portuguese: the natural Brazilian Portuguese translation of that meaning, in a few words.
-- sentences: 4 different sentences a native speaker would really say, in different everyday situations, 5 to 14 words each. Apart from the word itself, use only common words. Make the meaning guessable from the situation. If a place was noted, set the first sentence there. "hit" is the part of the sentence that is the word, copied exactly as it appears there; for separable verbs, copy the conjugated part.
+- sentences: 4 different sentences a native speaker would really say, in different everyday situations, 5 to 14 words each. Apart from the word itself, use only words that are easy on this level. Make the meaning guessable from the situation. If a place was noted, set the first sentence there. "hit" is the part of the sentence that is the word, copied exactly as it appears there; for separable verbs, copy the conjugated part.
 
 If a word has several meanings, use the one that fits the note, otherwise the most common. Never mention grammar.`;
 

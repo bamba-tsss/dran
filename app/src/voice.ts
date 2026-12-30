@@ -9,13 +9,17 @@ let other: Promise<string | undefined> | undefined;
 const secondVoice = () => (other ??= Speech.getAvailableVoicesAsync().then((all) => all.find((v) => v.identifier === SECOND)?.identifier, () => undefined));
 const pickVoice = () => (voice ??= Speech.getAvailableVoicesAsync().then((all) => all.find((v) => v.identifier === FAVOURITE)?.identifier, () => undefined));
 
+let rate = 0.95;
+/** How fast everything is read aloud. Follows how well the person understands by ear. */
+export const paceAs = (r: number) => { rate = r; };
+
 let run = 0;
 export function hush() { run++; Speech.stop(); }
 export async function say(text: string, failed?: () => void) {
   const mine = ++run;
   Speech.stop();
   const id = await pickVoice();
-  if (mine === run) Speech.speak(text, { language: 'de', voice: id, rate: 0.95, onError: failed });
+  if (mine === run) Speech.speak(text, { language: 'de', voice: id, rate, onError: failed });
 }
 
 /** One spoken word or phrase, recognised on the phone. Gives up to 3 guesses. */
@@ -67,7 +71,7 @@ export function useReader(lines: { text: string; second?: boolean }[], start?: {
       place.current = i;
       setAt(i);
       Speech.speak(lines[i].text, {
-        language: 'de', voice: lines[i].second ? two : one, rate: 0.95, pitch: lines[i].second && !two ? 0.8 : 1,
+        language: 'de', voice: lines[i].second ? two : one, rate, pitch: lines[i].second && !two ? 0.8 : 1,
         onDone: () => next(i + 1), onError: () => { if (mine === run) { setAt(null); setFailed(true); } },
       });
     };

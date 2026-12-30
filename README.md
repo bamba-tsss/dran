@@ -13,6 +13,9 @@ Dran is for people around B1 who understand a fair amount and still cannot say i
 you what to do now, and a day only counts when the work is done. There are no grammar lessons, no ads, no
 account and no server. You bring your own Claude key.
 
+It adapts. Listening, reading, speaking and writing each have their own level, worked out on the phone from
+your results and one tap after each exercise. Texts, voice speed, talks and tasks follow it, in small steps.
+
 ![Ten screens: today, choosing a topic, listening, questions, reading, talking, retelling, natural versions, weekly report](docs/screens.png)
 
 <sub>Screenshots come from a preview with made-up data.</sub>

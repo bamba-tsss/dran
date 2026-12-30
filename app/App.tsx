@@ -12,7 +12,7 @@ import { Test } from './src/Test';
 import { Today, type Go } from './src/Today';
 import { Topic } from './src/Topic';
 import { testDue } from './src/plan';
-import { Unit } from './src/Unit';
+import { Reread, Unit } from './src/Unit';
 import { weekOf } from './src/week';
 import { c, font, s } from './src/ui';
 import { useApp } from './src/useApp';
@@ -55,6 +55,7 @@ export default function App() {
               : page === 'settings' ? <SettingsTab app={app} t={t} close={leave} />
               : page === 'topic' ? <Topic app={app} t={t} close={leave} />
               : page === 'unit' ? <Unit app={app} t={t} close={leave} />
+              : page === 'reread' ? <Reread app={app} t={t} close={leave} />
               : page === 'test' ? <Test app={app} t={t} again={again} close={leave} />
               : page === 'report' ? <Report app={app} t={t} week={weekOf(new Date()) - 1} close={leave} />
               : page === 'thisWeek' ? <Report app={app} t={t} week={weekOf(new Date())} close={leave} />

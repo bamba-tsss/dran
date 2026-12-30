@@ -1,9 +1,14 @@
 // The week: one topic, five units, and what the code measures. Pure functions, no phone APIs.
+import type { Feel, Fit } from './level.ts';
 import type { Info, Word } from './memory.ts';
 
 export type Line = { who: string; text: string };
 export type Question = { ask: string; options: string[]; right: number };
-export type Text = { title: string; lines: Line[]; questions: Question[]; words: string[] };
+export type Text = { title: string; lines: Line[]; questions: Question[]; words: string[];
+  /** How hard it was written. Missing in texts from before the app adapted. */
+  step?: number;
+  /** Rewritten, because the first version was too hard. */
+  easier?: boolean };
 export type Pack = {
   week: number; topic: string; texts: Text[];
   /** First line of the talk, the message to write, the claim to argue about, the opinion to write. */
@@ -20,15 +25,15 @@ export const UNITS: { mode: 'listen' | 'read'; task: Task }[] = [
   { mode: 'listen', task: 'talk' }, { mode: 'listen', task: 'message' }, { mode: 'listen', task: 'retell' }, { mode: 'read', task: 'debate' }, { mode: 'listen', task: 'opinion' },
 ];
 export const skillOf = (task: Task): 'speak' | 'write' => (task === 'message' || task === 'opinion' ? 'write' : 'speak');
-/** The same story told three times, each time faster. */
-export const ROUNDS = [180, 120, 60];
 export const TURNS = 6;
-export const MIN_WORDS = 40;
 
-export type Pair = { said: string; natural: string };
+/** `wrong`: a real mistake. Otherwise it was right, and only sounds unusual. Missing in older entries. */
+export type Pair = { said: string; natural: string; wrong?: boolean };
 export type Entry = {
   at: string; kind: 'words' | 'listen' | 'read' | 'speak' | 'write'; secs: number;
   right?: number; of?: number; wpm?: number; words?: number; help?: number; text?: string; better?: Pair[];
+  /** How it felt, how it compares with the person's step, whether the text had to be made easier, the step found by a test. */
+  feel?: Feel; fit?: Fit; easier?: boolean; step?: number;
   /** Part of a test, not of a normal week. */
   test?: boolean;
   /** The recording, on this phone only. */
@@ -54,6 +59,22 @@ export function newWords(words: Word[], found: string[]): string[] {
   return found.filter((x) => { const b = bare(x); if (!b || have.has(b)) return false; have.add(b); return true; });
 }
 
+type Bit = { text: string; off: boolean };
+/** Which words change from one sentence to the other? Everything else is the same in both. */
+export function differ(said: string, natural: string): { said: Bit[]; natural: Bit[] } {
+  const [a, b] = [said, natural].map((x) => x.split(/\s+/).filter(Boolean));
+  const [x, y] = [a, b].map((l) => l.map((w) => w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')));
+  const best = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) best[i][j] = x[i] === y[j] ? best[i + 1][j + 1] + 1 : Math.max(best[i + 1][j], best[i][j + 1]);
+  const [left, right] = [a, b].map((l) => l.map((text) => ({ text, off: true })));
+  for (let i = 0, j = 0; i < a.length && j < b.length;) {
+    if (x[i] === y[j]) { left[i++].off = false; right[j++].off = false; } else if (best[i + 1][j] >= best[i][j + 1]) i++; else j++;
+  }
+  return { said: left, natural: right };
+}
+/** The latest real mistakes, so that texts and talks can come back to them. */
+export const mistakes = (log: Entry[]) => log.flatMap((e) => e.better ?? []).filter((p) => p.wrong).slice(-8).map((p) => ({ said: p.said, right: p.natural }));
+
 const mean = (n: number[]) => (n.length ? Math.round(n.reduce((a, b) => a + b, 0) / n.length) : null);
 const some = (list: (number | undefined)[]) => list.filter((x): x is number => x !== undefined);
 export type Sums = { minutes: number; listen: number | null; read: number | null; readRight: number | null; speak: number | null; write: number | null };
@@ -76,7 +97,7 @@ export function testDue(log: Entry[], now: Date): 'first' | 'again' | null {
 }
 
 /** The names under which a half-done piece is kept. */
-export const placeOf = (part: 'text' | 'pick' | 'retell' | 'write', what: string) => `${part}/${what}`;
+export const placeOf = (part: 'text' | 'again' | 'pick' | 'retell' | 'write', what: string) => `${part}/${what}`;
 /** Keeps the last few places only. No data forgets the place; nothing to change gives null. */
 export function withPlace(places: Record<string, unknown>, id: string, data: unknown): Record<string, unknown> | null {
   if (!data && !(id in places)) return null;

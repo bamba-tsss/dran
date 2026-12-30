@@ -37,15 +37,16 @@ test('the test comes first, then again after 30 days', () => {
   assert.equal(testDue(at('2027-01-04T10:00:00Z'), new Date('2027-02-04')), 'again');
 });
 test('a week from Claude keeps the right answers right, and an incomplete one is refused', () => {
-  const p = readPack(pack(5), 'Hunde', 3);
+  const p = readPack(pack(5), 'Hunde', 3, { listen: 3, read: 5, speak: 4, write: 4 });
   for (const x of p.texts) for (const q of x.questions) assert.equal(q.options[q.right], 'richtig');
   assert.ok(new Set(p.texts.flatMap((x) => x.questions.map((q) => q.right))).size > 1);
   assert.equal(p.texts[0].lines.length, 1);
-  assert.throws(() => readPack(pack(4), 'Hunde', 3));
+  assert.deepEqual(p.texts.map((x) => x.step), [3, 3, 3, 5, 3]);
+  assert.throws(() => readPack(pack(4), 'Hunde', 3, { listen: 4, read: 4, speak: 4, write: 4 }));
 });
 test('only what was really said is shown as said', () => {
-  const r = readBetter(JSON.stringify({ pairs: [{ said: 'ich habe gegangen', natural: 'ich bin gegangen' }, { said: 'nie gesagt', natural: 'x' }, { said: 'nach Hause', natural: 'Nach Hause.' }], reply: ' Hallo ' }), 'Ich habe gegangen nach Hause.');
-  assert.deepEqual(r, { pairs: [{ said: 'ich habe gegangen', natural: 'ich bin gegangen' }], reply: 'Hallo' });
+  const r = readBetter(JSON.stringify({ pairs: [{ said: 'nach Hause', natural: 'heim', kind: 'unnatural' }, { said: 'ich habe gegangen', natural: 'ich bin gegangen', kind: 'mistake' }, { said: 'nie gesagt', natural: 'x' }, { said: 'nach Hause', natural: 'Nach Hause.' }], reply: ' Hallo ', fit: 'at' }), 'Ich habe gegangen nach Hause.');
+  assert.deepEqual(r, { pairs: [{ said: 'ich habe gegangen', natural: 'ich bin gegangen', wrong: true }, { said: 'nach Hause', natural: 'heim', wrong: false }], reply: 'Hallo', fit: 'at', more: false });
 });
 
 test('a place is kept, replaced, forgotten, and only a few stay', () => {

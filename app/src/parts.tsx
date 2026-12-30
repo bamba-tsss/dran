@@ -1,6 +1,7 @@
 // Pieces shared by the training screens.
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { BackHandler, ScrollView, type ScrollViewInstance, Text, View } from 'react-native';
+import type { T } from './strings';
 import { c, font, s } from './ui';
 
 export function useBack(close: () => void) {
@@ -39,4 +40,6 @@ export const Steps = ({ steps }: { steps: { label: string; done: boolean; now: b
     ))}
   </View>
 );
+/** A few words of the text to lean on, for somebody who still needs them. */
+export const HelpWords = ({ t, words }: { t: T; words?: string[] }) => (words?.length ? <Text style={[s.p, s.mid]}>{t.helpWords} {words.join(', ')}</Text> : null);
 export const clock = (secs: number) => `${Math.floor(Math.max(0, secs) / 60)}:${String(Math.max(0, secs) % 60).padStart(2, '0')}`;

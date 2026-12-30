@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Feel } from './Feel';
 import { Text, useWindowDimensions } from 'react-native';
+import { needsWords } from './level';
 import { Page, useBack } from './parts';
-import { skillOf, UNITS } from './plan';
+import { skillOf, UNITS, type Text as Story } from './plan';
 import { Retell, Talk } from './Speak';
 import type { T } from './strings';
 import type { AppState } from './useApp';
@@ -17,15 +19,26 @@ export function Unit({ app, t, close }: { app: AppState; t: T; close: () => void
   const [pack] = useState(app.pack);
   const [ended, setEnded] = useState(false);
   const [before] = useState(app.days.done.length);
+  const [asking, setAsking] = useState<{ at: string; last: boolean } | null>(null);
+  const [easier, setEasier] = useState<Story | null>(null);
+  useEffect(() => { app.inUnit(true); return () => leave.current(); }, []);
+  const leave = useRef(() => {});
+  leave.current = () => app.inUnit(false);
+  if (asking) return <Feel t={t} done={(f) => { if (f) app.felt(asking.at, f); setAsking(null); if (asking.last) setEnded(true); else close(); }} />;
   if (ended) return <End app={app} t={t} counted={app.days.done.length > before} close={close} />;
   const unit = pack && UNITS[pack.done.length];
   if (!unit) return null;
-  const story = pack.texts[pack.done.length];
-  if (!pack.half) return <Understand app={app} t={t} story={story} mode={unit.mode} label={unit.mode === 'listen' ? t.stepListen : t.stepRead} close={close} done={(e) => { app.halfDone(e); close(); }} />;
-  const props = { app, t, close, done: () => { app.finishUnit(); setEnded(true); } };
-  if (unit.task === 'retell') return <Retell {...props} title={story.title} />;
+  const story = easier ?? pack.texts[pack.done.length];
+  if (!pack.half) return <Understand key={easier ? 'easier' : 'text'} easier={(x) => { app.putEasier(story, x); setEasier(x); }} app={app} t={t} story={story} mode={unit.mode} label={unit.mode === 'listen' ? t.stepListen : t.stepRead} close={close} done={(e) => {
+    const at = app.halfDone(e);
+    // A text that had to be made easier was too hard. No need to ask.
+    if (at && !e.easier) setAsking({ at, last: false }); else close();
+  }} />;
+  const props = { app, t, close, done: () => { app.finishUnit(); setAsking({ at: app.log.at(-1)!.at, last: true }); } };
+  const words = needsWords(app.level[skillOf(unit.task)]) ? story.words : undefined;
+  if (unit.task === 'retell') return <Retell {...props} title={story.title} words={words} />;
   if (unit.task === 'talk' || unit.task === 'debate') return <Talk {...props} task={unit.task} opening={unit.task === 'talk' ? pack.talk : pack.debate} />;
-  return <Write {...props} ask={unit.task === 'message' ? pack.message : pack.opinion} topic={pack.topic} />;
+  return <Write {...props} ask={unit.task === 'message' ? pack.message : pack.opinion} topic={pack.topic} words={words} />;
 }
 
 function End({ app, t, counted, close }: { app: AppState; t: T; counted: boolean; close: () => void }) {
@@ -49,5 +62,11 @@ function End({ app, t, counted, close }: { app: AppState; t: T; counted: boolean
       </Page>
     </>
   );
+}
+/** The text of today's unit, once more. */
+export function Reread({ app, t, close }: { app: AppState; t: T; close: () => void }) {
+  const [pack] = useState(app.pack);
+  const story = pack?.texts[pack.done.length - (pack.half ? 0 : 1)];
+  return story ? <Understand app={app} t={t} story={story} mode="listen" again close={close} done={close} /> : null;
 }
 export const unitSkill = (n: number) => skillOf(UNITS[Math.min(n, UNITS.length - 1)].task);
