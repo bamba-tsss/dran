@@ -1,0 +1,24 @@
+# Nothing gets in unless it is named here. Private notes, photos, originals and app files stay on the owner's computer.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/app/
+!/docs/
+!/.design/
+
+/.design/*
+!/.design/branding/
+/.design/branding/*
+!/.design/branding/app-alemao/
+/.design/branding/app-alemao/*
+!/.design/branding/app-alemao/GUIDE.md
+!/.design/branding/app-alemao/patterns/
+!/.design/branding/app-alemao/logo/
+!/.design/branding/app-alemao/nano-banana/
+
+.DS_Store
+*.apk
+*.aab
+*.zip
+dran-20*.json

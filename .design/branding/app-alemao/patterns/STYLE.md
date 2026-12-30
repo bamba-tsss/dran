@@ -1,0 +1,205 @@
+# Style
+
+## Brand: Dran
+**Style:** illustrated cards | **Generated:** 2026-12-30
+
+> Rules for whoever builds a screen. Values are in [dran.yml](./dran.yml), and come from the app's code. To see it all, open [guidelines.html](./guidelines.html). What the app does and why is in [GUIDE.md](../GUIDE.md).
+
+React Native, Android first, light only. Use the tokens in `app/src/ui.tsx` (`c`, `font`, `s`) and the parts there and in `parts.tsx` before making a new one.
+
+## Intensity
+
+| Dial | Value | Meaning |
+|------|-------|---------|
+| Variance | 3 | The same card every time; color and picture change |
+| Motion | 2 | One small pop when a card is won |
+| Density | 2 | One message, lots of air |
+
+## Philosophy
+
+A strict, calm trainer with an illustrated deck of cards. *Du bist dran*: it is your turn. Each screen is one card you could hold in your hand: a flat color, one absurd person, a few words. The pictures are playful; the German is taken seriously. Fun, not childish.
+
+## Voice
+
+1. Say what to do or what happened. One or two short sentences, facts first.
+2. German first, at B1 or below. Every text also exists in Portuguese (`strings.ts`).
+3. No exclamation marks.
+4. No praise for showing up. "Der Tag zählt." (The day counts.) is enough.
+5. No guilt, no begging, no countdown to losing something.
+6. No grammar talk and no reasons why. Show a natural sentence instead.
+7. When something breaks, say what broke and what to do: "Die letzte Sicherung hat nicht geklappt. Wähle den Ordner noch einmal." (The last backup did not work. Choose the folder again.)
+8. Only claim what the app has checked. "Gespeichert" (saved) comes after the file was read back.
+
+## Color
+
+| Token | Value | Means | Ink on it |
+|---|---|---|---|
+| `bg` Paper | #FFFDF8 | The page | 16.67 |
+| `card` White | #FFFFFF | Plain buttons, inputs and panels on a color | 16.95 |
+| `empty` Empty | #EFEAE1 | Weeks not won, settings, plain buttons on paper or white | 14.14 |
+| `yellow` Yellow | #FFD56B | Do this now; "almost" | 12.09 |
+| `sky` Sky | #A2D2F4 | Questions, rest, the microphone is on | 10.54 |
+| `mint` Mint | #A8E0BD | New: words, a text to hear, a talk; right, known | 11.35 |
+| `rose` Rose | #F8C5D6 | Results and corrections; wrong, not known | 11.26 |
+| `ink` Ink | #1F1C1A | Text and the one big button (white text on it: 16.95) | |
+| `soft` Soft ink | #645D57 | Secondary text on paper (6.37), white (6.47) or empty (5.40) | |
+| `bad` Dark red | #9B1C2A | Only words that say something broke (5.04 or more on every surface) | |
+
+- Text on yellow, sky, mint and rose is ink or dark red. White there is unreadable (1.40 to 1.61), and soft ink falls below 4.5 on all but yellow.
+- A color never speaks alone: a word says the same.
+- In the year collection the four colors take turns and mean nothing.
+
+## Type
+
+| Role | Letters | Size / line |
+|---|---|---|
+| Title | Libre Caslon Condensed Medium | up to 60, line 1.32, tracking -0.012em |
+| German to learn | Libre Caslon Condensed Medium | 26/35, line at least 1.32 |
+| Heading on a scrolling page | Libre Caslon Condensed Medium | 26/35 |
+| Long text to read | Figtree Regular | 20/31 |
+| Everything else | Figtree Regular | 17/24 |
+| Secondary | Figtree Regular | 16/22 |
+| Buttons | Figtree SemiBold | big 20/26, small 16/21 |
+
+- **The serif needs a line height of 1.32 times its size or more.** Below that, Android cuts off g and y.
+- A title shrinks until its longest word fits on one line, never below 16. Use `Title`, or `fitWord` for other places. Never break a German word.
+- Test every new size with g y ä ö ü ß and a long compound.
+- Let text grow with the phone's setting. Titles stop at 1.15, buttons at 1.5; the small week cards do not grow.
+
+## Patterns
+
+### Card
+| Property | Rule |
+|----------|------|
+| content | one message, at most one picture, one thing to do; a second message is a second screen |
+| order | picture, title, one line of text, day bars, button |
+| border, shadow | none |
+| radius | 30 full card, 28 on a scrolling page, 22 white panel, 18 small week card |
+| background | one flat color |
+| padding, gap | 18 and 14; on a scrolling page 20 and 12 |
+| above it | the `Top` line: where you are on the left, one fact on the right |
+
+Report, corrections and settings may hold more than one block. In the report and corrections, details sit in white panels.
+
+### Button (primary)
+| Property | Rule |
+|----------|------|
+| background | ink; at most one on a screen, none when the day is done |
+| text | white, a verb or two words |
+| size | at least 64 high, radius 32, full width |
+| not ready | 40 percent opacity (contrast 2.50 on paper), so the screen must make clear what is missing |
+
+### Button (secondary)
+| Property | Rule |
+|----------|------|
+| background | white on a color; empty on paper or white; none for "Heute nicht" (not today) |
+| text | ink |
+| size | at least 48 high, radius 24; choices use the big size |
+
+### Input
+| Property | Rule |
+|----------|------|
+| border | 1.5 ink; none for the large writing field |
+| radius | 18; 22 for the large writing field |
+| background | white, at least 54 high, text 18, hint in soft ink |
+
+### Answers and words
+| Part | Rule |
+|----------|------|
+| question | after the tap, the right answer turns mint and a wrong choice turns rose |
+| flash card | three equal buttons: Nicht gewusst (rose), Fast (yellow), Gewusst (mint) |
+| tapped word | ink with white letters |
+| correction | "Du: …" in soft ink, the natural version in the serif; at most three |
+
+### Bars
+Height 10, radius 5. Ink is done, white is not. Three for the day's steps, each with its word, the current one SemiBold. Five for the week, with the days left in words.
+
+### Week card
+| State | Look |
+|----------|------|
+| this week, on top | full color, picture, sentence, five bars |
+| won | its color, picture and sentence; opens large |
+| not won | empty, pale print (`assets/art/off/`), number in soft ink; no comment |
+| this week, in the grid | like not won, plus a 3 ink line, number in ink |
+
+Three in a row, gap 10, width to height 0.72. The last two share a row.
+
+### Badge
+None. A fact goes in the `Top` line.
+
+### Navigation
+Three words, no icons: Heute, Wörter, Jahr. 60 high. The current one is ink, SemiBold, with a 3 ink line; the others are soft ink. Hidden while working on a card.
+
+### Layout
+| Property | Rule |
+|----------|------|
+| archetype | **single card** |
+| page sides | 14 |
+| touch target | at least 48 |
+| surfaces | flat color on paper |
+
+## Pictures
+
+- People and one dachshund. Flat color, crisp edges, a few thin ink lines, one uneven white circle behind the scene, a few small white stars.
+- One clear action, readable at the size of a small week card.
+- No text, gradient, shadow or frame inside a picture.
+- Picture colors: ink, white, #DC3F4A, #2C62C9, #12675E, #E86A92, #A68BE0, #84412C. They stay inside pictures.
+- A picture is decoration for a screen reader: hide it, and let the words say the same.
+- Square, clear background, saved with `app/scripts/add-art.py`, which also makes the pale print. A new one needs its name in `cards.ts` and `art.ts`.
+- Never copy characters or scenes from other cards.
+
+### Cast
+
+| Name | Shape | Always |
+|---|---|---|
+| Mila | tall bean | coral pink, high bun, blue coat, long red scarf |
+| Jonas | ball | blue, short beard, red hat, white shirt with a red stripe |
+| Ama | wide triangle | dark teal, cloud of black curls, white sweater with red stripes |
+| Kim | small rectangle | lilac, black bob, round glasses, red dungarees |
+| The Dackel | absurdly long | rust brown, dark ears, red collar |
+
+Others appear only as all-black figures.
+
+## Logo
+
+- Der lange Dran: the name on the back of a very long dachshund. File: `../logo/a-logo.svg`. Icon: his head before the white circle on yellow, `../logo/a-icon.svg`.
+- Full color stands on yellow. One color: all ink on white, or all white on ink. `../logo/logo.py` draws both; in one color the ear needs its outline.
+- Do not redraw, recolor or stretch it, and do not set the name in type beside a dog.
+- Never on violet: another German app has a dachshund there.
+- The files `b-*` and `c-*` in the logo folder are ideas that were not chosen.
+
+## Constraints
+
+### Never
+- Two pictures, two messages or two dark buttons on one card
+- Shadows, gradients, textures, gloss, confetti
+- Badges, streaks, or a comment on a missed week
+- A screen, tab or button for something that is not built yet
+- Orange as a brand color, or green with a bird
+
+### Always
+- Ink on color
+- Numbers counted by the app, without a verdict
+- One obvious next step
+- The phone's reduced motion setting respected
+
+## Effects
+
+| Moment | What happens |
+|---------|-------------|
+| Press | `press-shrink`: scale 0.97, at once |
+| Card won or opened | `card-pop`: the picture grows from 0.8 to 1 in 420 ms, `Easing.out(Easing.back(2))`; nothing with reduced motion |
+| Hover | none |
+| Focus | the phone's own; on a web page a 3px ink outline |
+
+## Bold bets
+
+1. **The whole screen is one colored card.** No header, no feed, no dashboard.
+2. **A huge condensed serif for German.** The sentence is the largest thing after the picture.
+3. **Absurd people, dry words.** The picture may be silly, the text never is.
+4. **Fifty pictures as the only reward.** No points and no streaks.
+
+## Related
+
+- [dran.yml](./dran.yml): values
+- [guidelines.html](./guidelines.html): to look at

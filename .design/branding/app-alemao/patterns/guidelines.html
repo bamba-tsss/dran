@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dran brand guide</title>
+<link rel="icon" href="../logo/a-icon.svg">
+<style>
+@font-face{font-family:DranSerif;src:url(../../../../app/assets/fonts/LibreCaslonCondensed-Medium.ttf);font-weight:500}
+@font-face{font-family:DranText;src:url(../../../../app/assets/fonts/Figtree-Regular.ttf);font-weight:400}
+@font-face{font-family:DranText;src:url(../../../../app/assets/fonts/Figtree-SemiBold.ttf);font-weight:600}
+:root{
+  --background:#FFFDF8;--foreground:#1F1C1A;--card:#FFFFFF;--card-foreground:#1F1C1A;
+  --primary:#1F1C1A;--primary-foreground:#FFFFFF;--secondary:#FFFFFF;--secondary-foreground:#1F1C1A;
+  --muted:#EFEAE1;--muted-foreground:#645D57;--accent:#FFD56B;--accent-foreground:#1F1C1A;
+  --destructive:#9B1C2A;--border:#1F1C1A;--input:#1F1C1A;--ring:#1F1C1A;--radius:30px;
+  --yellow:#FFD56B;--sky:#A2D2F4;--mint:#A8E0BD;--rose:#F8C5D6;
+  --font-display:DranSerif,Georgia,serif;--font-body:DranText,system-ui,sans-serif;
+  --ease:cubic-bezier(.333,1.667,.667,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--background);color:var(--foreground);font:400 17px/24px var(--font-body);-webkit-text-size-adjust:100%}
+img,svg{display:block;max-width:100%}
+ul,ol{list-style:none;padding:0}
+b,strong{font-weight:600}
+code{font:600 .94em/1 var(--font-body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:6px}
+
+#toc{position:fixed;inset:0 auto 0 0;width:190px;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+#toc a{color:var(--muted-foreground);text-decoration:none;padding:5px 0;align-self:flex-start;border-bottom:3px solid transparent}
+#toc a:hover{color:var(--foreground);border-color:var(--foreground)}
+main{margin-left:190px;padding:28px 40px 100px 12px;max-width:1210px}
+section{padding-top:104px}
+section:first-child{padding-top:0}
+h1,h2,h3,.serif{font-family:var(--font-display);font-weight:500;line-height:1.32}
+h2{font-size:48px;letter-spacing:-.012em;margin-bottom:6px;text-wrap:balance}
+h3{font-size:26px;line-height:35px;margin-bottom:6px}
+.lead{max-width:62ch;margin-bottom:28px}
+.soft{color:var(--muted-foreground);font-size:16px;line-height:22px}
+.mid{text-align:center}
+
+.c{border-radius:var(--radius);padding:18px;overflow:hidden;min-width:0}
+.yellow{background:var(--yellow)}.sky{background:var(--sky)}.mint{background:var(--mint)}.rose{background:var(--rose)}
+.empty{background:var(--muted)}.white{background:var(--card)}.ink{background:var(--primary);color:var(--primary-foreground)}
+.g{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.side{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:44px;align-items:center}
+.pairs>li{padding:12px 0}
+.pairs>li>b{display:block}
+
+/* a title as large as its longest word allows; --n is that word's number of letters */
+.fit{container-type:inline-size;width:100%}
+.fit>*{display:block;font-family:var(--font-display);font-weight:500;line-height:1.32;letter-spacing:-.012em;text-align:center;font-size:clamp(16px,calc(100cqi/(.46*var(--n))),var(--max,60px))}
+
+#hero .c{min-height:min(860px,calc(100vh - 56px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:40px 28px;text-align:center}
+#hero img{width:min(620px,92%)}
+#hero h1{font-size:clamp(33px,4.6vw,58px);letter-spacing:-.012em;max-width:19em;text-wrap:balance}
+#hero p{max-width:46ch}
+
+.logo{display:grid;place-items:center;padding:34px 24px}
+.icons{display:flex;align-items:end;gap:22px;flex-wrap:wrap}
+.icons img{border-radius:50%}
+
+.sw{min-height:250px;display:flex;flex-direction:column;gap:4px}
+.sw .serif{font-size:36px}
+.sw p:last-child{margin-top:auto;padding-top:14px}
+.sw.small{min-height:200px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;font-variant-numeric:tabular-nums}
+th{font-weight:600;text-align:left;padding:0 14px 4px}
+td{padding:12px 14px;background:var(--muted)}
+td:first-child{border-radius:18px 0 0 18px}td:last-child{border-radius:0 18px 18px 0}
+
+.spec{padding:26px 0 0}
+.spec .soft{margin-top:2px}
+.cut{display:inline-block;overflow:hidden;font-size:54px;white-space:nowrap}
+
+.stage{background:var(--muted);border-radius:var(--radius);padding:16px;display:grid;place-items:center}
+.phone{width:100%;max-width:360px;background:var(--background);border-radius:var(--radius);padding:0 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 10px}
+.full{display:flex;flex-direction:column;gap:14px;align-items:center}
+.full .art{width:min(100%,300px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:10px 18px;border-radius:24px;background:var(--card);color:var(--foreground);font-weight:600;font-size:16px;line-height:21px;text-align:center}
+.btn.big{min-height:64px;border-radius:32px;font-size:20px;line-height:26px;width:100%}
+.btn.main{background:var(--primary);color:var(--primary-foreground)}
+.btn.rose{background:var(--rose)}.btn.yellow{background:var(--yellow)}.btn.mint{background:var(--mint)}
+.btn.quiet{background:transparent}
+.btn.plain-empty{background:var(--muted)}
+.btn.off{opacity:.4}
+.btn.down{transform:scale(.97)}
+.btn.tight{padding-inline:6px;font-size:16px;line-height:20px}
+.steps{display:flex;gap:8px;width:100%}
+.steps>span{flex:1;text-align:center;font-size:15px;line-height:20px}
+.steps>span::before{content:"";display:block;height:10px;border-radius:5px;background:var(--card);margin-bottom:6px}
+.steps .done::before{background:var(--primary)}
+.steps .now{font-weight:600}
+.tabs{display:flex}
+.tabs>span{flex:1;min-height:60px;display:grid;place-items:center;color:var(--muted-foreground)}
+.tabs>span>span{border-bottom:3px solid transparent;padding-bottom:2px}
+.tabs .on{color:var(--foreground);font-weight:600}.tabs .on>span{border-color:var(--foreground)}
+.stack{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.row{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.row>.big{flex:1;width:auto}
+.input{width:100%;min-height:54px;border-radius:18px;border:1.5px solid var(--input);padding:12px 16px;background:var(--card);color:var(--muted-foreground);font-size:18px;line-height:28px}
+.tapped{background:var(--primary);color:var(--card)}
+.panel{background:var(--card);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+
+.goal{display:flex;border-radius:28px;min-height:176px;overflow:hidden;margin-bottom:16px}
+.goal>img{width:46%;object-fit:contain;padding:8px 0 8px 8px}
+.goal>div{flex:1;min-width:0;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.goal .serif{font-size:26px;line-height:35px}
+.bars{display:flex;gap:5px}.bars i{flex:1;height:10px;border-radius:5px;background:var(--card)}.bars .d{background:var(--primary)}
+.weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:16px}
+.wk{aspect-ratio:.72;border-radius:18px;padding:6px;display:flex;flex-direction:column;text-align:center;overflow:hidden;min-width:0}
+.wk img{flex:1;min-height:0;width:100%;object-fit:contain}
+.wk span{height:46px;display:grid;place-items:center;font:500 17px/23px var(--font-display)}
+.wk.empty span{font-size:22px;line-height:30px;color:var(--muted-foreground)}
+.wk.now{border:3px solid var(--foreground);padding:3px}.wk.now span{color:var(--foreground)}
+
+.who{text-align:center;padding-bottom:22px}
+.who img{width:100%;margin-bottom:8px}
+.who .serif{font-size:36px}
+.dog{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:24px;margin-top:14px}
+.dog img{width:100%;max-width:420px;margin:auto}
+.dog .serif{font-size:36px}
+.dots{display:flex;flex-wrap:wrap;gap:12px 22px}
+.dots li{display:flex;align-items:center;gap:8px}
+.dots i{width:30px;height:30px;border-radius:50%;flex:none}
+
+.say{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.say .c{padding:22px}
+.say .serif{font-size:26px;line-height:35px}
+.say .soft{color:inherit}
+.no .serif{color:var(--foreground)}
+.wrong{align-items:center}
+.wrong .two{display:grid;grid-template-columns:1fr 1fr;width:100%}
+.tag{align-self:flex-end;background:var(--card);border-radius:12px;padding:2px 10px;font-size:15px}
+.rules li{padding:9px 0}
+
+@media (max-width:1020px){
+  #toc{display:none}
+  main{margin:0;padding:16px 16px 72px}
+  .side{grid-template-columns:1fr;gap:26px}
+  .side>.stage{order:-1}
+  .g4{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  section{padding-top:76px}
+  h2{font-size:38px}
+  .g2,.g3,.say,.dog{grid-template-columns:1fr}
+  .g4{gap:10px}
+  .g4 .c{padding:14px}
+  .sw .serif,.who .serif{font-size:30px}
+  .stage{padding:8px}
+  .cut{font-size:42px}
+  td,th{padding-inline:9px}
+  #hero .c{min-height:calc(100svh - 32px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="toc" aria-label="Sections">
+  <a href="#hero">Dran</a><a href="#idea">Idea</a><a href="#logo">Logo</a><a href="#color">Color</a><a href="#letters">Letters</a><a href="#card">The card</a><a href="#parts">Parts</a><a href="#weeks">Week cards</a><a href="#cast">Cast</a><a href="#voice">Voice</a><a href="#rules">Do and don’t</a>
+</nav>
+<main>
+
+<section id="hero"><div class="c yellow">
+  <img src="../logo/a-logo.svg" alt="Dran. The name stands on the back of a very long dachshund.">
+  <h1>Less studying German, more living in it, and knowing whether it works.</h1>
+  <p>Brand guide for Dran, an Android app for people stuck in the middle of German.</p>
+</div></section>
+
+<section id="idea"><div class="side">
+  <div class="c mint"><img src="../../../../app/assets/art/speak.png" alt=""><div class="fit" style="--n:4"><span lang="de">Du bist dran</span></div><p class="mid" style="padding:6px 0 10px">It is your turn.</p></div>
+  <div>
+    <h2>A strict, calm trainer</h2>
+    <p class="lead">Dran tells you what to do now, and it only counts what you really did.</p>
+    <ul class="pairs">
+      <li><b>One next step</b>Open the app and you know where you are and what comes now.</li>
+      <li><b>German you can use</b>One topic a week: hear it or read it, then speak or write about it.</li>
+      <li><b>Honest numbers</b>The report puts this week’s counts next to last week’s and gives no verdict.</li>
+      <li><b>Fun, not childish</b>The pictures are absurd. The German is taken seriously.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="logo">
+  <h2 lang="de">Der lange Dran</h2>
+  <p class="lead">The long Dran: the name stands on the back of a very long dachshund. In full color he stands on yellow. Where color is not possible, he is all ink or all white.</p>
+  <div class="c yellow logo"><img src="../logo/a-logo.svg" alt="Logo in full color on yellow" style="width:min(520px,100%)"></div>
+  <div class="g g2" style="margin-top:14px">
+    <div class="c white logo" style="box-shadow:inset 0 0 0 1.5px var(--muted)" role="img" aria-label="Logo in ink on white"><svg width="320" height="145" style="height:auto" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 773 350"><g transform="translate(60 200)"><path transform="translate(0.0 0) scale(0.12500 -0.12500)" d="M72 0V58L208 96V1429L72 1467V1523H482Q679 1523 800 1491Q921 1459 1009 1379Q1120 1280 1182 1120Q1245 959 1245 760Q1245 557 1178 386Q1112 216 998 117Q925 54 838 27Q751 0 627 0ZM581 88Q688 88 760 124Q831 159 883 237Q942 327 972 464Q1003 600 1003 774Q1003 948 972 1076Q942 1203 881 1288Q827 1364 748 1398Q670 1432 551 1432H419V207Q419 142 455 115Q491 88 581 88Z" fill="#1F1C1A"/><path transform="translate(166.0 0) scale(0.12500 -0.12500)" d="M48 0V53L167 86V884L49 939V974L328 1070H351V865L357 856V86L537 53V0ZM344 756 342 856Q403 959 462 1015Q522 1071 576 1071Q625 1071 658 1032Q691 993 691 937Q691 884 664 848Q637 813 597 813Q557 813 530 850Q511 873 498 882Q484 892 468 892Q443 892 407 854Q371 816 344 756Z" fill="#1F1C1A"/><path transform="translate(254.8 0) scale(0.12500 -0.12500)" d="M268 -21Q179 -21 124 44Q70 110 70 218Q70 355 174 438Q278 521 517 576V749Q517 878 492 928Q467 977 402 977Q339 977 302 938Q264 900 264 834Q264 814 266 794Q269 774 269 756Q269 703 242 668Q215 634 174 634Q136 634 112 665Q88 696 88 746Q88 810 130 876Q171 943 240 992Q348 1069 483 1069Q558 1069 608 1042Q658 1016 681 967Q695 932 701 878Q707 823 707 705V271Q707 177 720 140Q733 104 766 104Q805 104 841 157L872 113Q829 43 784 11Q738 -21 679 -21Q611 -21 574 22Q536 64 524 150H518Q468 69 404 24Q339 -21 268 -21ZM369 126Q414 126 452 152Q490 179 517 227V504Q420 480 364 452Q309 423 286 382Q264 340 264 276Q264 126 369 126Z" fill="#1F1C1A"/><path transform="translate(363.6 0) scale(0.12500 -0.12500)" d="M577 0V53L692 85V694Q692 814 654 872Q615 931 531 931Q415 931 339 800V897Q403 977 482 1023Q562 1069 646 1069Q883 1069 883 774V85L1001 53V0ZM47 0V53L167 86V882L47 938V972L326 1069H349V895L357 885V86L473 53V0Z" fill="#1F1C1A"/><g transform="translate(533 8)"><path d="M-524.875 22 C-562.875 14 -578.875 -18 -572.875 -52" stroke="#1F1C1A" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M-530.875 60 h30 v46 h12 q6 0 6 10 h-44 q-4 0 -4 -6 Z" fill="#1F1C1A"/><path d="M-480.875 60 h30 v46 h12 q6 0 6 10 h-44 q-4 0 -4 -6 Z" fill="#1F1C1A"/><path d="M-62 60 h30 v46 h12 q6 0 6 10 h-44 q-4 0 -4 -6 Z" fill="#1F1C1A"/><path d="M-12 60 h30 v46 h12 q6 0 6 10 h-44 q-4 0 -4 -6 Z" fill="#1F1C1A"/><path d="M-508.875 0 H-20 C20 0 34 24 34 48 C34 72 18 84 -10 84 H-504.875 C-552.875 84 -552.875 0 -508.875 0 Z" fill="#1F1C1A"/><path d="M-46 52 C-40 20 -30 -20 -14 -52 C-4 -80 22 -96 50 -88 C66 -84 74 -72 92 -66 L136 -54 C150 -50 150 -32 136 -30 L78 -26 C56 -24 46 -10 42 12 C38 36 34 52 18 66 Z" fill="#1F1C1A"/><path d="M-24 -12 L44 6 L40 24 L-30 6 Z" fill="#FFFFFF"/><ellipse cx="142" cy="-46" rx="11" ry="9" fill="#1F1C1A"/><path d="M100 -38 q12 5 24 0" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="55" cy="-62" rx="10.14" ry="14.040000000000001" fill="#FFFFFF"/><ellipse cx="58.12" cy="-60.44" rx="4.29" ry="6.24" fill="#FFFFFF"/><path d="M14 -84 C-14 -84 -34 -50 -36 -14 C-38 16 -6 22 6 -4 C16 -28 30 -58 14 -84 Z" fill="#1F1C1A"/><path d="M14 -84 C-14 -84 -34 -50 -36 -14 C-38 16 -6 22 6 -4 C16 -28 30 -58 14 -84 Z" fill="none" stroke="#FFFFFF" stroke-width="6"/></g></g></svg></div>
+    <div class="c ink logo" role="img" aria-label="Logo in white on ink"><svg width="320" height="145" style="height:auto" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 773 350"><g transform="translate(60 200)"><path transform="translate(0.0 0) scale(0.12500 -0.12500)" d="M72 0V58L208 96V1429L72 1467V1523H482Q679 1523 800 1491Q921 1459 1009 1379Q1120 1280 1182 1120Q1245 959 1245 760Q1245 557 1178 386Q1112 216 998 117Q925 54 838 27Q751 0 627 0ZM581 88Q688 88 760 124Q831 159 883 237Q942 327 972 464Q1003 600 1003 774Q1003 948 972 1076Q942 1203 881 1288Q827 1364 748 1398Q670 1432 551 1432H419V207Q419 142 455 115Q491 88 581 88Z" fill="#FFFFFF"/><path transform="translate(166.0 0) scale(0.12500 -0.12500)" d="M48 0V53L167 86V884L49 939V974L328 1070H351V865L357 856V86L537 53V0ZM344 756 342 856Q403 959 462 1015Q522 1071 576 1071Q625 1071 658 1032Q691 993 691 937Q691 884 664 848Q637 813 597 813Q557 813 530 850Q511 873 498 882Q484 892 468 892Q443 892 407 854Q371 816 344 756Z" fill="#FFFFFF"/><path transform="translate(254.8 0) scale(0.12500 -0.12500)" d="M268 -21Q179 -21 124 44Q70 110 70 218Q70 355 174 438Q278 521 517 576V749Q517 878 492 928Q467 977 402 977Q339 977 302 938Q264 900 264 834Q264 814 266 794Q269 774 269 756Q269 703 242 668Q215 634 174 634Q136 634 112 665Q88 696 88 746Q88 810 130 876Q171 943 240 992Q348 1069 483 1069Q558 1069 608 1042Q658 1016 681 967Q695 932 701 878Q707 823 707 705V271Q707 177 720 140Q733 104 766 104Q805 104 841 157L872 113Q829 43 784 11Q738 -21 679 -21Q611 -21 574 22Q536 64 524 150H518Q468 69 404 24Q339 -21 268 -21ZM369 126Q414 126 452 152Q490 179 517 227V504Q420 480 364 452Q309 423 286 382Q264 340 264 276Q264 126 369 126Z" fill="#FFFFFF"/><path transform="translate(363.6 0) scale(0.12500 -0.12500)" d="M577 0V53L692 85V694Q692 814 654 872Q615 931 531 931Q415 931 339 800V897Q403 977 482 1023Q562 1069 646 1069Q883 1069 883 774V85L1001 53V0ZM47 0V53L167 86V882L47 938V972L326 1069H349V895L357 885V86L473 53V0Z" fill="#FFFFFF"/><g transform="translate(533 8)"><path d="M-524.875 22 C-562.875 14 -578.875 -18 -572.875 -52" stroke="#FFFFFF" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M-530.875 60 h30 v46 h12 q6 0 6 10 h-44 q-4 0 -4 -6 Z" fill="#FFFFFF"/><path d="M-480.875 60 h30 v46 h12 q6 0 6 10 h-44 q-4 0 -4 -6 Z" fill="#FFFFFF"/><path d="M-62 60 h30 v46 h12 q6 0 6 10 h-44 q-4 0 -4 -6 Z" fill="#FFFFFF"/><path d="M-12 60 h30 v46 h12 q6 0 6 10 h-44 q-4 0 -4 -6 Z" fill="#FFFFFF"/><path d="M-508.875 0 H-20 C20 0 34 24 34 48 C34 72 18 84 -10 84 H-504.875 C-552.875 84 -552.875 0 -508.875 0 Z" fill="#FFFFFF"/><path d="M-46 52 C-40 20 -30 -20 -14 -52 C-4 -80 22 -96 50 -88 C66 -84 74 -72 92 -66 L136 -54 C150 -50 150 -32 136 -30 L78 -26 C56 -24 46 -10 42 12 C38 36 34 52 18 66 Z" fill="#FFFFFF"/><path d="M-24 -12 L44 6 L40 24 L-30 6 Z" fill="#1F1C1A"/><ellipse cx="142" cy="-46" rx="11" ry="9" fill="#FFFFFF"/><path d="M100 -38 q12 5 24 0" stroke="#1F1C1A" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="55" cy="-62" rx="10.14" ry="14.040000000000001" fill="#1F1C1A"/><ellipse cx="58.12" cy="-60.44" rx="4.29" ry="6.24" fill="#1F1C1A"/><path d="M14 -84 C-14 -84 -34 -50 -36 -14 C-38 16 -6 22 6 -4 C16 -28 30 -58 14 -84 Z" fill="#FFFFFF"/><path d="M14 -84 C-14 -84 -34 -50 -36 -14 C-38 16 -6 22 6 -4 C16 -28 30 -58 14 -84 Z" fill="none" stroke="#1F1C1A" stroke-width="6"/></g></g></svg></div>
+  </div>
+  <div class="side" style="margin-top:44px">
+    <div class="icons"><img src="../logo/a-icon.svg" alt="App icon: the dog’s head with a red collar, a white circle behind it, on yellow" width="150" height="150"><img src="../logo/a-icon.svg" alt="" width="110" height="110" style="border-radius:26%"><img src="../logo/a-icon.svg" alt="" width="48" height="48"><img src="../logo/a-icon.svg" alt="" width="28" height="28"></div>
+    <div><h3>The icon is his head</h3><p>Red collar, white circle, yellow. The phone cuts the square to its own shape, so everything that matters stays in the middle.</p><p style="margin-top:12px">Draw both again with <code>logo/logo.py</code>. Never set the name in type next to a dog, never change the colors, and never put him on violet: another German app does that.</p></div>
+  </div>
+</section>
+
+<section id="color">
+  <h2>A color says what kind of moment it is</h2>
+  <p class="lead">Every card is one flat color, and the text on it is always ink. The number is the measured contrast of ink on that color; 4.5 is the least for normal text (WCAG AA).</p>
+  <div class="g g4">
+    <div class="c yellow sw"><p class="serif">Yellow</p><p>#FFD56B</p><p><b>Do this now.</b> Today’s work, your topic. Also “almost”.</p><p>Ink 12.09</p></div>
+    <div class="c sky sw"><p class="serif">Sky</p><p>#A2D2F4</p><p><b>Questions, rest.</b> Also while the microphone is on.</p><p>Ink 10.54</p></div>
+    <div class="c mint sw"><p class="serif">Mint</p><p>#A8E0BD</p><p><b>New.</b> New words, a text to hear, a talk. Also right and known.</p><p>Ink 11.35</p></div>
+    <div class="c rose sw"><p class="serif">Rose</p><p>#F8C5D6</p><p><b>Results.</b> The report, corrections. Also wrong and not known.</p><p>Ink 11.26</p></div>
+  </div>
+  <div class="g g4" style="margin-top:14px">
+    <div class="c sw small" style="box-shadow:inset 0 0 0 1.5px var(--muted)"><p class="serif">Paper</p><p>#FFFDF8</p><p>The page.</p><p>Ink 16.67</p></div>
+    <div class="c empty sw small"><p class="serif">Empty</p><p>#EFEAE1</p><p>Weeks not won, plain parts.</p><p>Ink 14.14</p></div>
+    <div class="c ink sw small"><p class="serif">Ink</p><p>#1F1C1A</p><p>Text, the one big button.</p><p>White 16.95</p></div>
+    <div class="c sw small" style="box-shadow:inset 0 0 0 1.5px var(--muted)"><p class="serif" style="color:var(--muted-foreground)">Soft ink</p><p>#645D57</p><p>Secondary text.</p><p>On paper 6.37</p></div>
+  </div>
+  <p style="margin:26px 0;max-width:62ch">White (#FFFFFF) is for buttons and panels on a color. A dark red (#9B1C2A) is for one thing only: the words that say something broke. In the year collection the four colors simply take turns and carry no meaning.</p>
+  <table>
+    <thead><tr><th scope="col">Text</th><th scope="col">Surface</th><th scope="col">Contrast</th></tr></thead>
+    <tbody>
+      <tr><td>Soft ink</td><td>Paper / white / empty</td><td>6.37 / 6.47 / 5.40</td></tr>
+      <tr><td>Soft ink, not allowed</td><td>Yellow / sky / mint / rose</td><td>4.62 / 4.02 / 4.33 / 4.30</td></tr>
+      <tr><td>White, not allowed</td><td>Yellow / sky / mint / rose</td><td>1.40 / 1.61 / 1.49 / 1.51</td></tr>
+      <tr><td>Dark red</td><td>Paper / white / empty</td><td>7.97 / 8.10 / 6.76</td></tr>
+      <tr><td>Dark red</td><td>Yellow / sky / mint / rose</td><td>5.78 / 5.04 / 5.42 / 5.38</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="letters">
+  <h2>Two typefaces, two jobs</h2>
+  <p class="lead">Libre Caslon Condensed Medium speaks German: titles, and every sentence to be learned. Figtree does the rest. Both are free (SIL OFL) and ship with the app.</p>
+  <div class="g g2">
+    <div class="c rose" style="padding:26px 22px"><div class="fit" style="--n:11"><span lang="de">Der Vertrag im Briefkasten</span></div></div>
+    <div class="c rose" style="padding:26px 22px;display:grid;align-items:center"><div class="fit" style="--n:26"><span lang="de">Geschwindigkeitsbegrenzung</span></div></div>
+  </div>
+  <p class="soft" style="margin-top:10px">Title: up to 60, line height 1.32, tracking -0.012em. It shrinks until its longest word fits on one line and never breaks a word. The contract in the letterbox / speed limit.</p>
+  <div class="spec"><p class="serif" lang="de" style="font-size:26px;line-height:35px">Jörg fragt höflich, ob die Straße für zwölf Gäste groß genug ist.</p><p class="soft">German to learn: Libre Caslon Condensed 26/35. Jörg asks politely whether the street is big enough for twelve guests.</p></div>
+  <div class="spec"><p class="serif" lang="de" style="font-size:36px;word-spacing:.18em">g y ä ö ü ß Ä Ö Ü „“</p><p class="soft">Check these first in every new size.</p></div>
+  <div class="spec"><p lang="de" style="font-size:20px;line-height:31px;max-width:36em">Mila stand im Treppenhaus und hielt einen Brief in der Hand. Jonas kam die Treppe herunter, zwei Bücher unter dem Arm.</p><p class="soft">Long texts: Figtree Regular 20/31. Mila stood in the stairwell with a letter in her hand. Jonas came down the stairs, two books under his arm.</p></div>
+  <div class="spec"><p lang="de">Darüber hörst, liest, sprichst und schreibst du diese Woche.</p><p class="soft">Everything else: Figtree Regular 17/24, secondary 16/22. You will hear, read, talk and write about it this week.</p></div>
+  <div class="spec"><p lang="de" style="font-weight:600;font-size:20px;line-height:26px">Thema wählen</p><p class="soft">Buttons: Figtree SemiBold 20/26, small ones 16/21. Choose a topic.</p></div>
+  <div class="g g2" style="margin-top:36px">
+    <div class="c empty mid" style="padding:28px 14px"><span class="serif cut" lang="de" style="line-height:.86">Übung, jünger</span><p style="margin-top:12px">Far too tight, to show the problem: the phone cuts the g, the j and the dots.</p></div>
+    <div class="c mint mid" style="padding:28px 14px"><span class="serif cut" lang="de" style="line-height:1.32">Übung, jünger</span><p style="margin-top:12px">1.32 times the size: everything fits.</p></div>
+  </div>
+</section>
+
+<section id="card"><div class="side">
+  <div class="stage"><div class="phone" lang="de">
+    <div class="top"><span>Woche 9</span><span>Tag 3 von 5</span></div>
+    <div class="c yellow full">
+      <img class="art" src="../../../../app/assets/art/listen.png" alt="Kim listens through a giant blue ear trumpet">
+      <div class="fit" style="--n:11"><span>Der Vertrag im Briefkasten</span></div>
+      <p class="mid">Nachbarn, die alles wissen</p>
+      <div class="steps"><span class="done">Wörter</span><span class="now">Hören</span><span>Sprechen</span></div>
+      <span class="btn main big">Los</span>
+    </div>
+    <div class="tabs"><span class="on"><span>Heute</span></span><span><span>Wörter</span></span><span><span>Jahr</span></span></div>
+  </div></div>
+  <div>
+    <h2>One card, one message, one button</h2>
+    <p>If a screen needs a second message, it is a second screen.</p>
+    <ul class="pairs" style="margin-top:12px">
+      <li><b>The line above</b>Where you are: the week and the day. Plain text, no box.</li>
+      <li><b>The card</b>One flat color, radius 30, padding 18, gap 14. No border, no shadow.</li>
+      <li><b>The picture</b>One, as large as the free space allows, with its white circle.</li>
+      <li><b>The title</b>What to do or what happened, in the serif.</li>
+      <li><b>One line of text</b>Only if it adds a fact. Leave it out when the title is enough.</li>
+      <li><b>Three bars</b>Today’s steps: words, understand, use. Ink is done, white is not, the bold word is now.</li>
+      <li><b>The button</b>Ink, 64 high, full width. One verb or two words.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="parts">
+  <h2>Parts</h2>
+  <p class="lead">Few and large. Nothing you touch is smaller than 48.</p>
+  <div class="g g3">
+    <div class="c yellow stack"><h3>Buttons</h3><span class="btn main big" lang="de">Anfangen</span><span class="btn big" lang="de">Der erste Eindruck täuscht</span><div class="row"><span class="btn" lang="de">Anhören</span><span class="btn quiet" lang="de">Heute nicht</span></div><p>Start, a choice, listen, not today. One ink button at most; the last one has no surface.</p></div>
+    <div class="c empty stack"><h3>States</h3><span class="btn main big down" lang="de">Weiter</span><span class="btn main big off" lang="de">Weiter</span><p>Pressed: 97 percent of its size, at once. Not ready yet: 40 percent opacity, contrast 2.50 on paper. The screen has to make clear what is missing.</p></div>
+    <div class="c sky stack"><h3>Answers</h3><span class="btn big mint" lang="de">Das Schloss ist kaputt.</span><span class="btn big rose" lang="de">Er hat keinen Schlüssel dabei.</span><p>After the tap, the right answer turns mint and a wrong choice turns rose. The lock is broken / he has no key with him.</p></div>
+    <div class="c stack" style="padding-inline:0"><h3>How well did you know it?</h3><div class="row"><span class="btn big tight rose" lang="de">Nicht gewusst</span><span class="btn big tight yellow" lang="de">Fast</span><span class="btn big tight mint" lang="de">Gewusst</span></div><p>Not known, almost, known. Three equal buttons on paper, and the word always stands beside the color.</p></div>
+    <div class="c yellow stack"><h3>Field</h3><span class="input" lang="de">Oder dein eigenes Thema</span><p>Or your own topic. White, a 1.5 ink line, radius 18, at least 54 high.</p></div>
+    <div class="c mint stack"><h3>A word you don’t know</h3><p lang="de" style="font-size:20px;line-height:31px">Er las den Brief und wurde <span class="tapped">blass</span>.</p><p>He read the letter and went pale. A tapped word turns ink with white letters.</p></div>
+  </div>
+  <div class="side" style="margin-top:44px">
+    <div class="c rose"><div class="fit" style="--n:9;--max:40px"><span lang="de">So klingt’s natürlich</span></div><div class="panel" style="margin-top:14px" lang="de"><p class="soft">Du: das macht kein Sinn</p><p class="serif" style="font-size:23px;line-height:31px">Das ergibt keinen Sinn.</p><span class="btn plain-empty">Anhören</span></div></div>
+    <div><h3>White panels hold details</h3><p>For reports and corrections, white panels (radius 22, padding 16) sit on the rose card. A correction shows what was said and how it sounds natural, at most three. It never says why.</p></div>
+  </div>
+</section>
+
+<section id="weeks"><div class="side">
+  <div class="stage"><div class="phone" lang="de">
+    <div class="top"><span>Dein Jahr</span><span>3 von 50 Karten</span></div>
+    <div class="goal sky"><img src="../../../../app/assets/art/rest.png" alt="Kim lies on the back of the dachshund"><div><span>Woche 7</span><span class="serif">Ich mache Pause</span><span class="bars"><i class="d"></i><i class="d"></i><i></i><i></i><i></i></span><span>noch 3 Tage</span></div></div>
+    <div class="weeks">
+      <div class="wk yellow"><img src="../../../../app/assets/art/walk.png" alt=""><span>Ich bleibe dran</span></div>
+      <div class="wk mint"><img src="../../../../app/assets/art/listen.png" alt=""><span>Ich höre zu</span></div>
+      <div class="wk empty"><img src="../../../../app/assets/art/off/ask.png" alt=""><span>3</span></div>
+      <div class="wk empty"><img src="../../../../app/assets/art/off/think.png" alt=""><span>4</span></div>
+      <div class="wk rose"><img src="../../../../app/assets/art/read.png" alt=""><span>Ich lese weiter</span></div>
+      <div class="wk empty"><img src="../../../../app/assets/art/off/speak.png" alt=""><span>6</span></div>
+      <div class="wk empty now"><img src="../../../../app/assets/art/off/rest.png" alt=""><span>7</span></div>
+      <div class="wk empty"><img src="../../../../app/assets/art/off/lift.png" alt=""><span>8</span></div>
+      <div class="wk empty"><img src="../../../../app/assets/art/off/week-09.png" alt=""><span>9</span></div>
+    </div>
+  </div></div>
+  <div>
+    <h2>Fifty cards to win in a year</h2>
+    <p>Five days in a week win that week’s card: a scene, and a short sentence to use.</p>
+    <ul class="pairs" style="margin-top:12px">
+      <li><b>This week</b>On top in full color, with one bar for each day. In the collection it keeps a 3 px ink line until it is won.</li>
+      <li><b>Won</b>Color, picture and sentence. A tap opens it large, and the picture pops in once.</li>
+      <li><b>Not won</b>A pale print and the number. Nobody comments on a missed week.</li>
+    </ul>
+    <p class="soft" style="margin-top:12px">On the cards: I keep at it, I listen, I keep reading, I take a break.</p>
+  </div>
+</div></section>
+
+<section id="cast">
+  <h2>Four people and one dachshund</h2>
+  <p class="lead">Each person is one simple shape with very long arms and legs. Skin is a flat, unnatural color. Playful, a little absurd, made for adults, and always doing something.</p>
+  <div class="g g4">
+    <div class="c yellow who"><img src="../../../../app/assets/art/week-33.png" alt="Mila rides a red bicycle"><p class="serif">Mila</p><p>A tall bean. Coral pink, high bun, blue coat, long red scarf.</p></div>
+    <div class="c rose who"><img src="../../../../app/assets/art/week-10.png" alt="Jonas makes a speech on a small box"><p class="serif">Jonas</p><p>A ball. Blue, short beard, red hat, white shirt with a red stripe.</p></div>
+    <div class="c sky who"><img src="../../../../app/assets/art/ask.png" alt="Ama raises a finger to ask"><p class="serif">Ama</p><p>A wide triangle. Dark teal, a cloud of black curls, striped sweater.</p></div>
+    <div class="c mint who"><img src="../../../../app/assets/art/week-14.png" alt="Kim tries one roller skate"><p class="serif">Kim</p><p>A small rectangle. Lilac, black bob, round glasses, red dungarees.</p></div>
+  </div>
+  <div class="c rose dog"><img src="../../../../app/assets/art/week-25.png" alt="Kim sits in the middle of an extremely long dachshund"><div><p class="serif" lang="de">Der Dackel</p><p>Absurdly long and low, rust brown, dark ears, red collar. He pulls, carries and waits. He never nags.</p></div></div>
+  <div class="g g2" style="margin-top:44px;gap:34px">
+    <div><h3>How a picture is made</h3><p>Flat color, crisp edges, a few thin ink lines. One uneven white circle behind the scene, some small white stars. One clear action that still reads at the size of a stamp. No text, no gradient, no shadow, no frame. The words beside it always say the same, so nobody needs the picture.</p></div>
+    <div><h3>Colors inside pictures only</h3><ul class="dots"><li><i style="background:#DC3F4A"></i>#DC3F4A</li><li><i style="background:#2C62C9"></i>#2C62C9</li><li><i style="background:#12675E"></i>#12675E</li><li><i style="background:#E86A92"></i>#E86A92</li><li><i style="background:#A68BE0"></i>#A68BE0</li><li><i style="background:#84412C"></i>#84412C</li></ul><p style="margin-top:14px">Plus ink and white. They never color a button, a card or a word.</p></div>
+  </div>
+</section>
+
+<section id="voice">
+  <h2>Facts first, then stop</h2>
+  <p class="lead">Say what to do or what happened, in one or two short sentences. German first, at B1 or below; Portuguese is one tap away.</p>
+  <div class="say">
+    <div class="c mint"><p class="serif" lang="de">Der Tag zählt.</p><p>The day counts.</p></div>
+    <div class="c empty no"><p class="serif" lang="de">Super, du bist wieder da</p><p>Great, you’re back. Not ours: praise for showing up.</p></div>
+    <div class="c mint"><p class="serif" lang="de">Fünf Wörter warten</p><p>Five words are waiting.</p></div>
+    <div class="c empty no"><p class="serif" lang="de">Nur noch heute, sonst ist alles weg</p><p>Today only, or it is all gone. Not ours: fear of losing something.</p></div>
+    <div class="c mint"><p class="serif" lang="de">Das ergibt keinen Sinn.</p><p>That makes no sense. The natural sentence, and nothing more.</p></div>
+    <div class="c empty no"><p class="serif" lang="de">Hier brauchst du den Akkusativ</p><p>You need the accusative here. Not ours: grammar talk.</p></div>
+    <div class="c mint"><p class="serif" lang="de">Die letzte Sicherung hat nicht geklappt. Wähle den Ordner noch einmal.</p><p>The last backup did not work. Choose the folder again.</p></div>
+    <div class="c empty no"><p class="serif" lang="de">Ups, da ist etwas schiefgelaufen</p><p>Oops, something went wrong. Not ours: it does not say what broke or what to do.</p></div>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>Do and don’t</h2>
+  <div class="g g2" style="margin-top:20px">
+    <div><div class="c sky full"><img class="art" src="../../../../app/assets/art/rest.png" alt=""><div class="fit" style="--n:6;--max:44px"><span lang="de">Fertig für heute</span></div><p class="mid" lang="de">Morgen geht es weiter.</p><span class="btn big" lang="de">Karteikarten</span></div><p style="margin-top:12px"><b>Do.</b> One picture, one message, one way on. When the day is done, even the button gets quiet. (Done for today. It goes on tomorrow. Flash cards.)</p></div>
+    <div><div class="c sky full wrong"><span class="tag" lang="de">12 Tage</span><div class="two"><img src="../../../../app/assets/art/lift.png" alt=""><img src="../../../../app/assets/art/week-11.png" alt=""></div><div class="fit" style="--n:6;--max:44px"><span lang="de" style="color:#fff">Fertig für heute</span></div><p class="mid" lang="de">Mach weiter oder sieh dir dein Jahr an.</p><span class="btn main big" lang="de">Karteikarten</span><span class="btn main big" lang="de">Mein Jahr</span></div><p style="margin-top:12px"><b>Don’t.</b> Two pictures, a badge that counts a streak, white letters on color, two dark buttons, two messages.</p></div>
+  </div>
+  <div class="g g2" style="margin-top:44px;gap:34px">
+    <div><h3>Always</h3><ul class="rules"><li>Ink on color.</li><li>German in the serif, line height 1.32 or more.</li><li>Real numbers, counted by the app.</li><li>A word next to every color that means something.</li><li>Stillness. The only movement is a won card, and it stays still when the phone asks for less motion.</li></ul></div>
+    <div><h3>Never</h3><ul class="rules"><li>Shadows, gradients, gloss, confetti.</li><li>A screen, a tab or a button for something that is not built yet.</li><li>Orange as a brand color, or green with a bird.</li><li>Exclamation marks.</li><li>Characters or scenes copied from someone else’s cards.</li></ul></div>
+  </div>
+</section>
+</main>
+</body>
+</html>

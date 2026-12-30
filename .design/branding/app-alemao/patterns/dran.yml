@@ -1,0 +1,185 @@
+# Dran: the values, read from the app's code (app/src/ui.tsx, parts.tsx, Today.tsx, YearTab.tsx).
+# If this file and the code disagree, the code is right and this file is out of date.
+# Sizes are density-independent pixels in the app and px here.
+name: dran
+description: Illustrated cards on warm paper. One card, one message, one thing to do.
+tags: [illustrated, cards, flat-color, warm, playful, calm, serif-display, mobile]
+source: brand
+
+tokens:
+  color:
+    # Core
+    background: "#FFFDF8"            # Paper: the page
+    foreground: "#1F1C1A"            # Ink: text and the one big button
+    card: "#FFFFFF"                  # White: panels and plain buttons on a colored card. The big cards use the four colors below.
+    card-foreground: "#1F1C1A"
+    popover: "#FFFFFF"               # the app has no popovers; same as card
+    popover-foreground: "#1F1C1A"
+    primary: "#1F1C1A"               # the one dark button
+    primary-foreground: "#FFFFFF"
+    secondary: "#FFFFFF"             # plain button on a colored card
+    secondary-foreground: "#1F1C1A"
+    accent: "#FFD56B"                # Yellow: do this now
+    accent-foreground: "#1F1C1A"
+    muted: "#EFEAE1"                 # Empty: weeks not won, plain parts
+    muted-foreground: "#645D57"      # Soft ink: on paper, white or empty only
+    destructive: "#9B1C2A"           # Bad: text that says something broke; never a surface
+    border: "#1F1C1A"                # only inputs and this week's small card have a border
+    input: "#1F1C1A"
+    ring: "#1F1C1A"                  # the app draws no focus ring of its own; ink if a web page needs one
+
+    # Sidebar: the app has none; same values as the page
+    sidebar: "#FFFDF8"
+    sidebar-foreground: "#1F1C1A"
+    sidebar-primary: "#1F1C1A"
+    sidebar-primary-foreground: "#FFFFFF"
+    sidebar-accent: "#EFEAE1"
+    sidebar-accent-foreground: "#1F1C1A"
+    sidebar-border: "#EFEAE1"
+    sidebar-ring: "#1F1C1A"
+
+    # Chart: the app has no charts, only numbers and bars. These are the card colors and ink, not a tested chart palette.
+    chart-1: "#1F1C1A"
+    chart-2: "#FFD56B"
+    chart-3: "#A2D2F4"
+    chart-4: "#A8E0BD"
+    chart-5: "#F8C5D6"
+
+    # Extras: the names come from the schema. Surfaces with ink text, never text colors.
+    success: "#A8E0BD"               # Mint: new, right, known
+    warning: "#FFD56B"               # Yellow: "Fast" (almost)
+    info: "#A2D2F4"                  # Sky: questions, rest, the microphone is on
+
+    # Brand names for the four card colors
+    yellow: "#FFD56B"
+    sky: "#A2D2F4"
+    mint: "#A8E0BD"
+    rose: "#F8C5D6"                  # results, wrong, not known
+
+  typography:
+    font-family-primary: "Figtree, system-ui, sans-serif"
+    font-family-display: "'Libre Caslon Condensed', Georgia, serif"
+    font-family-mono: "Figtree, system-ui, sans-serif"   # there is no monospace letter; the schema wants a value
+    font-weight-heading: 500
+    font-weight-body: 400
+    font-weight-strong: 600
+    font-size-base: "17px"
+    line-height-base: 1.41           # 24 / 17
+    line-height-display: 1.32        # the least the serif needs; Android cuts g and y below it
+    letter-spacing-display: "-0.012em"   # titles only
+    font-size-title-max: "60px"      # shrinks until the longest word fits, never below 16
+    font-size-german: "26px"
+    font-size-heading: "26px"        # line height 35
+    font-size-reading: "20px"        # line height 31
+    font-size-soft: "16px"           # line height 22
+
+  shape:
+    border-radius-sm: "18px"         # inputs, small week cards
+    border-radius-md: "22px"         # white panels on a card
+    border-radius-lg: "30px"         # the full card (28 for a card on a page that scrolls)
+    border-radius-button: "24px"     # height 48
+    border-radius-button-big: "32px" # height 64
+    border-width: "1.5px"            # inputs
+
+  elevation:
+    # Flat. Nothing casts a shadow.
+    shadow-sm: "none"
+    shadow-md: "none"
+    shadow-lg: "none"
+    shadow-xl: "none"
+
+  spacing:
+    base: 2
+    scale: [4, 6, 8, 10, 12, 14, 16, 18, 20]
+
+  motion:
+    duration-fast: "0ms"             # presses change at once
+    duration-normal: "420ms"         # the only animation: a won card's picture pops in
+    easing: "cubic-bezier(0.333, 1.667, 0.667, 1)"   # the same curve as Easing.out(Easing.back(2))
+
+dark_mode:
+  # Dran is light only. There is no dark theme to describe.
+  # The schema wants this block, so it repeats the light values on purpose.
+  color:
+    background: "#FFFDF8"
+    foreground: "#1F1C1A"
+    card: "#FFFFFF"
+    card-foreground: "#1F1C1A"
+    muted: "#EFEAE1"
+    muted-foreground: "#645D57"
+    border: "#1F1C1A"
+    input: "#1F1C1A"
+    sidebar: "#FFFDF8"
+    sidebar-border: "#EFEAE1"
+
+intensity:
+  variance: 3    # the same card every time; color and picture change
+  motion: 2      # one small pop when a card is won
+  density: 2     # one message, lots of air
+
+patterns:
+  card:
+    border: "none"
+    shadow: "none"
+    radius: "30px full card, 28px on a scrolling page, 22px white panel, 18px small week card"
+    background: "one flat color: yellow, sky, mint or rose"
+    padding: "18px, gap 14px (scrolling page: 20px, gap 12px)"
+  button-primary:
+    background: "ink; one per screen"
+    border: "none"
+    text: "white, Figtree SemiBold 20/26"
+    radius: "32px at 64px high"
+  button-secondary:
+    background: "white on a color, empty on white or paper"
+    border: "none"
+    text: "ink, Figtree SemiBold 16/21"
+    radius: "24px at 48px high"
+  input:
+    border: "1.5px ink; none for the large writing field"
+    radius: "18px (22px for the large writing field)"
+    background: "white, min height 54px, Figtree 18"
+    focus: "the phone's own cursor; the box does not change"
+  badge:
+    shape: "none; Dran has no badges"
+    text: "a fact goes in the line above the card"
+  nav:
+    style: "three words at the bottom: Heute, Wörter, Jahr; 60px high, no icons"
+    links: "current: ink, SemiBold, 3px ink line; others: soft ink, Regular"
+  layout:
+    archetype: "single-card"
+    max-width: "phone width, 14px at the sides"
+    section-spacing: "12px between card and buttons"
+    grid-gap: "10px between week cards, three in a row"
+    surfaces: "clean flat color on paper"
+    decoration: "one picture with its white circle; nothing else"
+
+constraints:
+  never:
+    - "Two pictures or two messages on one card"
+    - "Shadows, gradients, textures or gloss"
+    - "Badges, streaks, confetti or countdowns"
+    - "White or soft ink text on yellow, sky, mint or rose"
+    - "Text inside a picture"
+    - "The serif below a line height of 1.32"
+    - "Orange as a brand color, or the dog on violet"
+    - "Exclamation marks, praise for showing up, grammar explanations"
+  always:
+    - "One card per screen, one thing to do"
+    - "Ink text on color"
+    - "A touch target of at least 48px"
+    - "The words say everything the picture says"
+    - "Respect the phone's reduced motion setting"
+
+effects:
+  interaction-vocabulary: [press-shrink, card-pop]
+  hover:
+    card: "none; a phone has no hover"
+    button: "none"
+  active:
+    button: "press-shrink: scale 0.97, at once"
+  focus:
+    general: "system default; a web page uses a 3px ink outline"
+  transition: "none; card-pop is scale 0.8 to 1 in 420ms"
+
+compatibility: []
+clashes: []
