@@ -74,3 +74,12 @@ export function testDue(log: Entry[], now: Date): 'first' | 'again' | null {
   if (!last) return 'first';
   return now.getTime() - new Date(last.at).getTime() >= 30 * 86400000 ? 'again' : null;
 }
+
+/** The names under which a half-done piece is kept. */
+export const placeOf = (part: 'text' | 'pick' | 'retell' | 'write', what: string) => `${part}/${what}`;
+/** Keeps the last few places only. No data forgets the place; nothing to change gives null. */
+export function withPlace(places: Record<string, unknown>, id: string, data: unknown): Record<string, unknown> | null {
+  if (!data && !(id in places)) return null;
+  const others = Object.entries(places).filter(([k]) => k !== id);
+  return Object.fromEntries(data ? [...others.slice(-4), [id, data]] : others);
+}

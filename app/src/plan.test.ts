@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Word } from './memory.ts';
-import { countWords, keepers, newWords, perMinute, sentences, sums, testDue, usedIn, UNITS, type Entry } from './plan.ts';
+import { countWords, keepers, newWords, perMinute, sentences, sums, testDue, usedIn, UNITS, withPlace, type Entry } from './plan.ts';
 import { readBetter, readPack } from './teach.ts';
 
 const word = (w: string, hit: string, started = true): Word => ({ id: w, typed: w, place: '', addedAt: '2027-01-04', forgot: 0, startedAt: started ? '2027-01-04' : undefined, info: { word: w, plural: '', german: 'x', portuguese: 'y', sentences: [{ text: hit, hit }] } });
@@ -46,4 +46,14 @@ test('a week from Claude keeps the right answers right, and an incomplete one is
 test('only what was really said is shown as said', () => {
   const r = readBetter(JSON.stringify({ pairs: [{ said: 'ich habe gegangen', natural: 'ich bin gegangen' }, { said: 'nie gesagt', natural: 'x' }, { said: 'nach Hause', natural: 'Nach Hause.' }], reply: ' Hallo ' }), 'Ich habe gegangen nach Hause.');
   assert.deepEqual(r, { pairs: [{ said: 'ich habe gegangen', natural: 'ich bin gegangen' }], reply: 'Hallo' });
+});
+
+test('a place is kept, replaced, forgotten, and only a few stay', () => {
+  let p: Record<string, unknown> = {};
+  for (const n of [1, 2, 3, 4, 5, 6]) p = withPlace(p, `text/${n}`, { y: n })!;
+  assert.deepEqual(Object.keys(p), ['text/2', 'text/3', 'text/4', 'text/5', 'text/6']);
+  p = withPlace(p, 'text/3', { y: 9 })!;
+  assert.deepEqual([p['text/3'], Object.keys(p).length], [{ y: 9 }, 5]);
+  assert.equal('text/3' in withPlace(p, 'text/3', null)!, false);
+  assert.equal(withPlace(p, 'text/none', null), null);
 });

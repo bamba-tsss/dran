@@ -5,12 +5,12 @@ import { ask, buildBody, ClaudeError, cost, parse, say, speakIn, type Message, t
 import { readWords, wordsRequest, WORDS_SCHEMA, WORDS_SYSTEM } from './complete';
 import { applyGrade, todayQueue, type Grade, type Info, type Step, type Word } from './memory';
 import { pickFolder, removeBackup, writeBackup } from './files';
-import { newWords, UNITS, usedIn, type Entry, type Pack } from './plan';
+import { newWords, UNITS, usedIn, type Entry, type Pack, withPlace } from './plan';
 import { addReview, dropItem, loadItems, loadKey, loadReviews, putItem, replaceAll } from './store';
 import { BETTER_SCHEMA, BETTER_SYSTEM, LOOKUP_SCHEMA, LOOKUP_SYSTEM, PACK_SCHEMA, PACK_SYSTEM, packRequest, readBetter, readPack, readTopics, talkSystem, TOPICS_SCHEMA, TOPICS_SYSTEM, topicsRequest, type Meaning } from './teach';
 import { addAnswer, closeDay, dayKey, NO_DAYS, weekOf, type Days } from './week';
 
-export type Settings = { lang: 'de' | 'pt'; cap: number; month: string; spent: number; topics?: string[]; boring?: string[]; later?: string; reportSeen?: number; folder?: string; backups?: string[]; backupAt?: string; backupFailed?: boolean; laterBackup?: string; talk?: { unit: string; log: Message[]; line: string; said: { text: string; secs: number }[] } };
+export type Settings = { lang: 'de' | 'pt'; cap: number; month: string; spent: number; topics?: string[]; boring?: string[]; later?: string; reportSeen?: number; folder?: string; backups?: string[]; backupAt?: string; backupFailed?: boolean; laterBackup?: string; places?: Record<string, unknown>; talk?: { unit: string; log: Message[]; line: string; said: { text: string; secs: number }[] } };
 const MODEL = 'claude-opus-5-6';
 const FAST = 'claude-haiku-5-5';
 const monthOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
@@ -61,6 +61,11 @@ export function useApp() {
     putItem('settings', now.current.settings);
     showSettings(now.current.settings);
   }, []);
+
+  const keepPlace = useCallback((id: string, data: unknown) => {
+    const places = withPlace(now.current.settings.places ?? {}, id, data);
+    if (places) putSettings({ places });
+  }, [putSettings]);
 
   const spentNow = () => (now.current.settings.month === monthOf(new Date()) ? now.current.settings.spent : 0);
 
@@ -166,7 +171,7 @@ export function useApp() {
   }, [pending, apiKey]);
 
   return {
-    words, days, settings, putSettings, apiKey, setApiKey, filling, problem, fill,
+    words, days, settings, putSettings, keepPlace, apiKey, setApiKey, filling, problem, fill,
     waiting: words.filter((w) => !w.info && !w.unclear).length,
     spent: spentNow(),
     log, addLog, pack: packNow(), task: taskNow(), writing, packProblem,

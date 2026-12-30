@@ -3,7 +3,8 @@ import { Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { Better } from './Better';
 import type { Message } from './claude';
 import { clock, German, Page, useBack } from './parts';
-import { countWords, perMinute, ROUNDS, TURNS, type Entry } from './plan';
+import { countWords, perMinute, placeOf, ROUNDS, TURNS, type Entry } from './plan';
+import { usePlace } from './place';
 import type { T } from './strings';
 import type { AppState } from './useApp';
 import { Art, Btn, Title, Top, c, s } from './ui';
@@ -103,19 +104,21 @@ export function Talk({ app, t, task, opening, done, close }: Props & { task: 'ta
 /** The same story three times, each time with less time. */
 export function Retell({ app, t, title, done, close }: Props & { title: string }) {
   const { width } = useWindowDimensions();
-  const [round, setRound] = useState(0);
-  const [pace, setPace] = useState<number[]>([]);
+  const { before, now } = usePlace<{ pace: number[]; all: Spoken[] }>(app, placeOf('retell', title));
+  const [round, setRound] = useState(before?.pace.length ?? 0);
+  const [pace, setPace] = useState<number[]>(before?.pace ?? []);
   const [note, setNote] = useState('');
   const [saved, setSaved] = useState<Saved | null>(null);
-  const all = useRef<Spoken[]>([]);
+  const all = useRef<Spoken[]>(before?.all ?? []);
+  now.current = () => (saved || !pace.length || pace.length > 2 ? null : { pace, all: all.current });
   const limit = ROUNDS[Math.min(round, 2)];
   const mic = useSpeech((x) => {
     all.current.push(x);
-    const now = [...pace, perMinute(countWords(x.text), x.secs)];
-    setPace(now);
+    const paces = [...pace, perMinute(countWords(x.text), x.secs)];
+    setPace(paces);
     if (round < 2) return setRound(round + 1);
     const text = x.text;
-    setSaved({ at: app.addLog({ kind: 'speak', secs: all.current.reduce((a, y) => a + y.secs, 0), wpm: now[2], words: countWords(text), text }), text, note: t.perMin(now[2]) });
+    setSaved({ at: app.addLog({ kind: 'speak', secs: all.current.reduce((a, y) => a + y.secs, 0), wpm: paces[2], words: countWords(text), text }), text, note: t.perMin(paces[2]) });
   }, (p) => setNote(t[p]));
   useBack(close);
   if (saved) return <Better app={app} t={t} at={saved.at} request={JSON.stringify({ kind: 'speech', task: `retelling the story "${title}"`, said: saved.text })} source={saved.text} note={saved.note} done={done} />;

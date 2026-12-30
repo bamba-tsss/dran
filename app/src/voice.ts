@@ -50,11 +50,11 @@ export function useSpokenWord(onGuesses: (g: string[]) => void, onProblem: (p: '
 }
 
 /** Reads sentences one after the other. The second voice is for the second person in an interview. */
-export function useReader(lines: { text: string; second?: boolean }[]) {
+export function useReader(lines: { text: string; second?: boolean }[], start?: { line: number; heard: boolean }) {
   const [at, setAt] = useState<number | null>(null);
-  const [heard, setHeard] = useState(false);
+  const [heard, setHeard] = useState(start?.heard ?? false);
   const [failed, setFailed] = useState(false);
-  const place = useRef(0);
+  const place = useRef(start?.line ?? 0);
   useEffect(() => hush, []);
   async function play(from = place.current) {
     const mine = ++run;
@@ -73,7 +73,7 @@ export function useReader(lines: { text: string; second?: boolean }[]) {
     };
     next(from);
   }
-  return { at, heard, failed, play, pause: () => { hush(); setAt(null); } };
+  return { at, heard, failed, play, where: () => ({ line: place.current, heard }), pause: () => { hush(); setAt(null); } };
 }
 
 export type Spoken = { text: string; secs: number; uri?: string };

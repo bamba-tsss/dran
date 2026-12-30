@@ -26,7 +26,7 @@ export function Test({ app, t, again, close }: { app: AppState; t: T; again: boo
   const part = (name: string) => t.part(name, 4 - steps.length + at + 1 - (again ? 2 : 0), again ? 2 : 4);
   if (step === 'listen' || step === 'read') return <Understand key={step} app={app} t={t} story={step === 'listen' ? HEAR : READ} mode={step} test label={part(step === 'listen' ? t.stepListen : t.stepRead)} done={save} close={close} />;
   if (step === 'speak') return <Monologue t={t} label={part(t.stepSpeak)} ask={t.testSpeak} done={save} close={close} />;
-  if (step === 'write') return <WriteBox t={t} part={part(t.stepWrite)} ask={t.testWrite} label={t.finish} send={save} close={close} />;
+  if (step === 'write') return <WriteBox app={app} t={t} part={part(t.stepWrite)} ask={t.testWrite} label={t.finish} send={save} close={close} />;
   return <Result app={app} t={t} again={again} close={close} />;
 }
 function Result({ app, t, again, close }: { app: AppState; t: T; again: boolean; close: () => void }) {

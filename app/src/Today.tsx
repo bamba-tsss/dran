@@ -5,7 +5,7 @@ import type { T } from './strings';
 import type { AppState } from './useApp';
 import { Art, Btn, Title, Top, c, s } from './ui';
 import { Steps } from './parts';
-import { testDue, UNITS } from './plan';
+import { placeOf, testDue, UNITS } from './plan';
 import { unitSkill } from './Unit';
 import { dayKey, daysThisWeek, weekAt, weekOf, WORD_DAYS } from './week';
 
@@ -25,7 +25,14 @@ export function Today({ app, t, begin, toWords, go }: { app: AppState; t: T; go:
   const unitDone = !!pack?.done.includes(dayKey(now));
   const at = pack ? Math.min(UNITS.length - 1, pack.done.length - (unitDone ? 1 : 0)) : 0;
   const skill = unitSkill(at);
-  const unit = { label: t.go, go: () => go('unit') };
+  // A piece left halfway says so.
+  const kept = Object.keys(app.settings.places ?? {});
+  const task = UNITS[at].task;
+  const talking = !!pack && !!app.settings.talk?.unit.startsWith(`${pack.week}/${at}/`);
+  const open = !!pack && !unitDone && (!pack.half ? kept.includes(placeOf('text', pack.texts[at].title))
+    : task === 'retell' ? kept.includes(placeOf('retell', pack.texts[at].title))
+    : task === 'message' || task === 'opinion' ? kept.includes(placeOf('write', pack[task])) : talking);
+  const unit = { label: open ? t.next : t.go, go: () => go('unit') };
   // Last week's report comes first in a new week, then the test, then the day's work.
   const news = week > 1 && (app.settings.reportSeen ?? 0) < week - 1 && (app.log.some((e) => !e.test && weekAt(e.at) === week - 1) || app.days.done.some((k) => weekAt(`${k}T12:00:00`) === week - 1));
   const test = app.settings.later === dayKey(now) ? null : testDue(app.log, now);

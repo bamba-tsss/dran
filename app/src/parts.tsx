@@ -1,6 +1,6 @@
 // Pieces shared by the training screens.
-import { useEffect, type ReactNode } from 'react';
-import { BackHandler, ScrollView, Text, View } from 'react-native';
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { BackHandler, ScrollView, type ScrollViewInstance, Text, View } from 'react-native';
 import { c, font, s } from './ui';
 
 export function useBack(close: () => void) {
@@ -10,10 +10,16 @@ export function useBack(close: () => void) {
   }, [close]);
 }
 /** The colored card that fills the screen, with the buttons below it. */
-export function Page({ color, children, foot, flat, id }: { color: string; children: ReactNode; foot?: ReactNode; flat?: boolean; id?: string }) {
+export function Page({ color, children, foot, flat, id, y }: { y?: RefObject<number>; color: string; children: ReactNode; foot?: ReactNode; flat?: boolean; id?: string }) {
+  // With `y` the page opens where it was left, and remembers how far it was scrolled.
+  const view = useRef<ScrollViewInstance>(null);
+  const back = useRef(y?.current ?? 0);
   return (
     <>
-      <ScrollView key={id} style={{ flex: 1, marginBottom: foot ? 0 : 14 }} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.full, { backgroundColor: color }, flat && { paddingBottom: 0 }]}>{children}</ScrollView>
+      <ScrollView key={id} ref={view} scrollEventThrottle={100}
+        onScroll={y ? (e) => { if (!back.current) y.current = e.nativeEvent.contentOffset.y; } : undefined}
+        onContentSizeChange={() => { if (!back.current) return; view.current?.scrollTo({ y: back.current, animated: false }); back.current = 0; }}
+        style={{ flex: 1, marginBottom: foot ? 0 : 14 }} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.full, { backgroundColor: color }, flat && { paddingBottom: 0 }]}>{children}</ScrollView>
       {foot ? <View style={{ gap: 8, paddingVertical: 12 }}>{foot}</View> : null}
     </>
   );

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Text, useWindowDimensions, View } from 'react-native';
 import { German, Page, useBack } from './parts';
-import { countWords, perMinute, sentences, type Entry, type Text as Story } from './plan';
+import { countWords, perMinute, placeOf, sentences, type Entry, type Text as Story } from './plan';
 import { Pick } from './Pick';
+import { usePlace } from './place';
 import type { T } from './strings';
 import { Tappable } from './Tappable';
 import type { Meaning } from './teach';
@@ -12,36 +13,52 @@ import { hush, useReader } from './voice';
 
 type Props = { app: AppState; t: T; story: Story; mode: 'listen' | 'read'; label?: string; done: (e: Omit<Entry, 'at'>) => void; close: () => void; test?: boolean };
 
+type Stage = 'listen' | 'ask' | 'text' | 'pick';
+type Place = { stage: Stage; ask: number; picked: number | null; right: number; help: number; secs: number; readSecs: number; line: number; heard: boolean; y: number; result: Omit<Entry, 'at'> | null };
+
 /** Listening: hear it, answer, then read along. Reading: read it, answer. */
 export function Understand({ app, t, story, mode, label, done, close, test }: Props) {
   const { width } = useWindowDimensions();
-  const [stage, setStage] = useState<'listen' | 'ask' | 'text' | 'pick'>(mode === 'listen' ? 'listen' : 'text');
-  const [ask, setAsk] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [right, setRight] = useState(0);
+  const { before, now } = usePlace<Place>(app, placeOf('text', story.title));
+  const [stage, setStage] = useState<Stage>(before?.stage ?? (mode === 'listen' ? 'listen' : 'text'));
+  const [ask, setAsk] = useState(before?.ask ?? 0);
+  const [picked, setPicked] = useState<number | null>(before?.picked ?? null);
+  const [right, setRight] = useState(before?.right ?? 0);
   const [word, setWord] = useState<{ key: string; text: string; from: string } | null>(null);
   const [meaning, setMeaning] = useState<Meaning | null>(null);
   const [problem, setProblem] = useState('');
   const [kept, setKept] = useState<string[]>([]);
-  const help = useRef(0);
-  const began = useRef(Date.now());
-  const readFrom = useRef(Date.now());
-  const readSecs = useRef(0);
+  const help = useRef(before?.help ?? 0);
+  // The time away does not count: both clocks go on from what was already used.
+  const began = useRef(Date.now() - (before?.secs ?? 0) * 1000);
+  const readFrom = useRef(Date.now() - (before?.readSecs ?? 0) * 1000);
+  const readSecs = useRef(before?.readSecs ?? 0);
+  const y = useRef(before?.y ?? 0);
+  const over = useRef(false);
   const asked = useRef(0);
   const second = story.lines.find((l) => l.who && l.who !== story.lines.find((x) => x.who)?.who)?.who;
   const parts = useMemo(() => story.lines.flatMap((l, i) => sentences(l.text).map((text) => ({ text, line: i, second: !!second && l.who === second }))), [story, second]);
-  const reader = useReader(parts);
-  useBack(close);
+  const reader = useReader(parts, before);
+  const closeWord = () => { asked.current++; setWord(null); };
+  useBack(word ? closeWord : close);
   useEffect(() => hush, []);
 
   const total = countWords(story.lines.map((l) => l.text).join(' '));
   const top = <Top left={t.end} onLeft={close} right={label} />;
   const voice = <Btn big label={reader.at !== null ? t.pause : reader.heard ? t.hearAgain : t.hear} onPress={() => (reader.at !== null ? reader.pause() : reader.play())} />;
   const mute = reader.failed ? <Text style={[s.bad, s.mid]}>{t.noVoice}</Text> : null;
-  const result = useRef<Omit<Entry, 'at'> | null>(null);
+  const result = useRef<Omit<Entry, 'at'> | null>(before?.result ?? null);
+  const since = (from: number) => Math.round((Date.now() - from) / 1000);
+  const fresh = () => stage === (mode === 'listen' ? 'listen' : 'text') && y.current < 40 && !reader.where().line && !reader.heard;
+  now.current = () => (over.current || fresh() ? null : {
+    stage, right, help: help.current, secs: since(began.current), readSecs: stage === 'text' ? since(readFrom.current) : readSecs.current, y: stage === 'text' ? y.current : 0, result: result.current, ...reader.where(),
+    // An answer already given stays given, or it could be counted twice.
+    ask, picked,
+  });
+  const end = (entry: Omit<Entry, 'at'>) => { over.current = true; done(entry); };
   const finish = () => {
     const entry = measured();
-    if (!test) return done(entry);
+    if (!test) return end(entry);
     result.current = entry;
     setStage('pick');
   };
@@ -53,7 +70,7 @@ export function Understand({ app, t, story, mode, label, done, close, test }: Pr
   });
 
   // In the test the words come after the questions, so marking them changes no result.
-  if (stage === 'pick') return <Pick app={app} t={t} story={story} done={() => done(result.current!)} />;
+  if (stage === 'pick') return <Pick app={app} t={t} story={story} done={() => end(result.current!)} close={close} />;
   if (stage === 'listen') {
     return (
       <>
@@ -111,7 +128,7 @@ export function Understand({ app, t, story, mode, label, done, close, test }: Pr
   return (
     <>
       {top}
-      <Page color={reading ? c.yellow : c.mint} foot={
+      <Page id="text" y={y} color={reading ? c.yellow : c.mint} foot={
         <>
           {word ? (
             <View accessibilityLiveRegion="polite" style={{ borderRadius: 24, backgroundColor: c.empty, padding: 16, gap: 6 }}>
@@ -119,7 +136,7 @@ export function Understand({ app, t, story, mode, label, done, close, test }: Pr
               {meaning ? <><Text style={s.p}>{meaning.german}</Text><Text style={s.soft}>{meaning.portuguese}</Text></> : problem ? <Text style={s.bad}>{problem}</Text> : <Text style={s.p}>{t.asking}</Text>}
               <Row>
                 {meaning ? <Btn label={kept.includes(meaning.word) ? t.kept : t.keep} disabled={kept.includes(meaning.word)} color={c.card} onPress={() => { app.add(meaning.word, story.title); setKept([...kept, meaning.word]); }} /> : null}
-                <Btn label={t.back} color={c.card} onPress={() => { asked.current++; setWord(null); }} />
+                <Btn label={t.back} color={c.card} onPress={closeWord} />
               </Row>
             </View>
           ) : null}
