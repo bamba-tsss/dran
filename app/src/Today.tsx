@@ -44,6 +44,8 @@ export function Today({ app, t, begin, toWords, go }: { app: AppState; t: T; go:
     : test ? { color: c.yellow, scene: test === 'first' ? 'week-11' : 'week-28', title: test === 'first' ? t.testTitle : t.testAgain, text: test === 'first' ? t.testText : t.testAgainText, act: { label: t.testStart, go: () => go('test') }, second: { label: t.later, go: () => app.putSettings({ later: dayKey(now) }) }, plain: true }
     : unsafe ? { color: c.sky, scene: 'week-18', title: t.safeTitle, text: app.settings.backupFailed ? t.backupLost : t.safeText, act: { label: t.backupFolder, go: () => { app.chooseFolder().catch(() => app.putSettings({ backupFailed: true })); } }, second: { label: t.later, go: () => app.putSettings({ laterBackup: dayKey(now) }) }, plain: true }
     : pack?.half && !unitDone ? { color: c.yellow, scene: skill === 'write' ? 'week-24' : 'speak', title: skill === 'write' ? t.stepWrite : t.stepSpeak, text: pack.topic, act: unit }
+    // An exercise already started comes before the words, or it seems lost.
+    : open && pack && app.task === 'open' ? { color: c.yellow, scene: UNITS[at].mode === 'read' ? 'read' : 'listen', title: pack.texts[at].title, text: pack.topic, act: unit }
     : due.length ? { color: c.yellow, scene: 'walk', title: t.dueTitle(due.length), act: { label: t.go, go: () => begin(due, false) } }
     : app.writing ? { color: c.mint, scene: 'week-46', title: t.writingTitle, text: t.writingText, act: cards.length ? flash : word, calm: true }
     : app.task === 'open' ? (pack ? { color: c.yellow, scene: UNITS[at].mode === 'read' ? 'read' : 'listen', title: pack.texts[at].title, text: pack.topic, act: unit }
@@ -61,8 +63,8 @@ export function Today({ app, t, begin, toWords, go }: { app: AppState; t: T; go:
         <Title max={height < 640 ? 40 : 60} width={width - 64}>{now_.title}</Title>
         {now_.text ? <Text style={[s.p, s.mid]}>{now_.text}</Text> : null}
         {!now_.plain && (pack ? pack.done.length < UNITS.length || unitDone : app.task === 'open' || app.writing) ? <Steps steps={[
-          { label: t.stepWords, done: !due.length, now: !!due.length && !pack?.half },
-          { label: UNITS[at].mode === 'read' ? t.stepRead : t.stepListen, done: unitDone || !!pack?.half, now: !due.length && !unitDone && !pack?.half },
+          { label: t.stepWords, done: !due.length, now: !!due.length && !pack?.half && !open },
+          { label: UNITS[at].mode === 'read' ? t.stepRead : t.stepListen, done: unitDone || !!pack?.half, now: (open || !due.length) && !unitDone && !pack?.half },
           { label: skill === 'write' ? t.stepWrite : t.stepSpeak, done: unitDone, now: !unitDone && !!pack?.half },
         ]} /> : <View style={{ height: 6 }} />}
         <Btn kind={now_.calm ? 'plain' : 'main'} big label={now_.act.label} onPress={now_.act.go} />
