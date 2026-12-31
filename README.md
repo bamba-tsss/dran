@@ -37,8 +37,11 @@ It is for people from A2 to C1, not for the very first words. No ads, no account
   on your own, and it leaves the list. One tap starts a talk that gives you reasons to use it.
 - **It hears what you are missing.** Say a word in English or your own language in the middle of a German sentence, and
   after the talk you see the German word for it, in your own sentence. Later talks and texts bring it back.
-- **It follows how you are doing.** Your results and one tap after each exercise move your levels in small steps. Texts,
-  voice speed, talks and tasks go with them.
+- **It asks instead of guessing.** After listening you say on a slider how much you understood, before any question. If it
+  was little, it offers an easier version. Every question also takes "I don't know": you see the right answer, and Dran
+  learns where you are lost.
+- **It follows how you are doing.** Your results, what you say you understood and one tap after each exercise move your
+  levels in small steps. Texts, voice speed, talks and tasks go with them.
 
 ## What you do with it
 

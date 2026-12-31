@@ -111,6 +111,8 @@ Report, corrections and settings may hold more than one block. In the report and
 | Part | Rule |
 |----------|------|
 | question | after the tap, the right answer turns mint and a wrong choice turns rose |
+| "Weiß ich nicht" | the last choice under every question, quiet; after the tap it turns white, never rose, and the right answer turns mint |
+| slider | line 10 high, dot 40, touch area 64 high; steps of ten. White dot in the middle until the first touch, then ink with the number in the serif above |
 | flash card | three equal buttons: Nicht gewusst (rose), Fast (yellow), Gewusst (mint) |
 | tapped word | ink with white letters |
 | correction | "Du: …" in soft ink, the natural version in the serif; at most four |
