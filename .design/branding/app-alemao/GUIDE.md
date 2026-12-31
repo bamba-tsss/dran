@@ -9,7 +9,7 @@ A strict, calm trainer for people stuck in the middle of German. Du bist dran: i
 ## How it talks
 
 1. Say what to do or what happened. One or two short sentences, facts first.
-2. German first: the app's own words at B1 or below, the exercises at the person's level per skill. Portuguese is one tap away.
+2. German first: the app's own words at B1 or below, the exercises at the person's level per skill. English and Portuguese are one tap away.
 3. No praise for showing up. "Der Tag zählt." is enough.
 4. No guilt, no begging, no countdown to losing something.
 5. No grammar talk and no reasons why. Show a sentence instead.
@@ -21,15 +21,51 @@ A strict, calm trainer for people stuck in the middle of German. Du bist dran: i
 - One card per screen, one message on it, at most one dark button. If a screen needs a second message, it is a second screen.
 - One picture per card, never two. Air around it. No lines, lists or badges on a card. The report, the corrections and the settings are the exceptions: they are pages to read.
 - What is not built yet is not shown.
-- Heute says what to do. Wörter holds the tools (new word, Karteikarten, list, settings). Jahr holds the collection.
+- Heute says what to do. Reden is the open talk. Texte holds everything to read and hear beyond the day. Wörter holds the tools (new word, Karteikarten, list). Ziel holds the collection and the pace.
+
+## Finding the way
+
+Three kinds of pages, and nothing else.
+
+- **Tab:** its name on the left, one fact, and in the corner the face that leads to "Du". Same place on all five.
+- **Page on top of a tab:** "‹ Zurück" on the left, always one step to where the person came from; one fact on the right, never a page name. A page to look at keeps the bar at the bottom. While something is being done (exercise, talk, test) the bar is gone, and back still works: the place is kept. Inside an exercise the way back may name its goal, "‹ Zurück zum Text".
+- **Result:** no way back, only its one button.
+
+"Du" holds everything about the person and the app: notes, weak points, the week, then the settings. Nothing about the person or the app is set anywhere else. Tapping a tab always shows its first page. The phone's own back leads to Heute before it leaves the app.
 
 ## The game
 
-50 week cards for 2027. Five word days in a week win that week's card: a scene and a short sentence to use. A week not won shows a pale print of its picture and its number; nobody comments on a missed one. This week's card stands on top of the Jahr page in full color, with one bar per word day. A day counts when the words and that day's unit are both done. Without a Claude key, or once the week's five units are finished, the words alone decide (ten flash cards when none was due).
+50 cards. Five parts win a card: a scene and a short sentence to use. A part counts when the words and one unit are both done. Without a Claude key the words alone decide, one part a day at most (ten flash cards when none was due). Cards are won in order and never missed; the calendar has no say. The ones to come show a pale print and their number. The next card stands on top of the Ziel page in full color, with one bar per part.
 
-## The week
+The person chooses the pace: one part on five days, one every day, or two on five days. The app names the month in which the last card is won, counted from what is really left. Whoever does less sees a later month, and nobody comments on it. When the parts for the day or the week are done, Heute rests, and "Noch ein Teil" is always there. Weeks from Monday to Sunday exist only in the report and in "Diese Woche 3 von 10 Teilen".
 
-One topic a week, chosen from three suggestions or typed in. Five units, one a day at most: hear or read a text, then use it (talk, message, retell in 3/2/1 minutes, debate, opinion). Heute shows the day as three bars: words, understand, use. Listening comes before the text. Corrections come only at the end, at most three, as "Du: … / natural version". The first test and its monthly repeat stand in front of the day's work and can be put off until tomorrow. The test says which of its four parts is running. After the questions on a text, words the learner did not know can be tapped: they turn ink with white letters and go to the cards. A talk left halfway goes on where it stopped. The report shows counts next to last week's, with no verdict.
+## A missing word
+
+A word said in another language is not a mistake. It gets no red and no crossing out: a sky card with "Du hast „deadline“ gesagt. Auf Deutsch:", the German word large, the person's own thought in German, and "Wort merken". It stands below the mistakes; without mistakes it is the title of the page. Nobody waits for it during a talk.
+
+## A topic
+
+One topic for five parts, chosen from three suggestions or typed in; after the fifth comes the next one. Each part is a unit: hear or read a text, then use it (talk, message, retell in 3/2/1 minutes, debate, opinion). Heute shows the day as three bars: words, understand, use. Listening comes before the text. Corrections come only at the end, at most four, as "Du: … / natural version". The first test and its monthly repeat stand in front of the day's work and can be put off until tomorrow. The test says which of its four parts is running; its second text to hear and to read is harder or easier, depending on the first. What was left out says "noch offen", never zero. After the questions on a text, words the learner did not know can be tapped: they turn ink with white letters and go to the cards. A talk left halfway goes on where it stopped. The report shows counts next to last week's, with no verdict.
+
+## Knowing the person
+
+Once, after the first test, Heute asks for a first talk: first language, then five questions. It is no exercise: nothing is corrected or counted, and typing in one's own language is fine. Claude turns it into short notes in simple German, and adds to them after talks, opinions and tests. The notes page (on the person's own page) shows every note; what the person wrote or deleted always wins. Notes are used, never recited, and the app never comments on them.
+
+## The welcome
+
+Four cards for a new person: app language, first language, what Dran is and for whom, the Claude key or later. Someone with data never sees it. A restored backup brings no key, so the key card still comes.
+
+## What goes wrong again
+
+A mistake made at least twice stands under "Das üben wir noch": wrong and right sentence, no grammar word, three bars for three different days said right on one's own. The same mistake again empties the bars, without a comment. "Im Gespräch üben" starts a talk that gives reasons to use it and never names it. What is mastered stays as a quiet list.
+
+## The open talk
+
+Reden starts a talk at any time, with or without a topic, with no number of turns and no end but the person's. A talk left halfway goes on where it stopped. Corrections come only after "Gespräch beenden". It counts for minutes and for the speaking level, never as a part: the day's work stays the day's work. The last talks are kept as one or two sentences each, on the notes page, and can be deleted there.
+
+## Texts beyond the topic
+
+Texte has three parts: something longer to hear (5 or 10 minutes), a text of one's own, and the list of all texts. A pasted text is never changed; an easier version comes first if asked for, and the real one waits behind it. It works without a Claude key too, then without questions. A pasted text never moves the level, because it is as hard as it is; long listening does. Texts of a topic join the list once understood. Nothing here counts for the day, only for the minutes. The screen stays on while something is read aloud. When the day is done, Heute points here.
 
 ## Colors
 
@@ -40,13 +76,13 @@ One topic a week, chosen from three suggestions or typed in. Five units, one a d
 | Soft ink | #645D57 | Secondary text, on paper, empty or white |
 | White | #FFFFFF | Buttons, panels and inputs on a card |
 | Dark red | #9B1C2A | Error text, and real mistakes in the person's German (crossed out). Never for a correct but unusual sentence |
-| Empty | #EFEAE1 | Weeks not won (with a pale print), plain parts |
+| Empty | #EFEAE1 | Cards not won (with a pale print), plain parts |
 | Yellow | #FFD56B | Do this now |
 | Sky | #A2D2F4 | Questions, rest |
 | Mint | #A8E0BD | New, and "known" |
 | Rose | #F8C5D6 | Results, and "not known" |
 
-Text on color is always ink, errors are dark red. On the Jahr page the four colors only take turns.
+Text on color is always ink, errors are dark red. On the Ziel page the four colors only take turns.
 
 ## Letters
 

@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { ART, PRINT } from './art';
+import { ART, PRINT, YOU } from './art';
 import type { Color, Scene } from './cards';
 
 // Dran: one card, one message, one thing to do.
@@ -49,13 +49,30 @@ export function Btn({ label, onPress, kind = 'plain', big, on, disabled = false,
 /** A colored part of a page that scrolls. */
 export const Card = ({ children, color = c.empty }: { children: ReactNode; color?: string }) => <View style={[s.card, { backgroundColor: color }]}>{children}</View>;
 export const Row = ({ children }: { children: ReactNode }) => <View style={s.row}>{children}</View>;
-/** The line above a card. */
-export const Top = ({ left, right, onLeft }: { left: string; right?: string; onLeft?: () => void }) => (
+/** The line above a page that is not a tab: one step back on the left, one fact on the right. A result has no way back, only its button. */
+export const Top = ({ back, right, onBack }: { back?: string; right?: string; onBack?: () => void }) => (
   <View style={s.top}>
-    {onLeft ? <Pressable accessibilityRole="button" hitSlop={10} onPress={onLeft} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={s.p}>{left}</Text></Pressable> : <Text style={s.p}>{left}</Text>}
-    {right ? <Text style={s.p}>{right}</Text> : null}
+    {onBack ? <Pressable accessibilityRole="button" accessibilityLabel={back} hitSlop={10} onPress={onBack} style={{ minHeight: 48, justifyContent: 'center', flexShrink: 1 }}><Text style={s.p}>‹ {back}</Text></Pressable> : <View />}
+    {right ? <Text style={[s.p, { flexShrink: 1, textAlign: 'right' }]}>{right}</Text> : null}
   </View>
 );
+/** The way to the person's own page, the same from every tab. */
+export const ToYou = createContext<{ label: string; go: () => void }>({ label: '', go: () => {} });
+/** The line above a tab: its name, one fact, and the person's own page in the corner. */
+export function TabTop({ name, fact }: { name: string; fact?: string }) {
+  const you = useContext(ToYou);
+  return (
+    <View style={s.top}>
+      <Text accessibilityRole="header" style={[s.p, { fontFamily: font.strong }]}>{name}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 }}>
+        {fact ? <Text style={[s.p, { flexShrink: 1, textAlign: 'right' }]}>{fact}</Text> : null}
+        <Pressable accessibilityRole="button" accessibilityLabel={you.label} onPress={you.go} style={({ pressed }) => [{ width: 48, height: 48, marginRight: -4, alignItems: 'center', justifyContent: 'center' }, pressed && { transform: [{ scale: 0.94 }] }]}>
+          <Image source={YOU} style={{ width: 40, height: 40, borderRadius: 20 }} />
+        </Pressable>
+      </View>
+    </View>
+  );
+}
 /** Android cuts off letters that stick out of their line, and this serif needs 1.3 times its size. */
 export const LINE = 1.32;
 export const Title = ({ children, max = 54, width }: { children: string; max?: number; width: number }) => {

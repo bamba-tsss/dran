@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Text, useWindowDimensions, View } from 'react-native';
 import { German, Page, useBack } from './parts';
-import { countWords, perMinute, placeOf, sentences, type Entry, type Text as Story } from './plan';
+import { countWords, partsOf, perMinute, placeOf, type Entry, type Text as Story } from './plan';
 import { Pick } from './Pick';
 import { usePlace } from './place';
 import type { T } from './strings';
@@ -12,6 +12,7 @@ import { Art, Btn, Row, Title, Top, c, font, s } from './ui';
 import { hush, useReader } from './voice';
 
 type Props = { app: AppState; t: T; story: Story; mode: 'listen' | 'read'; label?: string; done: (e: Omit<Entry, 'at'>) => void; close: () => void; test?: boolean; again?: boolean;
+  /** A name of its own, where two texts may share a title. */ id?: string; /** A text from outside. */ own?: boolean; /** How to make it easier, when it is not a text of the week. */ simplify?: (x: Story) => Promise<Story>;
   /** Called with a simpler version of the same text, when there was not one already. */
   easier?: (x: Story) => void };
 
@@ -19,9 +20,9 @@ type Stage = 'listen' | 'ask' | 'text' | 'pick';
 type Place = { stage: Stage; ask: number; picked: number | null; right: number; help: number; secs: number; readSecs: number; line: number; heard: boolean; y: number; result: Omit<Entry, 'at'> | null };
 
 /** Listening: hear it, answer, then read along. Reading: read it, answer. `again`: only the text, once more, nothing is counted. */
-export function Understand({ app, t, story, mode, label, done, close, test, again, easier }: Props) {
+export function Understand({ app, t, story, mode, label, done, close, test, again, easier, id, own, simplify }: Props) {
   const { width } = useWindowDimensions();
-  const { before, now } = usePlace<Place>(app, placeOf(again ? 'again' : 'text', story.easier ? `${story.title} *` : story.title));
+  const { before, now } = usePlace<Place>(app, placeOf(again ? 'again' : 'text', `${id ?? story.title}${story.easier ? ' *' : ''}`));
   const [stage, setStage] = useState<Stage>(before?.stage ?? (mode === 'listen' && !again ? 'listen' : 'text'));
   const [ask, setAsk] = useState(before?.ask ?? 0);
   const [picked, setPicked] = useState<number | null>(before?.picked ?? null);
@@ -38,8 +39,7 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
   const y = useRef(before?.y ?? 0);
   const over = useRef(false);
   const asked = useRef(0);
-  const second = story.lines.find((l) => l.who && l.who !== story.lines.find((x) => x.who)?.who)?.who;
-  const parts = useMemo(() => story.lines.flatMap((l, i) => sentences(l.text).map((text) => ({ text, line: i, second: !!second && l.who === second }))), [story, second]);
+  const parts = useMemo(() => partsOf(story), [story]);
   const reader = useReader(parts, before);
   const [making, setMaking] = useState<'' | 'now' | 'failed'>('');
   const wish = useRef(0);
@@ -50,7 +50,7 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
     setProblem('');
     setMaking('now');
     try {
-      const x = await app.easier(story);
+      const x = await (simplify ?? app.easier)(story);
       if (mine !== wish.current) return;
       over.current = true;
       easier!({ ...x, easier: true });
@@ -72,7 +72,7 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
   useEffect(() => hush, []);
 
   const total = countWords(story.lines.map((l) => l.text).join(' '));
-  const top = <Top left={again ? t.back : t.end} onLeft={close} right={label} />;
+  const top = <Top back={t.back} onBack={close} right={label} />;
   const voice = <Btn big label={reader.at !== null ? t.pause : reader.heard ? t.hearAgain : t.hear} onPress={() => (reader.at !== null ? reader.pause() : reader.play())} />;
   const mute = reader.failed ? <Text style={[s.bad, s.mid]}>{t.noVoice}</Text> : null;
   const result = useRef<Omit<Entry, 'at'> | null>(before?.result ?? null);
@@ -91,7 +91,7 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
     setStage('pick');
   };
   const measured = (): Omit<Entry, 'at'> => ({
-    kind: mode, right, of: story.questions.length, help: help.current, test, easier: story.easier,
+    kind: mode, right, of: story.questions.length || undefined, help: help.current, test, own, easier: story.easier,
     // Half an hour with the screen left open is not half an hour of training.
     secs: Math.min(1800, Math.round((Date.now() - began.current) / 1000)),
     wpm: mode === 'read' ? perMinute(total, readSecs.current) : undefined,
@@ -100,7 +100,7 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
   if (making) {
     return (
       <>
-        <Top left={t.back} onLeft={stopMaking} />
+        <Top back={t.back} onBack={stopMaking} />
         <Page color={c.sky} foot={making === 'failed' ? <Btn kind="main" big label={t.again} onPress={makeEasier} /> : undefined}>
           <Art scene={making === 'failed' ? 'ask' : 'think'} low={making === 'now'} />
           <Title max={40} width={width - 64}>{making === 'failed' ? t.easier : t.makingEasier}</Title>
@@ -117,15 +117,16 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
     return (
       <>
         {top}
-        <Page color={c.mint} foot={<Btn kind="main" big label={t.toQuestions} disabled={!reader.heard && !reader.failed} onPress={() => { reader.pause(); setStage('ask'); }} />}>
+        <Page color={c.mint} foot={<Btn kind="main" big label={story.questions.length ? t.toQuestions : t.toText} disabled={!reader.heard && !reader.failed} onPress={() => { reader.pause(); setStage(story.questions.length ? 'ask' : 'text'); }} />}>
           <Text style={[s.p, s.mid]}>{t.listenFirst}</Text>
           <Title max={44} width={width - 64}>{story.title}</Title>
           <Art scene="listen" />
-          <View accessibilityElementsHidden style={{ height: 10, borderRadius: 5, backgroundColor: c.card, overflow: 'hidden' }}>
+          <View accessible accessibilityRole="progressbar" accessibilityLabel={t.stepListen} accessibilityValue={{ min: 0, max: parts.length, now: reader.at !== null ? reader.at + 1 : reader.heard ? parts.length : 0 }} style={{ height: 10, borderRadius: 5, backgroundColor: c.card, overflow: 'hidden' }}>
             <View style={{ height: 10, borderRadius: 5, backgroundColor: c.ink, width: `${reader.at !== null ? ((reader.at + 1) / parts.length) * 100 : reader.heard ? 100 : 0}%` }} />
           </View>
           {mute}
           {voice}
+          {reader.at !== null && parts.length > 30 ? <Btn kind="quiet" label={t.bit} onPress={reader.back} /> : null}
           {lost}
         </Page>
       </>
@@ -140,7 +141,7 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
     };
     return (
       <>
-        <Top left={mode === 'listen' ? t.backToHear : t.backToText} onLeft={goBack} right={`${ask + 1} / ${story.questions.length}`} />
+        <Top back={mode === 'listen' ? t.backToHear : t.backToText} onBack={goBack} right={`${ask + 1} / ${story.questions.length}`} />
         <Page id={`q${ask}`} color={c.sky} foot={<Btn kind="main" big label={last && mode === 'listen' && !test ? t.toText : t.next} disabled={picked === null} onPress={next} />}>
           <View style={{ flexGrow: 1, justifyContent: 'center' }}><Title max={38} width={width - 64}>{q.ask}</Title></View>
           {q.options.map((o, i) => (
@@ -189,7 +190,7 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
             if (!reading) return finish();
             readSecs.current = Math.round((Date.now() - readFrom.current) / 1000);
             setWord(null);
-            setStage('ask');
+            if (story.questions.length) setStage('ask'); else finish();
           }} />
         </>
       }>

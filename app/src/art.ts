@@ -39,3 +39,5 @@ export const PRINT: Record<Scene, ImageSourcePropType> = {
   'week-44': require('../assets/art/off/week-44.png'), 'week-45': require('../assets/art/off/week-45.png'), 'week-46': require('../assets/art/off/week-46.png'),
   'week-47': require('../assets/art/off/week-47.png'), 'week-48': require('../assets/art/off/week-48.png'), 'week-49': require('../assets/art/off/week-49.png'),
 };
+/** The face on the way to the person's own page, cut out of week-15. */
+export const YOU = require('../assets/art/you.png');

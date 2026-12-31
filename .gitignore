@@ -5,6 +5,7 @@
 !/LICENSE
 !/app/
 !/docs/
+!/.github/
 !/.design/
 
 /.design/*

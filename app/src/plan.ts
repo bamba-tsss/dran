@@ -1,4 +1,5 @@
 // The week: one topic, five units, and what the code measures. Pure functions, no phone APIs.
+import type { Gap } from './ears.ts';
 import type { Feel, Fit } from './level.ts';
 import type { Info, Word } from './memory.ts';
 
@@ -10,15 +11,19 @@ export type Text = { title: string; lines: Line[]; questions: Question[]; words:
   /** Rewritten, because the first version was too hard. */
   easier?: boolean };
 export type Pack = {
-  week: number; topic: string; texts: Text[];
+  /** Counts the topics. */ week: number; topic: string; texts: Text[];
   /** First line of the talk, the message to write, the claim to argue about, the opinion to write. */
   talk: string; message: string; debate: string; opinion: string;
   soFar: string;
   /** The days on which a unit was finished, one per unit. */
   done: string[];
+  /** Days of units finished under the topic before, when both fall on one day. */
+  early?: string[];
   /** The text of the current unit is already understood. */
   half: boolean;
 };
+/** How many units were finished on a day, under this topic and the one before. */
+export const unitsOn = (p: Pack | null, day: string) => (p ? [...(p.early ?? []), ...p.done].filter((k) => k === day).length : 0);
 export type Task = 'talk' | 'message' | 'retell' | 'debate' | 'opinion';
 /** Every week trains all four skills. A unit is one text and one time to use it. */
 export const UNITS: { mode: 'listen' | 'read'; task: Task }[] = [
@@ -28,12 +33,18 @@ export const skillOf = (task: Task): 'speak' | 'write' => (task === 'message' ||
 export const TURNS = 6;
 
 /** `wrong`: a real mistake. Otherwise it was right, and only sounds unusual. Missing in older entries. */
-export type Pair = { said: string; natural: string; wrong?: boolean };
+export type Pair = { said: string; natural: string; wrong?: boolean; /** The earlier mistake it repeats. */ point?: string };
 export type Entry = {
   at: string; kind: 'words' | 'listen' | 'read' | 'speak' | 'write'; secs: number;
   right?: number; of?: number; wpm?: number; words?: number; help?: number; text?: string; better?: Pair[];
   /** How it felt, how it compares with the person's step, whether the text had to be made easier, the step found by a test. */
   feel?: Feel; fit?: Fit; easier?: boolean; step?: number;
+  /** Words they said in another language, because the German one was missing. */
+  gaps?: Gap[];
+  /** Earlier mistakes that were right this time. */
+  good?: string[];
+  /** A text the person brought. */
+  own?: boolean;
   /** Part of a test, not of a normal week. */
   test?: boolean;
   /** The recording, on this phone only. */
@@ -44,6 +55,13 @@ export const tokens = (text: string) => text.match(/[\p{L}\p{N}]+(?:[-'’][\p{L
 export const countWords = (text: string) => tokens(text).length;
 export const perMinute = (words: number, secs: number) => (secs > 0 ? Math.round((words * 60) / secs) : 0);
 export const sentences = (text: string) => (text.match(/[^.!?…]+(?:[.!?…]+[“”"»)]*|$)/g) ?? [text]).map((x) => x.trim()).filter(Boolean);
+
+/** A text sentence by sentence, as it is read aloud. The second person who speaks gets the second voice. */
+export function partsOf(x: Text): { text: string; line: number; second: boolean }[] {
+  const one = x.lines.find((l) => l.who)?.who;
+  const two = x.lines.find((l) => l.who && l.who !== one)?.who;
+  return x.lines.flatMap((l, line) => sentences(l.text).map((text) => ({ text, line, second: !!two && l.who === two })));
+}
 
 const low = (t: string) => ` ${tokens(t.toLowerCase()).join(' ')} `;
 const forms = (i: Info) => [i.word.replace(/^(der|die|das|sich) /, ''), ...i.sentences.map((x) => x.hit)];
@@ -72,8 +90,17 @@ export function differ(said: string, natural: string): { said: Bit[]; natural: B
   }
   return { said: left, natural: right };
 }
-/** The latest real mistakes, so that texts and talks can come back to them. */
-export const mistakes = (log: Entry[]) => log.flatMap((e) => e.better ?? []).filter((p) => p.wrong).slice(-8).map((p) => ({ said: p.said, right: p.natural }));
+/** What a talk leaves in the log. */
+export function spokenEntry(said: { text: string; secs: number }[], help?: number): Omit<Entry, 'at'> {
+  const text = said.map((x) => x.text).join('\n');
+  const spoken = said.filter((x) => x.secs);
+  return {
+    kind: 'speak', text, words: countWords(text), help,
+    wpm: spoken.length ? perMinute(countWords(spoken.map((x) => x.text).join(' ')), spoken.reduce((a, x) => a + x.secs, 0)) : undefined,
+    // The other side's turns take time too: about as long as the person's own.
+    secs: said.reduce((a, x) => a + (x.secs || 45), 0) * 2,
+  };
+}
 
 const mean = (n: number[]) => (n.length ? Math.round(n.reduce((a, b) => a + b, 0) / n.length) : null);
 const some = (list: (number | undefined)[]) => list.filter((x): x is number => x !== undefined);

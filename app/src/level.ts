@@ -8,7 +8,9 @@ export type Feel = 'easy' | 'right' | 'hard';
 export type Fit = 'below' | 'at' | 'above';
 export type Levels = Record<Skill, number>;
 export const SKILLS: Skill[] = ['listen', 'read', 'speak', 'write'];
-export const TOP = 7;
+/** Parts of the first test belong together for this long. */
+export const TEST_AGE = 7 * 86400000;
+export const TOP = 8;
 /** The middle of B1, where everybody starts. */
 export const START = 4;
 
@@ -21,6 +23,7 @@ const TEXTS = [
   'strong B1: 240 to 300 words. Longer sentences now and then, more exact words, common idioms, some things only hinted at.',
   'B2: 280 to 340 words. Varied sentences, exact and also abstract words, idioms, irony, opinions between the lines.',
   'strong B2: 320 to 380 words. The German of a good magazine or a quick talk between friends, with nothing simplified.',
+  'C1: 360 to 420 words. The German of a newspaper essay or a novel: exact, idiomatic, playful, with long sentences next to very short ones, and much that is meant but not said.',
 ];
 /** What the person says and writes, and is spoken to with, on each step. */
 const TALKS = [
@@ -31,14 +34,17 @@ const TALKS = [
   'strong B1: tells and argues in some detail, mixes short and longer sentences, uses more exact words.',
   'B2: argues fluently with examples and shades of meaning, few mistakes, common idioms.',
   'strong B2: speaks and writes spontaneously and exactly, also about abstract things.',
+  'C1: speaks and writes with ease about almost anything, picks words for their exact shade, jokes, hints and changes tone.',
 ];
 const within = (n: number) => Math.min(TOP, Math.max(1, Math.round(n)));
 export const textAt = (step: number) => TEXTS[within(step) - 1];
+/** The same without the length, for texts whose length is chosen. */
+export const styleAt = (step: number) => textAt(step).replace(/ \d+ to \d+ words\./, '');
 export const talkAt = (step: number) => TALKS[within(step) - 1];
 export const allTalks = TALKS.map((x, i) => `${i + 1}. ${x}`).join('\n');
 /** The speed of the voice, the words to write, the seconds of the three retellings. */
-export const paceAt = (step: number) => [0.75, 0.82, 0.88, 0.95, 1, 1.06, 1.12][within(step) - 1];
-export const wordsAt = (step: number) => [20, 25, 32, 40, 50, 65, 80][within(step) - 1];
+export const paceAt = (step: number) => [0.75, 0.82, 0.88, 0.95, 1, 1.06, 1.12, 1.18][within(step) - 1];
+export const wordsAt = (step: number) => [20, 25, 32, 40, 50, 65, 80, 100][within(step) - 1];
 export const roundsAt = (step: number) => (step < 3 ? [90, 75, 60] : step < 4 ? [120, 90, 60] : [180, 120, 60]);
 /** Below the middle of B1 a few words of the text are shown while speaking and writing. */
 export const needsWords = (step: number) => step < START;
@@ -63,15 +69,17 @@ export function levels(log: Entry[]): Levels {
     let step = START;
     let sum = 0;
     let moved: number | null = null;
-    let tested = false;
+    let tested = 0;
     for (const e of log) {
-      if (e.kind !== skill) continue;
+      // A text from outside is as hard as it is. It says nothing about the step.
+      if (e.kind !== skill || e.own) continue;
       if (e.test) {
-        // The first test sets the step, a later one corrects it by one at most.
-        const found = e.step ?? (e.of && !tested ? ((e.right ?? 0) / e.of < 0.5 ? START - 1 : START) : undefined);
+        // The first test sets the step, also in two parts. A later one corrects it by one at most.
+        const later = !!tested && +new Date(e.at) - tested > TEST_AGE;
+        const found = e.step ?? (e.of && !later ? ((e.right ?? 0) / e.of < 0.5 ? START - 1 : START) : undefined);
         if (found === undefined) continue;
-        step = within(tested ? step + Math.sign(found - step) : found);
-        tested = true;
+        step = within(later ? step + Math.sign(found - step) : found);
+        tested ||= +new Date(e.at);
         sum = 0;
         continue;
       }

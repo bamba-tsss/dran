@@ -22,7 +22,7 @@ export function Pick({ app, t, story, done, back, close = done }: { close?: () =
   const toggle = (key: string, text: string, from: string) => setMarked((m) => (m.some((x) => x.key === key) ? m.filter((x) => x.key !== key) : [...m, { key, text, from }]));
   return (
     <>
-      <Top left={back ? t.back : ''} onLeft={back ? done : undefined} right={marked.length ? t.marked(marked.length) : undefined} />
+      <Top back={t.back} onBack={back ? done : undefined} right={marked.length ? t.marked(marked.length) : undefined} />
       <Page y={y} color={c.mint} foot={<Btn kind="main" big label={marked.length ? t.keepMarked(marked.length) : back ? t.back : t.noneNew} onPress={() => { over.current = true; app.addMarked(marked, story.title); done(); }} />}>
         <Title max={38} width={width - 64}>{t.pickTitle}</Title>
         <Text style={[s.p, s.mid]}>{t.pickText}</Text>

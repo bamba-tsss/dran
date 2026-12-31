@@ -22,7 +22,7 @@ A strict, calm trainer with an illustrated deck of cards. *Du bist dran*: it is 
 ## Voice
 
 1. Say what to do or what happened. One or two short sentences, facts first.
-2. German first, at B1 or below. Every text also exists in Portuguese (`strings.ts`).
+2. German first, at B1 or below. Every text also exists in English and Portuguese (`strings.ts`).
 3. No exclamation marks.
 4. No praise for showing up. "Der Tag zählt." (The day counts.) is enough.
 5. No guilt, no begging, no countdown to losing something.
@@ -64,7 +64,7 @@ A strict, calm trainer with an illustrated deck of cards. *Du bist dran*: it is 
 - **The serif needs a line height of 1.32 times its size or more.** Below that, Android cuts off g and y.
 - A title shrinks until its longest word fits on one line, never below 16. Use `Title`, or `fitWord` for other places. Never break a German word.
 - Test every new size with g y ä ö ü ß and a long compound.
-- Let text grow with the phone's setting. Titles stop at 1.15, buttons at 1.5; the small week cards do not grow.
+- Let text grow with the phone's setting. Titles stop at 1.15, buttons at 1.5; the small cards in the album do not grow.
 
 ## Patterns
 
@@ -74,10 +74,10 @@ A strict, calm trainer with an illustrated deck of cards. *Du bist dran*: it is 
 | content | one message, at most one picture, one thing to do; a second message is a second screen |
 | order | picture, title, one line of text, day bars, button |
 | border, shadow | none |
-| radius | 30 full card, 28 on a scrolling page, 22 white panel, 18 small week card |
+| radius | 30 full card, 28 on a scrolling page, 22 white panel, 18 small card |
 | background | one flat color |
 | padding, gap | 18 and 14; on a scrolling page 20 and 12 |
-| above it | the `Top` line: where you are on the left, one fact on the right |
+| above it | a tab has `TabTop`: name, one fact, the face; every other page has `Top`: "‹ Zurück" on the left, one fact on the right |
 
 Report, corrections and settings may hold more than one block. In the report and corrections, details sit in white panels.
 
@@ -109,26 +109,28 @@ Report, corrections and settings may hold more than one block. In the report and
 | question | after the tap, the right answer turns mint and a wrong choice turns rose |
 | flash card | three equal buttons: Nicht gewusst (rose), Fast (yellow), Gewusst (mint) |
 | tapped word | ink with white letters |
-| correction | "Du: …" in soft ink, the natural version in the serif; at most three |
+| correction | "Du: …" in soft ink, the natural version in the serif; at most four |
 
 ### Bars
-Height 10, radius 5. Ink is done, white is not. Three for the day's steps, each with its word, the current one SemiBold. Five for the week, with the days left in words.
+Height 10, radius 5. Ink is done, white is not. Three for the day's steps, each with its word, the current one SemiBold. Five for the card, with the parts left in words.
 
 ### Week card
 | State | Look |
 |----------|------|
-| this week, on top | full color, picture, sentence, five bars |
+| the next one, on top | full color, picture, sentence, five bars |
 | won | its color, picture and sentence; opens large |
 | not won | empty, pale print (`assets/art/off/`), number in soft ink; no comment |
-| this week, in the grid | like not won, plus a 3 ink line, number in ink |
+| the next one, in the grid | like not won, plus a 3 ink line, number in ink |
 
 Three in a row, gap 10, width to height 0.72. The last two share a row.
 
 ### Badge
-None. A fact goes in the `Top` line.
+None. A fact goes in the line above the card.
 
 ### Navigation
-Three words, no icons: Heute, Wörter, Jahr. 60 high. The current one is ink, SemiBold, with a 3 ink line; the others are soft ink. Hidden while working on a card.
+Five words, no icons, size 16: Heute, Reden, Texte, Wörter, Ziel. 60 high. The current one is ink, SemiBold, with a 3 ink line; the others are soft ink. Hidden while something is being done, there on every page to look at. No word is marked on "Du" and what opens from it.
+
+The face (40 round, 48 to tap, `assets/art/you.png`) stands in the same corner on all five tabs and leads to "Du": notes, weak points, the week, the pace, settings.
 
 ### Layout
 | Property | Rule |
@@ -141,7 +143,7 @@ Three words, no icons: Heute, Wörter, Jahr. 60 high. The current one is ink, Se
 ## Pictures
 
 - People and one dachshund. Flat color, crisp edges, a few thin ink lines, one uneven white circle behind the scene, a few small white stars.
-- One clear action, readable at the size of a small week card.
+- One clear action, readable at the size of a small card.
 - No text, gradient, shadow or frame inside a picture.
 - Picture colors: ink, white, #DC3F4A, #2C62C9, #12675E, #E86A92, #A68BE0, #84412C. They stay inside pictures.
 - A picture is decoration for a screen reader: hide it, and let the words say the same.

@@ -46,7 +46,7 @@ test('a week from Claude keeps the right answers right, and an incomplete one is
 });
 test('only what was really said is shown as said', () => {
   const r = readBetter(JSON.stringify({ pairs: [{ said: 'nach Hause', natural: 'heim', kind: 'unnatural' }, { said: 'ich habe gegangen', natural: 'ich bin gegangen', kind: 'mistake' }, { said: 'nie gesagt', natural: 'x' }, { said: 'nach Hause', natural: 'Nach Hause.' }], reply: ' Hallo ', fit: 'at' }), 'Ich habe gegangen nach Hause.');
-  assert.deepEqual(r, { pairs: [{ said: 'ich habe gegangen', natural: 'ich bin gegangen', wrong: true }, { said: 'nach Hause', natural: 'heim', wrong: false }], reply: 'Hallo', fit: 'at', more: false });
+  assert.deepEqual(r, { pairs: [{ said: 'ich habe gegangen', natural: 'ich bin gegangen', wrong: true }, { said: 'nach Hause', natural: 'heim', wrong: false }], reply: 'Hallo', fit: 'at', more: false, good: [], gaps: [] });
 });
 
 test('a place is kept, replaced, forgotten, and only a few stay', () => {

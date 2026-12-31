@@ -22,21 +22,22 @@ export function cost(model: Model, u: Usage): number {
   return (u.input_tokens * p.in + (u.cache_creation_input_tokens ?? 0) * p.in * 1.25 + (u.cache_read_input_tokens ?? 0) * p.read + u.output_tokens * p.out) / 1e6;
 }
 
-let lang: 'de' | 'pt' = 'de';
+export type Lang = 'de' | 'en' | 'pt';
+let lang: Lang = 'de';
 /** The app's language, for the error messages below. */
-export const speakIn = (l: 'de' | 'pt') => { lang = l; };
-export const say = (pt: string, de: string) => (lang === 'pt' ? pt : de);
+export const speakIn = (l: Lang) => { lang = l; };
+export const say = (pt: string, de: string, en: string) => ({ pt, de, en })[lang];
 
 /** An error whose message is ready to show on screen. */
 export class ClaudeError extends Error {}
 
 export function explain(status: number, apiMessage: string): string {
-  if (status === 401) return say('A chave não foi aceita. Confira se copiou inteira.', 'Der Schlüssel wurde nicht angenommen. Prüf, ob er vollständig ist.');
-  if (/credit balance/i.test(apiMessage)) return say('Sua conta da API está sem créditos.', 'Dein API-Konto hat kein Guthaben mehr.');
-  if (status === 403) return say('Esta chave não tem permissão para usar este modelo.', 'Dieser Schlüssel darf dieses Modell nicht benutzen.');
-  if (status === 429) return say('Limite atingido. Espere um pouco, ou confira o limite de gasto da sua conta.', 'Limit erreicht. Warte kurz oder prüf das Ausgabenlimit deines Kontos.');
-  if (status >= 500) return say('O Claude está ocupado agora. Tente de novo em um minuto.', 'Claude ist gerade überlastet. Versuch es in einer Minute noch einmal.');
-  return say(`O pedido falhou (${status}): ${apiMessage}`, `Die Anfrage ist fehlgeschlagen (${status}): ${apiMessage}`);
+  if (status === 401) return say('A chave não foi aceita. Confira se copiou inteira.', 'Der Schlüssel wurde nicht angenommen. Prüf, ob er vollständig ist.', 'The key was not accepted. Check that you copied all of it.');
+  if (/credit balance/i.test(apiMessage)) return say('Sua conta da API está sem créditos.', 'Dein API-Konto hat kein Guthaben mehr.', 'Your API account has no credit left.');
+  if (status === 403) return say('Esta chave não tem permissão para usar este modelo.', 'Dieser Schlüssel darf dieses Modell nicht benutzen.', 'This key may not use this model.');
+  if (status === 429) return say('Limite atingido. Espere um pouco, ou confira o limite de gasto da sua conta.', 'Limit erreicht. Warte kurz oder prüf das Ausgabenlimit deines Kontos.', 'Limit reached. Wait a little, or check the spending limit of your account.');
+  if (status >= 500) return say('O Claude está ocupado agora. Tente de novo em um minuto.', 'Claude ist gerade überlastet. Versuch es in einer Minute noch einmal.', 'Claude is busy right now. Try again in a minute.');
+  return say(`O pedido falhou (${status}): ${apiMessage}`, `Die Anfrage ist fehlgeschlagen (${status}): ${apiMessage}`, `The request failed (${status}): ${apiMessage}`);
 }
 
 export function buildBody(model: Model, r: { system: string; messages: Message[]; maxTokens: number; schema?: Record<string, unknown> }): Body {
@@ -75,17 +76,17 @@ export async function ask(key: string, body: Body, onUsage: (u: Usage) => void):
     status = res.status;
     data = await res.json().catch(() => null);
   } catch {
-    throw new ClaudeError(stop.signal.aborted ? say('Demorou demais. Tente de novo.', 'Das hat zu lange gedauert. Versuch es noch einmal.') : say('Sem conexão com o Claude. Confira a internet.', 'Keine Verbindung zu Claude. Prüf dein Internet.'));
+    throw new ClaudeError(stop.signal.aborted ? say('Demorou demais. Tente de novo.', 'Das hat zu lange gedauert. Versuch es noch einmal.', 'That took too long. Try again.') : say('Sem conexão com o Claude. Confira a internet.', 'Keine Verbindung zu Claude. Prüf dein Internet.', 'No connection to Claude. Check your internet.'));
   } finally {
     clearTimeout(timer);
   }
   if (status !== 200) throw new ClaudeError(explain(status, data?.error?.message ?? '?'));
-  if (!data) throw new ClaudeError(say('A resposta veio incompleta. Tente de novo.', 'Die Antwort kam unvollständig an. Versuch es noch einmal.'));
+  if (!data) throw new ClaudeError(say('A resposta veio incompleta. Tente de novo.', 'Die Antwort kam unvollständig an. Versuch es noch einmal.', 'The answer arrived incomplete. Try again.'));
   onUsage(data.usage); // paid for, even when the answer turns out unusable
-  if (data.stop_reason === 'refusal') throw new ClaudeError(say('O Claude recusou este pedido. Tente outro assunto.', 'Claude hat das abgelehnt. Versuch ein anderes Thema.'));
-  if (data.stop_reason !== 'end_turn') throw new ClaudeError(say(`A resposta não terminou (${data.stop_reason}). Tente de novo.`, `Die Antwort wurde nicht fertig (${data.stop_reason}). Versuch es noch einmal.`));
+  if (data.stop_reason === 'refusal') throw new ClaudeError(say('O Claude recusou este pedido. Tente outro assunto.', 'Claude hat das abgelehnt. Versuch ein anderes Thema.', 'Claude declined this. Try another topic.'));
+  if (data.stop_reason !== 'end_turn') throw new ClaudeError(say(`A resposta não terminou (${data.stop_reason}). Tente de novo.`, `Die Antwort wurde nicht fertig (${data.stop_reason}). Versuch es noch einmal.`, `The answer was not finished (${data.stop_reason}). Try again.`));
   const text = (data.content as Anthropic.Beta.BetaContentBlock[]).map((b) => (b.type === 'text' ? b.text : '')).join('').trim();
-  if (!text) throw new ClaudeError(say('A resposta veio vazia. Tente de novo.', 'Die Antwort war leer. Versuch es noch einmal.'));
+  if (!text) throw new ClaudeError(say('A resposta veio vazia. Tente de novo.', 'Die Antwort war leer. Versuch es noch einmal.', 'The answer was empty. Try again.'));
   return { text, content: data.content, usage: data.usage, seconds: (Date.now() - began) / 1000 };
 }
 
@@ -93,6 +94,6 @@ export function parse<T>(text: string): T {
   try {
     return JSON.parse(text) as T;
   } catch {
-    throw new ClaudeError(say('A resposta veio em formato errado. Tente de novo.', 'Die Antwort war nicht lesbar. Versuch es noch einmal.'));
+    throw new ClaudeError(say('A resposta veio em formato errado. Tente de novo.', 'Die Antwort war nicht lesbar. Versuch es noch einmal.', 'The answer could not be read. Try again.'));
   }
 }

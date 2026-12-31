@@ -10,7 +10,7 @@ export function Feel({ t, done }: { t: T; done: (f: Felt | null) => void }) {
   useBack(() => done(null));
   return (
     <>
-      <Top left="" />
+      <Top />
       <Page color={c.sky} foot={(['easy', 'right', 'hard'] as const).map((f) => <Btn key={f} big label={t[f === 'easy' ? 'feelEasy' : f === 'right' ? 'feelRight' : 'feelHard']} color={c.empty} onPress={() => done(f)} />)}>
         <Art scene="think" />
         <Title max={48} width={width - 64}>{t.feelTitle}</Title>

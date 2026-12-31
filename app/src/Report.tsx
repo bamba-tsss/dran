@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Text, useWindowDimensions, View } from 'react-native';
 import { playRecording, stopRecording } from './files';
-import { German, Page, useBack } from './parts';
-import { levels, SKILLS, TOP } from './level';
+import { German, LevelBars, Page, useBack } from './parts';
+import { levels, SKILLS } from './level';
 import { keepers, sums, type Entry } from './plan';
 import type { T } from './strings';
 import type { AppState } from './useApp';
@@ -28,15 +28,15 @@ export function Report({ app, t, week, close }: { app: AppState; t: T; week: num
     [t.rReadPace, a.read, b.read], [t.rSpeak, a.speak, b.speak], [t.rWrite, a.write, b.write], [t.rUsed, used(week), used(week - 1)],
   ];
   const keep = keepers(entries(week));
-  const tests = (['speak', 'write'] as const).map((kind) => { const all = app.log.filter((e) => e.test && e.kind === kind); return { kind, first: all[0] as Entry | undefined, last: all.length > 1 ? all.at(-1) : undefined }; }).filter((x) => x.first);
+  const tests = (['speak', 'write'] as const).map((kind) => { const all = app.log.filter((e) => e.test && e.kind === kind && e.text); return { kind, first: all[0] as Entry | undefined, last: all.length > 1 ? all.at(-1) : undefined }; }).filter((x) => x.first);
   // Up to the end of the week shown, next to the end of the week before.
   const until = (n: number) => levels(app.log.filter((e) => weekAt(e.at) <= n));
   const [then, prior] = [until(week), until(week - 1)];
   const play = (uri: string) => { setGone(false); hush(); playRecording(uri).catch(() => setGone(true)); };
   return (
     <>
-      <Top left={t.back} onLeft={close} right={week > 0 ? `${t.weekNo} ${week}` : undefined} />
-      <Page color={c.rose} foot={<Btn kind="main" big label={t.finish} onPress={close} />}>
+      <Top back={t.back} onBack={close} right={week > 0 ? `${t.weekNo} ${week}` : undefined} />
+      <Page color={c.rose}>
         <Title max={48} width={width - 64}>{t.report}</Title>
         <View style={{ borderRadius: 22, backgroundColor: c.card, paddingHorizontal: 18, paddingVertical: 8 }}>
           {rows.map(([name, now, before]) => (
@@ -52,15 +52,7 @@ export function Report({ app, t, week, close }: { app: AppState; t: T; week: num
         <Text accessibilityRole="header" style={s.h}>{t.levelTitle}</Text>
         <View style={{ borderRadius: 22, backgroundColor: c.card, paddingHorizontal: 18, paddingVertical: 8 }}>
           {SKILLS.map((k) => (
-            <View key={k} accessible accessibilityLabel={`${t[NAMES[k]]}: ${then[k]} / ${TOP}. ${t.levelMove(then[k] - prior[k])}`} style={{ paddingVertical: 9, gap: 6 }}>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
-                <Text style={s.p}>{t[NAMES[k]]}</Text>
-                <Text style={[s.p, { flexShrink: 1, textAlign: 'right' }, then[k] === prior[k] ? { color: c.soft } : { fontFamily: font.strong }]}>{t.levelMove(then[k] - prior[k])}</Text>
-              </View>
-              <View style={{ flexDirection: 'row', gap: 5 }}>
-                {Array.from({ length: TOP }, (_, i) => <View key={i} style={{ flex: 1, height: 10, borderRadius: 5, backgroundColor: i < then[k] ? c.ink : c.empty }} />)}
-              </View>
-            </View>
+            <LevelBars key={k} t={t} name={t[NAMES[k]]} step={then[k]} note={t.levelMove(then[k] - prior[k])} strong={then[k] !== prior[k]} />
           ))}
         </View>
         <Text style={s.p}>{t.levelText}</Text>

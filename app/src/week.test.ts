@@ -1,52 +1,74 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addAnswer, closeDay, dayKey, daysThisWeek, NO_DAYS, weekOf, wonWeeks, type Days } from './week.ts';
+import { addAnswer, ALL, cardsWon, closeDay, dayKey, enough, finish, firstMonday, mondayOf, NO_DAYS, partsThisWeek, partsToday, place, startYear, weekOf, type Days } from './week.ts';
 
-const countAnswer = (d: Days, now: Date, left: number, free: boolean) => closeDay(addAnswer(d, now), now, left, free, 'none');
+const words = (d: Days, now: Date, left: number, free: boolean) => closeDay(addAnswer(d, now), now, left, free, 0, true);
+const having = (n: number, day = '2027-01-05'): Days => ({ ...NO_DAYS, done: Array<string>(n).fill(day) });
 
-test('weeks run from Monday to Sunday and stay between 0 and 50', () => {
-  assert.equal(weekOf(new Date(2026, 11, 29)), 0);
-  assert.equal(weekOf(new Date(2027, 0, 3, 23)), 0);
-  assert.equal(weekOf(new Date(2027, 0, 4)), 1);
+test('report weeks run from Monday to Sunday and begin with 1', () => {
+  startYear('2027-01-04');
   assert.equal(weekOf(new Date(2027, 0, 10, 23, 59)), 1);
   assert.equal(weekOf(new Date(2027, 0, 11)), 2);
   assert.equal(weekOf(new Date(2027, 5, 7)), 23); // after the clocks change
-  assert.equal(weekOf(new Date(2027, 11, 31)), 50);
+  assert.equal(weekOf(new Date(2026, 11, 30)), 1);
 });
-test('a day counts once, when nothing is left', () => {
+test('week 1 is the week in which somebody really began, also when January was planned', () => {
+  const now = new Date(2026, 11, 31);
+  assert.equal(mondayOf(new Date(2027, 0, 3, 23)), '2026-12-28');
+  assert.equal(firstMonday(['2026-12-29', new Date(2026, 11, 30, 9).toISOString()], '2027-01-04', now), '2026-12-28');
+  assert.equal(firstMonday([], undefined, now), '2026-12-28');
+  assert.equal(firstMonday(['2027-02-10'], '2027-01-04', now), '2027-01-04');
+});
+test('without Claude the words make one part a day, when nothing is left', () => {
   const now = new Date(2027, 0, 5, 9);
-  let d = countAnswer(NO_DAYS, now, 3, false);
+  let d = words(NO_DAYS, now, 3, false);
   assert.deepEqual(d.done, []);
-  d = countAnswer(d, now, 0, false);
-  d = countAnswer(d, now, 0, true);
+  d = words(d, now, 0, false);
+  d = words(d, now, 0, true);
   assert.deepEqual(d.done, [dayKey(now)]);
 });
 test('flash cards alone need ten answers, and the count restarts each day', () => {
   let d: Days = NO_DAYS;
-  for (let i = 0; i < 9; i++) d = countAnswer(d, new Date(2027, 0, 5), 0, true);
+  for (let i = 0; i < 9; i++) d = words(d, new Date(2027, 0, 5), 0, true);
   assert.equal(d.done.length, 0);
-  assert.equal(countAnswer(d, new Date(2027, 0, 6), 0, true).done.length, 0);
-  assert.equal(countAnswer(d, new Date(2027, 0, 5), 0, true).done.length, 1);
+  assert.equal(words(d, new Date(2027, 0, 6), 0, true).done.length, 0);
+  assert.equal(words(d, new Date(2027, 0, 5), 0, true).done.length, 1);
+  assert.equal(words(d, new Date(2027, 0, 5), 2, true).done.length, 0);
 });
-test('flash cards never count while words are due', () => {
-  let d: Days = NO_DAYS;
-  for (let i = 0; i < 15; i++) d = countAnswer(d, new Date(2027, 0, 5), 2, true);
-  assert.equal(d.done.length, 0);
-});
-test('five days win the week; days of practice before the start win none', () => {
-  const done = [4, 5, 6, 7, 8].map((n) => `2027-01-0${n}`);
-  const d = { done: ['2026-12-29', ...done], day: '', count: 0 };
-  assert.equal(daysThisWeek(d, new Date(2027, 0, 9)), 5);
-  assert.equal(daysThisWeek(d, new Date(2027, 0, 11)), 0);
-  assert.equal(daysThisWeek(d, new Date(2026, 11, 30)), 1);
-  assert.deepEqual(wonWeeks(d).slice(0, 2), [true, false]);
-  assert.equal(wonWeeks({ ...d, done: done.slice(1) })[0], false);
-});
-test('with a topic, the day counts only when words and the unit are both done', () => {
+test('with Claude a part needs its unit and the words, and two units are two parts', () => {
   const now = new Date(2027, 0, 5);
   const d = addAnswer(NO_DAYS, now);
-  assert.equal(closeDay(d, now, 0, false, 'open').done.length, 0);
-  assert.equal(closeDay(d, now, 2, false, 'done').done.length, 0);
-  assert.equal(closeDay(NO_DAYS, now, 0, false, 'done').done.length, 1);
-  assert.equal(closeDay(NO_DAYS, now, 0, false, 'none').done.length, 0);
+  assert.equal(closeDay(d, now, 0, false, 0, false).done.length, 0);
+  assert.equal(closeDay(d, now, 2, false, 1, false).done.length, 0);
+  const one = closeDay(d, now, 0, false, 1, false);
+  assert.equal(one.done.length, 1);
+  assert.equal(closeDay(one, now, 0, false, 1, false).done.length, 1);
+  assert.equal(closeDay(one, now, 0, false, 2, false).done.length, 2);
+  // Two units first, the words afterwards.
+  assert.equal(closeDay(d, now, 0, false, 2, false).done.length, 2);
+});
+test('five parts win a card, on five days or on two', () => {
+  assert.equal(cardsWon(having(4)), 0);
+  assert.deepEqual(place(having(4)), { card: 1, parts: 4, over: false });
+  assert.equal(cardsWon({ ...NO_DAYS, done: ['2026-12-29', '2026-12-29', '2027-01-20', '2027-01-20', '2027-01-20'] }), 1);
+  assert.deepEqual(place(having(5)), { card: 2, parts: 0, over: false });
+  assert.deepEqual(place(having(ALL + 3)), { card: 50, parts: 5, over: true });
+});
+test('the pace says when it is enough for a day and for a week', () => {
+  const now = new Date(2027, 0, 9); // a Saturday
+  const week = (n: number) => ({ ...NO_DAYS, done: ['2027-01-03', ...[4, 5, 6, 7, 8].map((x) => `2027-01-0${x}`).slice(0, n)] });
+  assert.equal(partsThisWeek(week(5), now), 5);
+  assert.equal(enough(week(5), 5, now), true);
+  assert.equal(enough(week(4), 5, now), false);
+  assert.equal(enough(week(5), 7, now), false);
+  const today = having(1, '2027-01-09');
+  assert.equal(partsToday(today, now), 1);
+  assert.deepEqual([enough(today, 5, now), enough(today, 7, now), enough(today, 10, now)], [true, true, false]);
+});
+test('a faster pace ends sooner, counted from what is left', () => {
+  const now = new Date(2026, 11, 31);
+  assert.equal(dayKey(finish(NO_DAYS, 10, now)), '2027-06-24');
+  assert.equal(dayKey(finish(NO_DAYS, 5, now)), '2027-12-16');
+  assert.equal(dayKey(finish(having(240), 10, now)), '2027-01-07');
+  assert.equal(dayKey(finish(having(ALL + 9), 5, now)), '2026-12-31');
 });

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { levels, paceAt, points, roundsAt, TOP, wordsAt } from './level.ts';
+import { stepAfter } from './startTest.ts';
 import { differ, type Entry } from './plan.ts';
 
 const e = (day: string, more: Partial<Entry>): Entry => ({ at: `2027-${day}T10:00:00.000Z`, kind: 'listen', secs: 60, ...more });
@@ -38,4 +39,11 @@ test('every step has a speed, a length and three rounds', () => {
 test('only the words that change are marked', () => {
   const d = differ('Ich habe gestern nach Hause gegangen', 'Ich bin gestern nach Hause gegangen.');
   assert.deepEqual([d.said, d.natural].map((x) => x.filter((w) => w.off).map((w) => w.text)), [['habe'], ['bin']]);
+});
+test('the second text of the first test is more exact than the first one', () => {
+  const one = e('01-01', { test: true, right: 3, of: 3 });
+  assert.equal(levels([one]).listen, 4);
+  assert.equal(levels([one, e('01-02', { test: true, right: 2, of: 3, step: 6 })]).listen, 6);
+  assert.deepEqual([3, 2, 1, 0].map((n) => stepAfter(true, n)), [7, 6, 5, 4]);
+  assert.deepEqual([3, 2, 1, 0].map((n) => stepAfter(false, n)), [3, 2, 1, 1]);
 });

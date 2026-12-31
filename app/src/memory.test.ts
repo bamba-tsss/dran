@@ -69,7 +69,7 @@ test('spelling: umlauts and capitals forgiven, article matters', () => {
   assert.equal(checkSpelling('', 'die Tür'), 'no');
 });
 test('answers from Claude: unusable sentences and words are dropped', () => {
-  const w = { found: true, word: 'der Termin', plural: '', german: 'g', portuguese: 'p' };
+  const w = { found: true, word: 'der Termin', plural: '', german: 'g', translation: 'p' };
   const r = readWords(JSON.stringify({ words: [
     { id: '1', ...w, sentences: [{ text: 'Ich habe einen Termin.', hit: 'Termin' }, { text: 'Nein.', hit: 'Termin' }] },
     { id: '2', ...w, sentences: [] }, { id: '3', ...w, found: false, sentences: [] }] }));

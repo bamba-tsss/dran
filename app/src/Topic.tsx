@@ -21,7 +21,7 @@ export function Topic({ app, t, close }: { app: AppState; t: T; close: () => voi
   const take = (topic: string) => { app.makePack(topic); close(); };
   return (
     <>
-      <Top left={t.back} onLeft={close} />
+      <Top back={t.back} onBack={close} />
       <Page color={c.yellow}>
         <Title max={46} width={width - 64}>{t.topicTitle}</Title>
         <Text style={[s.p, s.mid]}>{t.topicText}</Text>

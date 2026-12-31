@@ -3,7 +3,8 @@ import { BackHandler, Pressable, ScrollView, Text, TextInput, View } from 'react
 import { freeQueue, status, type Filter, type Info, type Step, type Word } from './memory';
 import type { T } from './strings';
 import type { AppState } from './useApp';
-import { Btn, Card, Row, Top, c, s } from './ui';
+import { Btn, Card, Row, TabTop, Top, c, s } from './ui';
+import { Note } from './parts';
 import { useSpokenWord } from './voice';
 import { Pick } from './Pick';
 import type { Text as Story } from './plan';
@@ -33,7 +34,7 @@ function AddWord({ app, t, focus }: { app: AppState; t: T; focus: boolean }) {
         <Btn grow label={mic.on ? t.stop : t.speak} on={mic.on} onPress={() => { setNote(''); setGuesses([]); if (mic.on) mic.stop(); else mic.start(); }} />
         <Btn grow kind="main" label={t.add} disabled={!typed.trim()} onPress={save} />
       </Row>
-      {mic.on || note ? <Text style={s.p} accessibilityLiveRegion="polite">{mic.on ? t.listening : note}</Text> : null}
+      {mic.on ? <Text style={s.p} accessibilityLiveRegion="polite">{t.listening}</Text> : note ? <Note t={t} text={note} /> : null}
     </Card>
   );
 }
@@ -74,8 +75,9 @@ function Detail({ app, t, w, close }: { app: AppState; t: T; w: Word; close: () 
     close();
   }
   return (
+    <>
+    <Top back={t.back} onBack={close} />
     <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 12, paddingBottom: 24 }}>
-      <Top left={t.back} onLeft={close} />
       <Card>
         <Field label={t.fixTyped} value={typed} set={setTyped} />
         {w.place ? <Text style={s.soft}>{w.place}</Text> : null}
@@ -93,10 +95,11 @@ function Detail({ app, t, w, close }: { app: AppState; t: T; w: Word; close: () 
       </Card>
       <Btn kind="quiet" label={sure ? t.removeSure : t.remove} onPress={() => { if (sure) { app.remove(w.id); close(); } else setSure(true); }} />
     </ScrollView>
+    </>
   );
 }
 
-export function Words({ app, t, begin, focus, toSettings }: { app: AppState; t: T; begin: (steps: Step[], free: boolean) => void; focus: boolean; toSettings: () => void }) {
+export function Words({ app, t, begin, focus, toKey }: { app: AppState; t: T; begin: (steps: Step[], free: boolean) => void; focus: boolean; toKey: () => void }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [story, setStory] = useState<Story | null>(null);
   // Texts already heard or read, the latest first.
@@ -108,17 +111,15 @@ export function Words({ app, t, begin, focus, toSettings }: { app: AppState; t: 
   const open = app.words.find((w) => w.id === openId);
   if (open) return <Detail app={app} t={t} w={open} close={() => setOpenId(null)} />;
   return (
+    <>
+    <TabTop name={t.words} fact={app.words.length ? t.nWords(app.words.length) : undefined} />
     <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 12, paddingBottom: 24 }}>
-      <View style={s.top}>
-        <Text style={s.p}>{app.words.length} {t.words}</Text>
-        <Pressable accessibilityRole="button" hitSlop={10} onPress={toSettings} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={s.p}>{t.settings}</Text></Pressable>
-      </View>
       <AddWord app={app} t={t} focus={focus} />
       {app.waiting ? (
         <Card color={c.rose}>
           <Text style={s.p}>{app.filling ? t.filling : `${t.waitingFill} ${app.waiting}`}</Text>
           {app.problem && !app.filling ? <Text style={s.bad}>{app.problem}</Text> : null}
-          {!app.apiKey ? <><Text style={s.p}>{t.needKey}</Text><Btn label={t.settings} onPress={toSettings} /></> : !app.filling ? <Btn label={t.fillNow} onPress={app.fill} /> : null}
+          {!app.apiKey ? <><Text style={s.p}>{t.needKey}</Text><Btn label={t.keyEnter} onPress={toKey} /></> : !app.filling ? <Btn label={t.fillNow} onPress={app.fill} /> : null}
         </Card>
       ) : null}
       <FlashCards app={app} t={t} begin={begin} />
@@ -141,5 +142,6 @@ export function Words({ app, t, begin, focus, toSettings }: { app: AppState; t: 
         </View>
       ) : null}
     </ScrollView>
+    </>
   );
 }

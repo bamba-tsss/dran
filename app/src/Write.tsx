@@ -16,12 +16,13 @@ export function WriteBox({ app, t, ask, send, close, label, part, words }: { wor
   const began = useRef(Date.now() - (before?.secs ?? 0) * 1000);
   const over = useRef(false);
   now.current = () => (over.current || !text.trim() ? null : { text, secs: Math.round((Date.now() - began.current) / 1000) });
-  const [least] = useState(() => wordsAt(app.level.write));
+  // In a test nobody knows the level yet, so a few sentences are enough.
+  const [least] = useState(() => (part ? 20 : wordsAt(app.level.write)));
   const n = countWords(text);
   useBack(close);
   return (
     <>
-      <Top left={t.end} onLeft={close} right={t.wordsOf(n, least)} />
+      <Top back={t.back} onBack={close} right={t.wordsOf(n, least)} />
       <Page color={c.yellow} foot={<Btn kind="main" big label={label} disabled={n < least} onPress={() => { over.current = true; send({ kind: 'write', secs: Math.min(2400, Math.round((Date.now() - began.current) / 1000)), words: n, text: text.trim() }); }} />}>
         {part ? <Text style={[s.p, s.mid]}>{part}</Text> : null}
         <Title max={32} width={width - 64}>{ask}</Title>
@@ -32,8 +33,8 @@ export function WriteBox({ app, t, ask, send, close, label, part, words }: { wor
     </>
   );
 }
-export function Write({ app, t, ask, topic, words, done, close }: { words?: string[]; app: AppState; t: T; ask: string; topic: string; done: () => void; close: () => void }) {
+export function Write({ app, t, ask, topic, words, done, close, own }: { /** About the person, not to a character: worth a look for notes. */ own?: boolean; words?: string[]; app: AppState; t: T; ask: string; topic: string; done: () => void; close: () => void }) {
   const [saved, setSaved] = useState<{ at: string; text: string; n: number } | null>(null);
   if (saved) return <Better app={app} t={t} at={saved.at} request={JSON.stringify({ kind: 'text', topic, task: ask, wrote: saved.text })} source={saved.text} note={t.wordsOf(saved.n, 0)} skill="write" done={done} />;
-  return <WriteBox app={app} t={t} words={words} ask={ask} label={t.send} close={close} send={(e) => setSaved({ at: app.addLog(e), text: e.text!, n: e.words! })} />;
+  return <WriteBox app={app} t={t} words={words} ask={ask} label={t.send} close={close} send={(e) => { if (own) app.learn('opinion', `Partner: ${ask}\nLearner: ${e.text}`); setSaved({ at: app.addLog(e), text: e.text!, n: e.words! }); }} />;
 }

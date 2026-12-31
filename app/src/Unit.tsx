@@ -9,8 +9,9 @@ import type { T } from './strings';
 import type { AppState } from './useApp';
 import { Art, Btn, Title, Top, c, s } from './ui';
 import { Understand } from './Understand';
-import { dayKey, daysThisWeek, weekOf, WORD_DAYS } from './week';
+import { cardsWon, enough, PARTS, partsToday, perDay } from './week';
 import { Write } from './Write';
+import { CARDS } from './cards';
 import { BigCard } from './YearTab';
 
 /** The next piece of today's unit: understand the text, or use it. */
@@ -25,7 +26,7 @@ export function Unit({ app, t, close }: { app: AppState; t: T; close: () => void
   const leave = useRef(() => {});
   leave.current = () => app.inUnit(false);
   if (asking) return <Feel t={t} done={(f) => { if (f) app.felt(asking.at, f); setAsking(null); if (asking.last) setEnded(true); else close(); }} />;
-  if (ended) return <End app={app} t={t} counted={app.days.done.length > before} close={close} />;
+  if (ended) return <End app={app} t={t} before={before} close={close} />;
   const unit = pack && UNITS[pack.done.length];
   if (!unit) return null;
   const story = easier ?? pack.texts[pack.done.length];
@@ -38,26 +39,29 @@ export function Unit({ app, t, close }: { app: AppState; t: T; close: () => void
   const words = needsWords(app.level[skillOf(unit.task)]) ? story.words : undefined;
   if (unit.task === 'retell') return <Retell {...props} title={story.title} words={words} />;
   if (unit.task === 'talk' || unit.task === 'debate') return <Talk {...props} task={unit.task} opening={unit.task === 'talk' ? pack.talk : pack.debate} />;
-  return <Write {...props} ask={unit.task === 'message' ? pack.message : pack.opinion} topic={pack.topic} words={words} />;
+  return <Write {...props} own={unit.task === 'opinion'} ask={unit.task === 'message' ? pack.message : pack.opinion} topic={pack.topic} words={words} />;
 }
 
-function End({ app, t, counted, close }: { app: AppState; t: T; counted: boolean; close: () => void }) {
+function End({ app, t, before, close }: { app: AppState; t: T; /** The parts done before this one. */ before: number; close: () => void }) {
   const { width } = useWindowDimensions();
   const [prize, setPrize] = useState(false);
   const [bored, setBored] = useState(false);
   useBack(close);
   const now = new Date();
-  const days = daysThisWeek(app.days, now);
-  const week = weekOf(now);
-  const day = app.days.done.includes(dayKey(now));
-  const won = counted && days === WORD_DAYS && week > 0;
-  if (prize) return <BigCard n={week} t={t} text={t.wonCard} act={t.finish} close={close} />;
+  const pace = app.settings.pace ?? 5;
+  const all = app.days.done.length;
+  const counted = all > before;
+  const full = enough(app.days, pace, now);
+  const card = Math.ceil(all / PARTS);
+  const won = cardsWon(app.days) > Math.floor(before / PARTS);
+  if (prize) return <BigCard n={cardsWon(app.days)} t={t} text={t.wonCard} act={t.finish} close={close} />;
   return (
     <>
-      <Top left={week ? `${t.weekNo} ${week}` : t.startsOn} right={day ? t.dayDone(Math.min(WORD_DAYS, days)) : undefined} />
-      <Page color={c.rose} foot={<Btn kind="main" big label={won ? t.toCard : day ? t.finish : t.next} onPress={won ? () => setPrize(true) : close} />}>
-        <Art scene={day ? 'lift' : 'week-18'} pop={day} />
-        <Title max={52} width={width - 64}>{day ? t.todayTitle : t.stillWords}</Title>
+      <Top right={counted && card <= CARDS.length ? t.dayDone(card, all - (card - 1) * PARTS) : undefined} />
+      <Page color={c.rose} foot={<Btn kind="main" big label={won ? t.toCard : counted && full ? t.finish : t.next} onPress={won ? () => setPrize(true) : close} />}>
+        <Art scene={counted ? 'lift' : 'week-18'} pop={counted} />
+        <Title max={52} width={width - 64}>{!counted ? t.stillWords : full ? t.todayTitle : t.partTitle}</Title>
+        {counted && !full ? <Text style={[s.p, s.mid]}>{t.partsToday(perDay(pace) - partsToday(app.days, now))}</Text> : null}
         {bored ? <Text style={[s.p, s.mid]}>{t.boredOk}</Text> : <Btn kind="quiet" label={t.bored} onPress={() => { app.bored(); setBored(true); }} />}
       </Page>
     </>

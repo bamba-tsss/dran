@@ -1,8 +1,12 @@
 // Pieces shared by the training screens.
-import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
-import { BackHandler, ScrollView, type ScrollViewInstance, Text, View } from 'react-native';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { BackHandler, Linking, Pressable, ScrollView, type ScrollViewInstance, Text, View } from 'react-native';
+import { TOP } from './level';
 import type { T } from './strings';
-import { c, font, s } from './ui';
+import { DAYS } from './weak';
+import { Art, Btn, c, font, s } from './ui';
+import type { Scene } from './cards';
+import { getGerman } from './voice';
 
 export function useBack(close: () => void) {
   useEffect(() => {
@@ -38,6 +42,47 @@ export const Steps = ({ steps }: { steps: { label: string; done: boolean; now: b
         <Text maxFontSizeMultiplier={1.2} style={[s.mid, { fontFamily: x.now ? font.strong : font.text, fontSize: 15, lineHeight: 20, color: c.ink }]}>{x.label}</Text>
       </View>
     ))}
+  </View>
+);
+/** One line that leads to another page, with a small picture. */
+export const Way = ({ scene, color, title, text, go }: { scene: Scene; color: string; title: string; text: string; go: () => void }) => (
+  <Pressable accessibilityRole="button" onPress={go} style={({ pressed }) => [{ minHeight: 72, borderRadius: 18, backgroundColor: c.empty, padding: 8, paddingRight: 16, flexDirection: 'row', alignItems: 'center', gap: 14 }, pressed && { transform: [{ scale: 0.98 }] }]}>
+    <View style={{ width: 60, height: 60, borderRadius: 14, padding: 3, backgroundColor: color }}><Art scene={scene} min={0} /></View>
+    <View style={{ flex: 1 }}>
+      <Text style={s.p}>{title}</Text>
+      <Text style={s.soft}>{text}</Text>
+    </View>
+  </Pressable>
+);
+/** What went wrong, and for the microphone also the way out. */
+export function Note({ t, text }: { t: T; text: string }) {
+  const [asked, setAsked] = useState(false);
+  return (
+    <View accessibilityLiveRegion="polite" style={{ gap: 10, alignItems: 'center' }}>
+      {text ? <Text style={[s.bad, s.mid]}>{text}</Text> : null}
+      {text === t.noMic ? <Btn label={t.phoneSettings} onPress={() => { Linking.openSettings().catch(() => {}); }} /> : null}
+      {text === t.noGerman ? (asked ? <Text style={[s.p, s.mid]}>{t.gettingGerman}</Text> : <Btn label={t.getGerman} onPress={() => { setAsked(true); getGerman().catch(() => setAsked(false)); }} />) : null}
+    </View>
+  );
+}
+const Bars = ({ n, of, off }: { n: number; of: number; off: string }) => (
+  <View style={{ flexDirection: 'row', gap: 5 }}>{Array.from({ length: of }, (_, i) => <View key={i} style={{ flex: 1, height: 10, borderRadius: 5, backgroundColor: i < n ? c.ink : off }} />)}</View>
+);
+/** One skill and its step, without a word about good or bad. */
+export const LevelBars = ({ t, name, step, note, strong }: { t: T; name: string; step?: number; note?: string; strong?: boolean }) => (
+  <View accessible accessibilityLabel={[name, step ? t.levelOf(step, TOP) : '', note].filter(Boolean).join('. ')} style={{ paddingVertical: 9, gap: 6 }}>
+    <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
+      <Text style={s.p}>{name}</Text>
+      {note ? <Text style={[s.p, { flexShrink: 1, textAlign: 'right' }, strong ? { fontFamily: font.strong } : { color: c.soft }]}>{note}</Text> : null}
+    </View>
+    {step ? <Bars n={step} of={TOP} off={c.empty} /> : null}
+  </View>
+);
+/** One bar for each day on which it was right. */
+export const DayBars = ({ t, n }: { t: T; n: number }) => (
+  <View accessible accessibilityLabel={t.weakDays(Math.min(DAYS, n), DAYS)} style={{ gap: 6 }}>
+    <Bars n={n} of={DAYS} off={c.card} />
+    <Text style={[s.p, s.mid, { fontSize: 16, lineHeight: 22 }]}>{t.weakDays(Math.min(DAYS, n), DAYS)}</Text>
   </View>
 );
 /** A few words of the text to lean on, for somebody who still needs them. */

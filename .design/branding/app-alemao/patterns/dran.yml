@@ -21,10 +21,10 @@ tokens:
     secondary-foreground: "#1F1C1A"
     accent: "#FFD56B"                # Yellow: do this now
     accent-foreground: "#1F1C1A"
-    muted: "#EFEAE1"                 # Empty: weeks not won, plain parts
+    muted: "#EFEAE1"                 # Empty: cards not won, plain parts
     muted-foreground: "#645D57"      # Soft ink: on paper, white or empty only
     destructive: "#9B1C2A"           # Bad: text that says something broke; never a surface
-    border: "#1F1C1A"                # only inputs and this week's small card have a border
+    border: "#1F1C1A"                # only inputs and the next small card have a border
     input: "#1F1C1A"
     ring: "#1F1C1A"                  # the app draws no focus ring of its own; ink if a web page needs one
 
@@ -74,7 +74,7 @@ tokens:
     font-size-soft: "16px"           # line height 22
 
   shape:
-    border-radius-sm: "18px"         # inputs, small week cards
+    border-radius-sm: "18px"         # inputs, small cards
     border-radius-md: "22px"         # white panels on a card
     border-radius-lg: "30px"         # the full card (28 for a card on a page that scrolls)
     border-radius-button: "24px"     # height 48
@@ -121,7 +121,7 @@ patterns:
   card:
     border: "none"
     shadow: "none"
-    radius: "30px full card, 28px on a scrolling page, 22px white panel, 18px small week card"
+    radius: "30px full card, 28px on a scrolling page, 22px white panel, 18px small card"
     background: "one flat color: yellow, sky, mint or rose"
     padding: "18px, gap 14px (scrolling page: 20px, gap 12px)"
   button-primary:
@@ -143,13 +143,13 @@ patterns:
     shape: "none; Dran has no badges"
     text: "a fact goes in the line above the card"
   nav:
-    style: "three words at the bottom: Heute, Wörter, Jahr; 60px high, no icons"
+    style: "five words at the bottom, size 16: Heute, Reden, Texte, Wörter, Ziel; 60px high, no icons"
     links: "current: ink, SemiBold, 3px ink line; others: soft ink, Regular"
   layout:
     archetype: "single-card"
     max-width: "phone width, 14px at the sides"
     section-spacing: "12px between card and buttons"
-    grid-gap: "10px between week cards, three in a row"
+    grid-gap: "10px between cards, three in a row"
     surfaces: "clean flat color on paper"
     decoration: "one picture with its white circle; nothing else"
 

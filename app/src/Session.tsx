@@ -6,7 +6,8 @@ import type { T } from './strings';
 import type { AppState } from './useApp';
 import { Art, Btn, Title, Top, c, fitWord, font, s } from './ui';
 import { hush, say } from './voice';
-import { daysThisWeek, weekOf, WORD_DAYS } from './week';
+import { cardsWon, PARTS } from './week';
+import { CARDS } from './cards';
 import { BigCard } from './YearTab';
 
 const PICTURE: Record<Step['kind'], Scene> = { meet: 'speak', read: 'think', listen: 'listen', recall: 'ask', write: 'listen' };
@@ -82,15 +83,13 @@ export function Session({ app, t, steps, free, close }: { app: AppState; t: T; s
   if (!step || ended || !shown) {
     const missed = Object.entries(first).filter(([, g]) => g !== 'yes').map(([id]) => app.words.find((w) => w.id === id)?.info?.word).filter((w) => w !== undefined);
     const total = Object.keys(first).length;
-    const now = new Date();
-    const days = daysThisWeek(app.days, now);
-    const week = weekOf(now);
     const counted = app.days.done.length > daysBefore;
-    const won = counted && days === WORD_DAYS && week > 0;
-    if (prize) return <BigCard n={week} t={t} text={t.wonCard} act={t.finish} close={close} />;
+    const card = Math.ceil(app.days.done.length / PARTS);
+    const won = counted && cardsWon(app.days) > Math.floor(daysBefore / PARTS);
+    if (prize) return <BigCard n={cardsWon(app.days)} t={t} text={t.wonCard} act={t.finish} close={close} />;
     return (
       <>
-        <Top left={week ? `${t.weekNo} ${week}` : t.startsOn} right={counted ? t.dayDone(Math.min(WORD_DAYS, days)) : undefined} />
+        <Top right={counted && card <= CARDS.length ? t.dayDone(card, app.days.done.length - (card - 1) * PARTS) : undefined} />
         <ScrollView style={{ flex: 1, marginBottom: 14 }} contentContainerStyle={[s.full, { backgroundColor: c.rose }]}>
           <Art scene={counted ? 'lift' : 'read'} pop={counted} />
           <Title max={58} width={width - 64}>{total ? t.knownTitle(total - missed.length, total) : t.finish}</Title>
@@ -108,10 +107,11 @@ export function Session({ app, t, steps, free, close }: { app: AppState; t: T; s
   const open = turned || kind === 'meet';
   const wrote = kind === 'write' && typed.trim() ? checkSpelling(typed, info.word) : null;
   const size = fitWord(line.text, line.text.length > 90 ? 28 : line.text.length > 55 ? 34 : 42, width - 64);
-  const stop = () => { hush(); if (Object.keys(first).length) setEnded(true); else close(); };
+  // Every answer is kept already. Only a day that was won meanwhile is still shown.
+  const stop = () => { hush(); if (app.days.done.length > daysBefore) setEnded(true); else close(); };
   return (
     <>
-      <Top left={t.end} onLeft={stop} right={`${t.left} ${queue.length}`} />
+      <Top back={t.back} onBack={stop} right={`${t.left} ${queue.length}`} />
       <ScrollView key={`${shown.step.id}${kind}${queue.length}${open}`} style={{ flex: 1 }} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.full, { backgroundColor: kind === 'meet' ? c.mint : c.sky }, !open && { paddingBottom: 0 }]}>
         {!open || kind === 'meet' ? <Text style={[s.p, s.mid]}>{t[kind]}</Text> : null}
         {open ? (
