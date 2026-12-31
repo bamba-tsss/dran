@@ -6,6 +6,9 @@
   "build": {
     "apk": {
       "distribution": "internal",
+      "env": {
+        "GRADLE_OPTS": "\"-Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g\""
+      },
       "android": {
         "buildType": "apk"
       },
