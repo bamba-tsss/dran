@@ -29,7 +29,7 @@ The position, the voice and the tone for each moment are in [GUIDE.md](../GUIDE.
 4. What happened or what comes next, in one or two short sentences. "Der Teil zählt." (The part counts.) is enough; no praise for showing up.
 5. No guilt, no begging, no countdown to losing something.
 6. No grammar talk and no reasons why. Show the sentence instead.
-7. German first, at B1 or below. Every text also exists in English and Portuguese (`strings.ts`).
+7. German first, at B1 or below, and as people talk: Perfekt, not "sah" (see "Which German" in GUIDE.md). Every text also exists in English and Portuguese (`strings.ts`).
 8. No exclamation marks.
 9. When something breaks, say what broke and what to do: "Die letzte Sicherung hat nicht geklappt. Wähle den Ordner noch einmal." (The last backup did not work. Choose the folder again.)
 10. Only claim what the app has checked or really knows. "Gespeichert" (saved) comes after the file was read back.
@@ -118,7 +118,7 @@ Report, corrections and settings may hold more than one block. In the report and
 | correction | "Du: …" in soft ink, the natural version in the serif; at most four |
 
 ### Bars
-Height 10, radius 5. Ink is done, white is not. Three for the day's steps, each with its word, the current one SemiBold. Five for the card, with the parts left in words.
+Height 10, radius 5. Ink is done, white is not. Three for the stages of a part, each with its word: a finished one has a ✓ after the word, the current one is SemiBold. A finished stage never goes back to white that day. Use `stages` in `Unit.tsx`, so that they are the same on Heute and on the last page of a part with words left. Five for the card, with the parts left in words.
 
 ### Album card
 | State | Look |

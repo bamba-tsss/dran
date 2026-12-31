@@ -47,7 +47,8 @@ It is for people from A2 to C1, not for the very first words. No ads, no account
 
 ## What you do with it
 
-- **Today** shows one card with one thing to do. A part is words, then a text, then using it. One more is always there.
+- **Today** shows one card with one thing to do. A part has three stages: words, then a text, then using it. A finished stage
+  gets a ✓ and stays finished for the day. One more part is always there.
 - **A topic of yours**, picked from three suggestions or typed in. Five texts, five ways to use them: a voice
   talk, a message, retelling in 3, 2 and 1 minutes, a debate, an opinion.
 - **Talk whenever you want**, as long as you want: about anything, about something you watched, or to rehearse a phone
@@ -58,7 +59,8 @@ It is for people from A2 to C1, not for the very first words. No ads, no account
   once the day's part is done.
 - **Long listening.** Ask for 5 or 10 minutes on any topic, on your level, or hear all finished texts one after the other.
 - **Your own words.** Heard one on the street? Type it or say it, misspelled is fine. Claude adds the meaning,
-  the article and a sentence. You can also tap the words you did not know in any text you have read. Flash cards and
+  the article and a sentence. You can also tap the words you did not know in any text you have read; you practise
+  those from the next day. Flash cards and
   daily training share one memory, with spaced repetition ([FSRS](https://github.com/open-spaced-repetition/ts-fsrs)).
 
 ## How you see yourself move
