@@ -9,6 +9,7 @@ import { TalkTab, type Free } from './src/FreeTalk';
 import { Talk } from './src/Speak';
 import { Goal } from './src/Goal';
 import { Meet } from './src/Meet';
+import { useReminder } from './src/notify';
 import type { Step } from './src/memory';
 import { Session } from './src/Session';
 import { STRINGS } from './src/strings';
@@ -41,6 +42,7 @@ export default function App() {
   });
   const app = useApp();
   const t = STRINGS[app.settings.lang];
+  useReminder(app, t);
   const [tab, setTab] = useState<(typeof TABS)[number]>('today');
   const [session, setSession] = useState<{ steps: Step[]; free: boolean } | null>(null);
   // The pages opened on top of a tab, so that back always leads to where one came from.

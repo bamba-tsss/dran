@@ -9,6 +9,7 @@ import { applyGrade, todayQueue, type Grade, type Info, type Step, type Word } f
 import { addFact, addJob, dropFact, dropTalk, editFact, freshJobs, known, meetSystem, motherOf, NOBODY, NOTES_SCHEMA, NOTES_SYSTEM, notesRequest, takeNotes, talked, transcript, wipe, type About, type Job, type Me } from './me';
 import { pickFolder, removeBackup, writeBackup } from './files';
 import { newWords, spokenEntry, placeOf, UNITS, unitsOn, usedIn, type Entry, type Pack, type Text, withPlace } from './plan';
+import type { Remind } from './remind';
 import { addReview, dropItem, loadItems, loadKey, loadReviews, putItem, replaceAll } from './store';
 import { heardIn, lacking, otherEars, speechRequest, type Gap, type Said } from './ears';
 import { BETTER_SCHEMA, betterSystem, freeSystem, LOOKUP_SCHEMA, lookupSystem, PACK_SCHEMA, PACK_SYSTEM, packRequest, readBetter, readMeaning, readPack, readRewrite, readTopics, recent, REWRITE_SCHEMA, REWRITE_SYSTEM, rewriteRequest, STEP_SCHEMA, STEP_SYSTEM, talkSystem, TOPICS_SCHEMA, TOPICS_SYSTEM, topicsRequest } from './teach';
@@ -18,7 +19,7 @@ import { addAnswer, closeDay, dayKey, firstMonday, NO_DAYS, startYear, type Days
 
 export type Settings = { lang: Lang; cap: number; month: string; spent: number; topics?: string[]; boring?: string[]; later?: string; reportSeen?: number; folder?: string; backups?: string[]; backupAt?: string; backupFailed?: boolean; laterBackup?: string; laterMeet?: string; places?: Record<string, unknown>; talk?: OpenTalk; free?: OpenTalk;
   /** The Monday of week 1. Missing only until the welcome is over. */ start?: string; /** The card of the welcome that is open. */ welcome?: number;
-  /** Parts in a week. Missing means 5. */ pace?: Pace };
+  /** Parts in a week. Missing means 5. */ pace?: Pace; /** When to remind of the day's part. Missing: never. */ remind?: Remind };
 /** The text Claude is working on outside the week, or the last one that failed. */
 export type TextJob = { what: 'own' | 'long'; id: string; topic: string; minutes: number; state: 'busy' | 'failed' | 'ready'; problem: string };
 /** A talk that was left halfway. The week's talk and the open one each keep their own. */
@@ -473,9 +474,9 @@ export function useApp() {
     restore: (b: Backup) => {
       replaceAll(b.items, b.reviews);
       const all = load();
-      // The folder belongs to this phone, not to the backup.
-      const { folder, backups, backupAt, backupFailed } = now.current.settings;
-      all.settings = { ...all.settings, folder, backups, backupAt, backupFailed };
+      // The folder and the reminder belong to this phone, not to the backup.
+      const { folder, backups, backupAt, backupFailed, remind } = now.current.settings;
+      all.settings = { ...all.settings, folder, backups, backupAt, backupFailed, remind };
       putItem('settings', all.settings);
       now.current = all;
       showWords(all.words); showSettings(all.settings); showDays(all.days); showPack(all.pack); showLog(all.log); showMe(all.me); showTexts(all.texts);

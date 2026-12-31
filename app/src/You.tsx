@@ -9,6 +9,7 @@ import { useBack, Way } from './parts';
 import { Art, Btn, Card, Row, Title, Top, c, s } from './ui';
 import { openPoints } from './weak';
 import { finish, partsThisWeek, weekOf } from './week';
+import { Reminder } from './Reminder';
 import { APP_LANGUAGES, KeyField, useKey } from './Welcome';
 
 /** The person's own page: what the app knows about them, and every setting. Reached from the corner of every tab. */
@@ -45,6 +46,7 @@ export function You({ app, t, close, go }: { app: AppState; t: T; close: () => v
       {app.log.length ? <Way scene="week-39" color={c.sky} title={t.report} text={`${t.weekNo} ${weekOf(new Date())}`} go={() => go('thisWeek')} /> : null}
       <Way scene="week-27" color={c.mint} title={t.finishIn(t.monthYear(finish(app.days, app.settings.pace ?? 5, new Date())))} text={t.paceWeek(partsThisWeek(app.days, new Date()), app.settings.pace ?? 5)} go={() => go('goal')} />
       <Text accessibilityRole="header" style={[s.h, { paddingHorizontal: 10, paddingTop: 8 }]}>{t.settings}</Text>
+      <Reminder app={app} t={t} />
       <Card>
         <Text accessibilityRole="header" style={s.h}>{t.language}</Text>
         <Row>

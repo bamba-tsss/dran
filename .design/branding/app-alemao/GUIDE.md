@@ -82,6 +82,10 @@ Three kinds of pages, and nothing else.
 
 The person chooses the pace: one part on five days, one every day, or two on five days. The app names the month in which the last card is won, counted from what is really left. Whoever does less sees a later month, and nobody comments on it. When the parts for the day or the week are done, Heute rests, and "Noch ein Teil" is always there. Weeks from Monday to Sunday exist only in the report and in "Diese Woche 3 von 10 Teilen".
 
+## The reminder
+
+Off until the person chooses a time on "Du"; then on the days they pick. One message a day at most: "Du bist dran" and the name of the next text, nothing else. None once the parts for the day or the week are done. No second reminder, no mention of missed days, and after 30 days without opening the app it stops by itself. It never asks to be switched on.
+
 ## A missing word
 
 A word said in another language is not a mistake. It gets no red and no crossing out: a sky card with "Du hast „deadline“ gesagt. Auf Deutsch:", the German word large, the person's own thought in German, and "Wort merken". It stands below the mistakes; without mistakes it is the title of the page. Nobody waits for it during a talk.

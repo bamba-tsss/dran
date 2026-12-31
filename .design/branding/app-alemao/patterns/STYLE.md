@@ -134,7 +134,7 @@ None. A fact goes in the line above the card.
 ### Navigation
 Five words, no icons, size 16: Heute, Reden, Texte, Wörter, Ziel. 60 high. The current one is ink, SemiBold, with a 3 ink line; the others are soft ink. Hidden while something is being done, there on every page to look at. No word is marked on "Du" and what opens from it.
 
-The face (40 round, 48 to tap, `assets/art/you.png`) stands in the same corner on all five tabs and leads to "Du": notes, weak points, the week, the pace, settings.
+The face (40 round, 48 to tap, `assets/art/you.png`) stands in the same corner on all five tabs and leads to "Du": notes, weak points, the week, the pace, settings. The reminder is the first card of the settings: the time large in the serif on white, the weekdays as buttons, ink when chosen.
 
 ### Layout
 | Property | Rule |

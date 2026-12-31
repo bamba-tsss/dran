@@ -49,6 +49,8 @@ It is for people from A2 to C1, not for the very first words. No ads, no account
   call. Claude remembers in a sentence or two what your last talks were about, and you can delete that.
 - **Bring real German.** Paste an article, a song or a message. It stays word for word; Claude adds three questions and
   five words, makes an easier version if you want one, and talks with you about it.
+- **A reminder, if you want one.** Choose the time and the days that suit you. It names what comes next, and stays quiet
+  once the day's part is done.
 - **Long listening.** Ask for 5 or 10 minutes on any topic, on your level, or hear all finished texts one after the other.
 - **Your own words.** Heard one on the street? Type it or say it, misspelled is fine. Claude adds the meaning,
   the article and a sentence. You can also tap the words you did not know in any text you have read. Flash cards and
@@ -73,6 +75,7 @@ The app itself speaks German, English or Portuguese. Words are translated into w
   health, religion, politics or money, but check the notes yourself. Your voice is turned into text by Android's
   own speech recognition and is not sent to Claude. While you talk, the phone keeps the recording for a moment to hear it
   again in English and your first language, then deletes it. Only the recordings of the tests stay.
+- Reminders are set by the phone itself. No server is involved, and restoring a backup does not change them.
 - Backup: choose a folder once, and Dran saves a file there each time you leave the app. It keeps the last three.
   That file holds your learning data and the notes about you in plain text, so choose the folder with that in mind.
 
@@ -96,12 +99,16 @@ npm install
 npx expo run:android --variant release
 ```
 
+If the build hangs at `minifyReleaseWithR8`, Gradle needs more memory: set `org.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g`
+in `~/.gradle/gradle.properties`.
+
 Speaking needs German speech recognition on the phone itself. If it is missing, Dran says so and offers to load it. You
 can also download German in the phone's settings for on-device speech recognition. With the packages for English and your
 first language, Dran also notices the words you say in those because the German one is missing. That needs Android 13.
 
 No Android tools at hand? Fork the repository and run the workflow **Build the app** under Actions: it leaves an APK to
 download. It is signed with the test key every Expo project shares, so it is fine for your own phone, not for a store.
+The exact alarm permission in `app/app.json`, used for the reminder, is one Google Play allows only for alarm and calendar apps.
 
 To publish your own updates over the internet, put your Expo account into `app/app.local.json` (git ignores it):
 
@@ -131,6 +138,7 @@ npm run typecheck
 | `app/src/level.ts`, `startTest.ts` | The level per skill, and the first test |
 | `app/src/Welcome.tsx` | The first four cards a new person sees |
 | `app/src/ears.ts`, `voice.ts` | Listening and speaking, and hearing a recording again in other languages |
+| `app/src/remind.ts`, `notify.ts` | When to remind, and the reminder on the phone |
 | `app/src/library.ts` | Pasted texts, long listening, and what is heard again |
 | `app/src/teach.ts` | Everything Claude is asked, and how its answers are checked |
 | `app/src/useApp.ts` | Ties data, Claude and screens together |
