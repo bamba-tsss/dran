@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.png" alt="Dran: the name stands on the back of a very long dachshund" width="480">
+  <img src="docs/logo.png" alt="dran: a very long dachshund curls into a small d, looking at his name" width="480">
 </p>
 
 <p align="center">

@@ -28,6 +28,11 @@ tokens:
     input: "#1F1C1A"
     ring: "#1F1C1A"                  # the app draws no focus ring of its own; ink if a web page needs one
 
+    # The dog in the logo, never a surface or text
+    dog: "#9E4924"
+    dog-line: "#000000"
+    dog-collar: "#EC2F2E"
+
     # Sidebar: the app has none; same values as the page
     sidebar: "#FFFDF8"
     sidebar-foreground: "#1F1C1A"

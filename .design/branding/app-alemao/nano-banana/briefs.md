@@ -8,7 +8,7 @@ Do this one first
 Flat vector-style editorial illustration in the spirit of a modern affirmation card. Playful, warm, a little absurd, made for adults.
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 Create a character sheet: these five characters side by side, full body, standing, facing the viewer, same scale, clearly separate from each other.
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.
@@ -31,7 +31,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.
@@ -53,7 +53,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 KIM: small rectangular body, lilac skin, straight black bob with a fringe, round black glasses, red overalls, blue shoes.
@@ -74,7 +74,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 AMA: wide triangular body, dark teal skin, huge round cloud of black curls, white sweater with red stripes, black trousers, blue shoes.
@@ -95,7 +95,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 JONAS: big round ball-shaped body, blue skin, short black beard, small red beanie, white T-shirt with one red stripe, black trousers, red shoes.
@@ -116,7 +116,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 JONAS: big round ball-shaped body, blue skin, short black beard, small red beanie, white T-shirt with one red stripe, black trousers, red shoes.
@@ -137,7 +137,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.
@@ -158,7 +158,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 KIM: small rectangular body, lilac skin, straight black bob with a fringe, round black glasses, red overalls, blue shoes.
@@ -180,7 +180,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 AMA: wide triangular body, dark teal skin, huge round cloud of black curls, white sweater with red stripes, black trousers, blue shoes.
@@ -202,7 +202,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.
@@ -223,7 +223,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 JONAS: big round ball-shaped body, blue skin, short black beard, small red beanie, white T-shirt with one red stripe, black trousers, red shoes.
@@ -244,7 +244,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 KIM: small rectangular body, lilac skin, straight black bob with a fringe, round black glasses, red overalls, blue shoes.
@@ -265,7 +265,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 AMA: wide triangular body, dark teal skin, huge round cloud of black curls, white sweater with red stripes, black trousers, blue shoes.
@@ -286,7 +286,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 JONAS: big round ball-shaped body, blue skin, short black beard, small red beanie, white T-shirt with one red stripe, black trousers, red shoes.
@@ -308,7 +308,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 KIM: small rectangular body, lilac skin, straight black bob with a fringe, round black glasses, red overalls, blue shoes.
@@ -329,7 +329,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.
@@ -351,7 +351,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 AMA: wide triangular body, dark teal skin, huge round cloud of black curls, white sweater with red stripes, black trousers, blue shoes.
@@ -372,7 +372,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 KIM: small rectangular body, lilac skin, straight black bob with a fringe, round black glasses, red overalls, blue shoes.
@@ -393,7 +393,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 JONAS: big round ball-shaped body, blue skin, short black beard, small red beanie, white T-shirt with one red stripe, black trousers, red shoes.
@@ -414,7 +414,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.
@@ -435,7 +435,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 AMA: wide triangular body, dark teal skin, huge round cloud of black curls, white sweater with red stripes, black trousers, blue shoes.
@@ -456,7 +456,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 KIM: small rectangular body, lilac skin, straight black bob with a fringe, round black glasses, red overalls, blue shoes.
@@ -477,7 +477,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 JONAS: big round ball-shaped body, blue skin, short black beard, small red beanie, white T-shirt with one red stripe, black trousers, red shoes.
@@ -499,7 +499,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.
@@ -520,7 +520,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 AMA: wide triangular body, dark teal skin, huge round cloud of black curls, white sweater with red stripes, black trousers, blue shoes.
@@ -541,7 +541,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 THE DACKEL: a dachshund with an absurdly long, low body, rust brown, long dark drooping ears, tiny legs, round white eye, red collar.
@@ -563,7 +563,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.
@@ -585,7 +585,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 KIM: small rectangular body, lilac skin, straight black bob with a fringe, round black glasses, red overalls, blue shoes.
@@ -606,7 +606,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 JONAS: big round ball-shaped body, blue skin, short black beard, small red beanie, white T-shirt with one red stripe, black trousers, red shoes.
@@ -627,7 +627,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 AMA: wide triangular body, dark teal skin, huge round cloud of black curls, white sweater with red stripes, black trousers, blue shoes.
@@ -648,7 +648,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 KIM: small rectangular body, lilac skin, straight black bob with a fringe, round black glasses, red overalls, blue shoes.
@@ -669,7 +669,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.
@@ -691,7 +691,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 THE DACKEL: a dachshund with an absurdly long, low body, rust brown, long dark drooping ears, tiny legs, round white eye, red collar.
@@ -713,7 +713,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.
@@ -734,7 +734,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 KIM: small rectangular body, lilac skin, straight black bob with a fringe, round black glasses, red overalls, blue shoes.
@@ -755,7 +755,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 JONAS: big round ball-shaped body, blue skin, short black beard, small red beanie, white T-shirt with one red stripe, black trousers, red shoes.
@@ -776,7 +776,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 THE DACKEL: a dachshund with an absurdly long, low body, rust brown, long dark drooping ears, tiny legs, round white eye, red collar.
@@ -797,7 +797,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 AMA: wide triangular body, dark teal skin, huge round cloud of black curls, white sweater with red stripes, black trousers, blue shoes.
@@ -820,7 +820,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 KIM: small rectangular body, lilac skin, straight black bob with a fringe, round black glasses, red overalls, blue shoes.
@@ -842,7 +842,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 JONAS: big round ball-shaped body, blue skin, short black beard, small red beanie, white T-shirt with one red stripe, black trousers, red shoes.
@@ -863,7 +863,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.
@@ -884,7 +884,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 AMA: wide triangular body, dark teal skin, huge round cloud of black curls, white sweater with red stripes, black trousers, blue shoes.
@@ -905,7 +905,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 KIM: small rectangular body, lilac skin, straight black bob with a fringe, round black glasses, red overalls, blue shoes.
@@ -926,7 +926,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 JONAS: big round ball-shaped body, blue skin, short black beard, small red beanie, white T-shirt with one red stripe, black trousers, red shoes.
@@ -948,7 +948,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 AMA: wide triangular body, dark teal skin, huge round cloud of black curls, white sweater with red stripes, black trousers, blue shoes.
@@ -969,7 +969,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 JONAS: big round ball-shaped body, blue skin, short black beard, small red beanie, white T-shirt with one red stripe, black trousers, red shoes.
@@ -991,7 +991,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.
@@ -1012,7 +1012,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 KIM: small rectangular body, lilac skin, straight black bob with a fringe, round black glasses, red overalls, blue shoes.
@@ -1033,7 +1033,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 AMA: wide triangular body, dark teal skin, huge round cloud of black curls, white sweater with red stripes, black trousers, blue shoes.
@@ -1055,7 +1055,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.
@@ -1077,7 +1077,7 @@ Flat vector-style editorial illustration in the spirit of a modern affirmation c
 FIGURES: each person is one simple geometric shape, head and torso in one, with very long thin arms and legs, big expressive hands and small pointed shoes. Skin is a flat, unnatural color. Faces: large white oval eyes with small black pupils, short thick black eyebrows, a thin-line nose and a thin-line smile.
 DRAWING: solid flat color areas, crisp edges, no outlines around the shapes. A few small solid black shapes where limbs overlap. Thin loose black ink lines only for fingers, folds, tufts of grass and short motion marks.
 BEHIND THE SCENE: one large plain white, slightly uneven circle, and a few small white dots or stars.
-COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #84412C.
+COLORS: only black #1F1C1A, white, red #DC3F4A, blue #2C62C9, dark teal #12675E, coral pink #E86A92, lilac #A68BE0, rust brown #8D422B.
 
 CHARACTERS (keep them exactly as in the attached character sheet):
 MILA: tall bean-shaped body, coral pink skin, black hair in one high round bun, blue coat with two black buttons, long red scarf, red shoes.

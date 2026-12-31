@@ -149,7 +149,7 @@ The face (40 round, 48 to tap, `assets/art/you.png`) stands in the same corner o
 - People and one dachshund. Flat color, crisp edges, a few thin ink lines, one uneven white circle behind the scene, a few small white stars.
 - One clear action, readable at the size of a small card.
 - No text, gradient, shadow or frame inside a picture.
-- Picture colors: ink, white, #DC3F4A, #2C62C9, #12675E, #E86A92, #A68BE0, #84412C. They stay inside pictures.
+- Picture colors: ink, white, #DC3F4A, #2C62C9, #12675E, #E86A92, #A68BE0, #8D422B. They stay inside pictures.
 - A picture is decoration for a screen reader: hide it, and let the words say the same.
 - Square, clear background, saved with `app/scripts/add-art.py`, which also makes the pale print. A new one needs its name in `cards.ts` and `art.ts`.
 - Never copy characters or scenes from other cards.
@@ -168,11 +168,14 @@ Others appear only as all-black figures.
 
 ## Logo
 
-- Der lange Dran: the name on the back of a very long dachshund. File: `../logo/a-logo.svg`. Icon: his head before the white circle on yellow, `../logo/a-icon.svg`.
-- Full color stands on yellow. One color: all ink on white, or all white on ink. `../logo/logo.py` draws both; in one color the ear needs its outline.
-- Do not redraw, recolor or stretch it, and do not set the name in type beside a dog.
+- The dachshund curls into a small d. Files in `../logo/dog/`; which one goes where is in the table in [GUIDE.md](../GUIDE.md#logo-and-icon).
+- `dog.svg` (outline) is the logo and the app icon, at every size. One color only where it is forced, with thicker lines below 108 px (`dog-ink-48.svg`) and below 48 px (`dog-ink-24.svg`). `mascot.svg` is the full illustration: big only, from about 200 px, with the name close (`mascot-above.svg`, `mascot-beside.svg`). He is on yellow, paper or sky; on ink his black ear and outline disappear. His light, shade, grain and floor shadow are the one exception to flat color.
+- The dog is never the first letter of the name. Left of the name he only sits on his yellow tile; without it he stands above the name or to its right.
+- The name in the logo is `word.svg`, always small. Do not set it in Caslon or Figtree. In sentences: Dran.
+- Contrast of the logo's brown (#9E4924): 4.36 on yellow, 6.02 on paper, 2.77 on ink. So never straight on ink; use the tile or the white version.
+- Clear space: a quarter of the tile. Do not redraw, recolor, turn, mirror or stretch it.
 - Never on violet: another German app has a dachshund there.
-- The files `b-*` and `c-*` in the logo folder are ideas that were not chosen.
+- `../logo/dog/trace.py` turned the owner's pictures into `shapes.json`; `cut_mascot.py` cuts the mascot, which stays the original picture and is never traced, out of its background; `build.py` makes every file from it. With `CHROME` set also the PNGs, with `APP=1` it puts the icons into the app.
 
 ## Constraints
 

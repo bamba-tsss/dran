@@ -141,7 +141,27 @@ People and one Dackel, flat color, a white circle behind them, a few thin ink li
 
 ## Logo and icon
 
-Der lange Dran: the name stands on the back of a very long Dackel (`logo/a-logo.svg`). Icon: his head with the red collar in front of the white circle on yellow (`logo/a-icon.svg`). Both and the app icons are drawn by `logo/logo.py`. No violet background: another German app uses a dachshund on violet. The full system for builders is in `patterns/`: `dran.yml` (values), `STYLE.md` (rules), `guidelines.html` (to look at).
+The Dackel curls his long body until he is a small d. He is a real dog first; the d is the second look. The owner's drawings are used exactly as they are. In `logo/dog/` the outline and the one-color dog are vectors; the mascot is the original picture, cut out along a vector line, so he stands on any background. There are three:
+
+| Drawing | File | Where |
+|---|---|---|
+| **Outline: the logo** | `dog.svg` | Almost everywhere, at every size: app icon, logo, browser tab |
+| **One color** | `dog-ink.svg`, `dog-white.svg` | Only where one color is forced: Android's themed icon, notifications, stamps, one-color print |
+| **Illustration: the mascot** | `mascot.svg`, `mascot.png` | Big, from about 200 px: README, shared links, posters, welcome and empty screens. Never an icon |
+
+One color has two small copies with thicker lines: `dog-ink-48.svg` (48 to 107 px) and `dog-ink-24.svg` (below 48 px).
+
+- **Logo:** the outlined dog on his yellow tile, then the name. `logo.svg`, `logo-on-dark.svg`, `logo-ink.svg`, `logo-white.svg`. At least 24 px high. Name alone: `word.svg`.
+- **Mascot and name:** the name stands close to him, `mascot-above.svg` (below him) or `mascot-beside.svg` (to his left, on the same floor). He needs no tile.
+- **Never two dogs** in one place: the mascot or the logo, not both.
+- **Size:** the mascot is a picture, 1450 × 1820 px. Print him no larger than about 12 cm wide. For anything huge use the outline.
+- **Moving:** not yet. For an animation the picture first has to be drawn in separate parts.
+
+**The name** is written small in the logo: dran. The letters are drawn for it, from the dog's round body and straight neck; they are not a font and are used for nothing else. In sentences, in the store and under the icon it stays "Dran", because it is a name and "dran" is also a word.
+
+**The dog is never a letter.** Never "dog + ran". Beside the name he always sits on his tile; without the tile he stands above the name, to its right looking at it, or alone.
+
+Free space around the logo: a quarter of the tile. In color he stands on yellow or paper, never straight on ink. Never on violet: another German app has a dachshund there. The full system for builders is in `patterns/`: `dran.yml` (values), `STYLE.md` (rules), `guidelines.html` (to look at).
 
 ## Progress is safe
 
