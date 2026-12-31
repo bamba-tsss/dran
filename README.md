@@ -3,47 +3,61 @@
 </p>
 
 <p align="center">
-  <b>An Android app for people stuck in the middle of German.</b><br>
-  One topic at a time. You hear it, read it, talk about it and write about it.
+  <b>A German teacher who gets to know you.</b><br>
+  An Android app that learns what you care about, what you can already say and what you keep missing.<br>
+  Your texts, talks and corrections grow out of that.
 </p>
 
+The big language apps are made for everybody: the same topics and the same path, whatever you do. Dran is built
+around one person: you. It remembers what you tell it, notices what goes wrong again and again, and changes as you do.
+The teacher is an AI, Claude, and it says so.
+
+- **Your topics.** Texts and talks come from your life and your interests, or from an article or song you bring.
+- **Your level.** Listening, reading, speaking and writing each have their own. They move with your results.
+- **Your gaps.** The mistakes that come back, and the words you had to say in English.
+- **Your pace.** You choose how much, and see the month in which you finish.
+- **Your progress.** You next to yourself: last week, the last test, the last time you got this wrong.
+
+You acquire the language by using it. You hear, read, speak and write real German, and nobody explains grammar.
+It is for people from A2 to C1, not for the very first words. No ads, no account and no server: you bring your own Claude key.
+
 *Du bist dran* means "it is your turn". *Dranbleiben* means "to keep at it".
-
-Dran is for people from A2 to C1, most of all around B1, who understand a fair amount and still cannot say it. It is strict: it tells
-you what to do now, and a part only counts when the work is done. There are no grammar lessons, no ads, no
-account and no server. You bring your own Claude key.
-
-It adapts. Listening, reading, speaking and writing each have their own level, worked out on the phone from
-your results and one tap after each exercise. Texts, voice speed, talks and tasks follow it, in small steps.
 
 ![Ten screens: welcome, first test result, today, choosing a topic, talking, a mistake and a missing word, what you are still practising, your texts, listening, what Dran knows about you](docs/screens.png)
 
 <sub>Screenshots come from a preview with made-up data.</sub>
 
-## What it does
+## How it gets to know you
 
-- **It gets to know you.** Five questions at the start: your life, what you like, what you need German for. Claude keeps
-  short notes and adds to them after your talks. Topics, texts and talks use them. You can read, change and delete every
-  note, or switch it off.
+- **A first talk.** Five questions: your life, what you like, what you need German for. Claude keeps short notes and adds
+  to them after your talks. You can read, change and delete every note, or switch it off.
+- **A first test** of about 20 minutes. The second text to hear and to read is harder or easier, depending on the first.
+  Speaking and writing come again every 30 days, so you can compare yourself with yourself.
+- **It remembers what goes wrong.** A mistake that comes back goes on a short list. Say it right on three different days,
+  on your own, and it leaves the list. One tap starts a talk that gives you reasons to use it.
+- **It hears what you are missing.** Say a word in English or your own language in the middle of a German sentence, and
+  after the talk you see the German word for it, in your own sentence. Later talks and texts bring it back.
+- **It follows how you are doing.** Your results and one tap after each exercise move your levels in small steps. Texts,
+  voice speed, talks and tasks go with them.
+
+## What you do with it
+
 - **Today** shows one card with one thing to do. A part is words, then a text, then using it. One more is always there.
-- **One topic at a time**, picked from three suggestions or your own. Five texts, five ways to use them: a voice
+- **A topic of yours**, picked from three suggestions or typed in. Five texts, five ways to use them: a voice
   talk, a message, retelling in 3, 2 and 1 minutes, a debate, an opinion.
 - **Talk whenever you want**, as long as you want: about anything, about something you watched, or to rehearse a phone
   call. Claude remembers in a sentence or two what your last talks were about, and you can delete that.
-- **Real German.** Paste an article, a song or a message. It stays word for word; Claude adds three questions and five
-  words, makes an easier version if you want one, and talks with you about it.
+- **Bring real German.** Paste an article, a song or a message. It stays word for word; Claude adds three questions and
+  five words, makes an easier version if you want one, and talks with you about it.
 - **Long listening.** Ask for 5 or 10 minutes on any topic, on your level, or hear all finished texts one after the other.
 - **Your own words.** Heard one on the street? Type it or say it, misspelled is fine. Claude adds the meaning,
-  the article and a sentence. You can also tap the words you did not know in any text you have read.
-- **Flash cards and daily training** share one memory, with spaced repetition ([FSRS](https://github.com/open-spaced-repetition/ts-fsrs)).
+  the article and a sentence. You can also tap the words you did not know in any text you have read. Flash cards and
+  daily training share one memory, with spaced repetition ([FSRS](https://github.com/open-spaced-repetition/ts-fsrs)).
+
+## How you see yourself move
+
 - **Corrections at the end**, never in the middle: at most four, wrong and right next to each other, no grammar words.
-- **It remembers what goes wrong.** A mistake that comes back goes on a short list. Say it right on three different days,
-  on your own, and it leaves the list. One tap starts a talk that gives you reasons to use it.
-- **A first test** of about 20 minutes. The second text to hear and to read is harder or easier, depending on the first.
-  Speaking and writing come again every 30 days, so you can compare yourself with yourself.
-- **A weekly report** with counts next to last week's. The code counts, the AI does not praise.
-- **It hears what you are missing.** Say a word in English or your own language in the middle of a German sentence, and
-  after the talk you see the German word for it, in your own sentence. Later talks and texts bring it back.
+- **A weekly report** with your counts next to last week's. The code counts, the AI does not praise.
 - **50 cards, at your pace.** Five finished parts win a card, on five days or on two. Choose one part a day, five or seven
   days a week, or two parts a day: the app shows the month in which you finish, counted from what is really left.
 

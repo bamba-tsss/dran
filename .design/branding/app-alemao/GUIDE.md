@@ -4,17 +4,60 @@ One page. If a new screen breaks a rule here, the screen is wrong. (Look changed
 
 ## What Dran is
 
-A strict, calm trainer for people stuck in the middle of German. Du bist dran: it is your turn. It tells you what to do now, and it only counts what you really did.
+**A German teacher who gets to know you.** The big apps are made for everybody: the same topics, the same path, whatever you do. Dran is built around one person: what they care about, what they can already say, what they keep missing, and how fast they want to go. Topics, texts, talks and corrections grow out of that, and change as the person does.
 
-## How it talks
+It is for people from A2 to C1 who want to live in German instead of studying it: hear, read and speak real German, and no grammar lessons. *Du bist dran*: it is your turn, and it is about you.
 
-1. Say what to do or what happened. One or two short sentences, facts first.
-2. German first: the app's own words at B1 or below, the exercises at the person's level per skill. English and Portuguese are one tap away.
-3. No praise for showing up. "Der Tag zählt." is enough.
-4. No guilt, no begging, no countdown to losing something.
-5. No grammar talk and no reasons why. Show a sentence instead.
-6. No exclamation marks in the app.
-7. When something breaks, say what broke and what to do.
+Three promises. Every screen keeps at least one of them.
+
+1. **It knows you.** What you tell it and what goes wrong is remembered, and used.
+2. **You see yourself move.** Your progress is measured against you, never against others or an ideal.
+3. **It is yours.** Your topics, your pace, your notes. You can read, change and delete what it knows.
+
+## Voice
+
+Dran talks like a good teacher who has known you for a while: attentive, honest, calm, a little dry. Someone who remembers what you said last time, tells you plainly what was wrong, and does not make a speech about it. Not a coach who cheers, not an examiner, not a friend who flatters.
+
+| Dran is | which means | and never |
+|---|---|---|
+| Attentive | It starts from what you did, said or like, with the thing itself | General remarks that fit anybody |
+| Honest | A mistake is a mistake, a gap is a gap, a number is counted | Praise, comfort, a verdict on you |
+| Calm | Your pace is your business. It waits | Pressure, guilt, comments on a break |
+| Brief | One or two short sentences, then it is your turn | Explaining itself |
+
+How it talks:
+
+1. About you, not about the app. "Diese Wörter haben dir gefehlt", not "Neue Funktion: Wortlücken". Always "du".
+2. As concrete as it can be. Your sentence, your word, your number. If it knows nothing yet, it asks and does not pretend.
+3. Compare the person only with themselves: last week, the last test, the last time this went wrong.
+4. Say what happened or what comes next. Facts first. "Der Teil zählt." is enough; no praise for showing up.
+5. No guilt, no begging, no countdown to losing something.
+6. No grammar talk and no reasons why. Show the sentence instead.
+7. Use what it knows like a good acquaintance: when it fits, one thing at a time. Never recite it, never show off with it, never comment on the person's life.
+8. German first: the app's own words at B1 or below, the exercises at the person's level per skill. English and Portuguese are one tap away.
+9. No exclamation marks.
+10. When something breaks, say what broke and what to do.
+
+## Tone
+
+The voice stays the same. The tone follows what the person is going through.
+
+| Moment | Tone | Sounds like |
+|---|---|---|
+| Meeting for the first time | Curious, no exam | "Lernen wir uns kennen" · "Fünf Fragen. Nichts wird korrigiert." |
+| Today's part | Clear, one thing | "Die Treppe" · "Los" |
+| In a talk | Interested in the person, not in their German | "Wie weit bist du mit der Serie?" |
+| A mistake | Plain and matter-of-fact, no comfort | "Ein Fehler" · wrong, right, done |
+| A mistake that comes back | Patient | "Das üben wir noch" |
+| A missing word | Helpful, never red | "Du hast „deadline“ gesagt. Auf Deutsch: die Frist" |
+| Something finally right | A fact, and the proof | "Diesmal richtig" · "An 2 von 3 Tagen richtig gesagt" |
+| Progress | Sober, your own numbers side by side | "Deine Woche, neben der Woche davor." |
+| Less than planned, or a break | Nothing at all. The month moves, the next part waits | "Fertig im August 2027" |
+| Done for today | Quiet, and lets go | "Fertig für heute" · "Morgen geht es weiter." |
+| What it knows about you | Open, you decide | "Tippe auf eine Notiz, wenn sie nicht stimmt." |
+| Something broke | What, and what now | "Die letzte Sicherung hat nicht geklappt. Wähle den Ordner noch einmal." |
+
+Talking about Dran elsewhere (README, store, posts): start with the person, then what changes for them, then how it works. Say what is remembered and where it is kept. Never "for everyone", never "learn German fast", no promise of a level by a date, no jokes about other apps. It is an AI and says so.
 
 ## The card
 

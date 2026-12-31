@@ -1,4 +1,4 @@
-// The 50 week cards: a sentence to use, a scene and a color. Weeks without their own picture yet borrow one of the first eight. A card is won with five word days in its week.
+// The 50 cards: a sentence to use, a scene and a color. Cards without their own picture yet borrow one of the first eight. Five finished parts win a card.
 export type Scene = 'walk' | 'lift' | 'think' | 'listen' | 'ask' | 'read' | 'speak' | 'rest' 
   | 'week-09' | 'week-10' | 'week-11' | 'week-12' | 'week-13' | 'week-14' | 'week-15' | 'week-16' | 'week-17' | 'week-18' | 'week-19' | 'week-20' | 'week-21' | 'week-22' | 'week-23' | 'week-24' | 'week-25' | 'week-26' | 'week-27' | 'week-28' | 'week-29' | 'week-30' | 'week-31' | 'week-32' | 'week-33' | 'week-34' | 'week-35' | 'week-36' | 'week-37' | 'week-38' | 'week-39' | 'week-40' | 'week-41' | 'week-42' | 'week-43' | 'week-44' | 'week-45' | 'week-46' | 'week-47' | 'week-48' | 'week-49';
 export type Color = 'yellow' | 'mint' | 'sky' | 'rose';

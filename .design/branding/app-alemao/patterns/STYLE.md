@@ -17,18 +17,22 @@ React Native, Android first, light only. Use the tokens in `app/src/ui.tsx` (`c`
 
 ## Philosophy
 
-A strict, calm trainer with an illustrated deck of cards. *Du bist dran*: it is your turn. Each screen is one card you could hold in your hand: a flat color, one absurd person, a few words. The pictures are playful; the German is taken seriously. Fun, not childish.
+A German teacher who gets to know you, with an illustrated deck of cards. *Du bist dran*: it is your turn, and it is about you. What a card says comes from this person: their topic, their sentence, their number. Each screen is one card you could hold in your hand: a flat color, one absurd person, a few words. The pictures are playful; the German is taken seriously. Fun, not childish.
 
 ## Voice
 
-1. Say what to do or what happened. One or two short sentences, facts first.
-2. German first, at B1 or below. Every text also exists in English and Portuguese (`strings.ts`).
-3. No exclamation marks.
-4. No praise for showing up. "Der Tag zählt." (The day counts.) is enough.
+The position, the voice and the tone for each moment are in [GUIDE.md](../GUIDE.md). For whoever writes a line on a screen:
+
+1. About the person, not the app: "Diese Wörter haben dir gefehlt" (You were missing these words). Always "du".
+2. Use what the app has: their sentence, their word, their number. If it has nothing, ask; do not pretend.
+3. Compare them only with themselves.
+4. What happened or what comes next, in one or two short sentences. "Der Teil zählt." (The part counts.) is enough; no praise for showing up.
 5. No guilt, no begging, no countdown to losing something.
-6. No grammar talk and no reasons why. Show a natural sentence instead.
-7. When something breaks, say what broke and what to do: "Die letzte Sicherung hat nicht geklappt. Wähle den Ordner noch einmal." (The last backup did not work. Choose the folder again.)
-8. Only claim what the app has checked. "Gespeichert" (saved) comes after the file was read back.
+6. No grammar talk and no reasons why. Show the sentence instead.
+7. German first, at B1 or below. Every text also exists in English and Portuguese (`strings.ts`).
+8. No exclamation marks.
+9. When something breaks, say what broke and what to do: "Die letzte Sicherung hat nicht geklappt. Wähle den Ordner noch einmal." (The last backup did not work. Choose the folder again.)
+10. Only claim what the app has checked or really knows. "Gespeichert" (saved) comes after the file was read back.
 
 ## Color
 
@@ -114,7 +118,7 @@ Report, corrections and settings may hold more than one block. In the report and
 ### Bars
 Height 10, radius 5. Ink is done, white is not. Three for the day's steps, each with its word, the current one SemiBold. Five for the card, with the parts left in words.
 
-### Week card
+### Album card
 | State | Look |
 |----------|------|
 | the next one, on top | full color, picture, sentence, five bars |
@@ -175,7 +179,9 @@ Others appear only as all-black figures.
 ### Never
 - Two pictures, two messages or two dark buttons on one card
 - Shadows, gradients, textures, gloss, confetti
-- Badges, streaks, or a comment on a missed week
+- Badges, streaks, or a comment on a break
+- A comparison with other people
+- A text that would fit anybody, where the app knows better
 - A screen, tab or button for something that is not built yet
 - Orange as a brand color, or green with a bird
 
