@@ -1,6 +1,6 @@
 // Pieces shared by the training screens.
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { BackHandler, Linking, Pressable, ScrollView, type ScrollViewInstance, Text, View } from 'react-native';
+import { BackHandler, Linking, PanResponder, Pressable, ScrollView, type ScrollViewInstance, Text, View } from 'react-native';
 import { TOP } from './level';
 import type { T } from './strings';
 import { DAYS } from './weak';
@@ -62,6 +62,40 @@ export function Note({ t, text }: { t: T; text: string }) {
       {text ? <Text style={[s.bad, s.mid]}>{text}</Text> : null}
       {text === t.noMic ? <Btn label={t.phoneSettings} onPress={() => { Linking.openSettings().catch(() => {}); }} /> : null}
       {text === t.noGerman ? (asked ? <Text style={[s.p, s.mid]}>{t.gettingGerman}</Text> : <Btn label={t.getGerman} onPress={() => { setAsked(true); getGerman().catch(() => setAsked(false)); }} />) : null}
+    </View>
+  );
+}
+const DOT = 40;
+/** From nothing to everything, in steps of ten. Nothing is chosen beforehand, so the first answer is the person's own. */
+export function Slider({ label, low, high, value, change }: { label: string; low: string; high: string; value: number | null; change: (n: number) => void }) {
+  const [width, setWidth] = useState(0);
+  const live = useRef({ width, change });
+  live.current = { width, change };
+  const left = useRef(0);
+  const [pan] = useState(() => {
+    const to = (x: number) => live.current.change(Math.min(100, Math.max(0, Math.round(((x - left.current - DOT / 2) / Math.max(1, live.current.width - DOT)) * 10) * 10)));
+    return PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: () => true,
+      // The page around it must not scroll the finger away.
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderGrant: (e) => { left.current = e.nativeEvent.pageX - e.nativeEvent.locationX; to(e.nativeEvent.pageX); },
+      onPanResponderMove: (e) => to(e.nativeEvent.pageX),
+    });
+  });
+  const at = ((value ?? 50) / 100) * Math.max(0, width - DOT);
+  return (
+    <View style={{ gap: 4 }}>
+      <View {...pan.panHandlers} onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={{ height: 64, justifyContent: 'center' }}
+        accessible accessibilityRole="adjustable" accessibilityLabel={label} accessibilityValue={value === null ? { text: '–' } : { min: 0, max: 100, now: value, text: `${value} %` }}
+        accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+        onAccessibilityAction={(e) => change(Math.min(100, Math.max(0, (value ?? 50) + (e.nativeEvent.actionName === 'increment' ? 10 : -10))))}>
+        <View pointerEvents="none" style={{ height: 10, borderRadius: 5, backgroundColor: c.card, overflow: 'hidden' }}>
+          {value === null ? null : <View style={{ height: 10, borderRadius: 5, backgroundColor: c.ink, width: at + DOT / 2 }} />}
+        </View>
+        <View pointerEvents="none" style={{ position: 'absolute', left: at, width: DOT, height: DOT, borderRadius: DOT / 2, borderWidth: 3, borderColor: c.ink, backgroundColor: value === null ? c.card : c.ink }} />
+      </View>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={s.p}>{low}</Text><Text style={s.p}>{high}</Text></View>
     </View>
   );
 }

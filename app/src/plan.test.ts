@@ -26,8 +26,9 @@ test('words from a text are not added twice', () => {
   assert.deepEqual(newWords([word('der Vertrag', 'Vertrag')], ['Vertrag', 'die Kaution', 'Kaution', '']), ['die Kaution']);
 });
 test('the week is summed up per skill, and an empty skill stays empty', () => {
-  const log: Entry[] = [{ at: 'a', kind: 'listen', secs: 90, right: 1, of: 3 }, { at: 'b', kind: 'listen', secs: 90, right: 3, of: 3 }, { at: 'c', kind: 'speak', secs: 60, wpm: 80 }, { at: 'd', kind: 'speak', secs: 60, wpm: 61, better: [{ said: 'x', natural: 'y' }] }];
-  assert.deepEqual(sums(log), { minutes: 5, listen: 67, readRight: null, read: null, speak: 71, write: null });
+  const log: Entry[] = [{ at: 'a', kind: 'listen', secs: 90, right: 1, of: 3, got: 40, unsure: 2 }, { at: 'b', kind: 'listen', secs: 90, right: 3, of: 3, got: 90, unsure: 0 }, { at: 'c', kind: 'speak', secs: 60, wpm: 80 }, { at: 'd', kind: 'speak', secs: 60, wpm: 61, better: [{ said: 'x', natural: 'y' }] }];
+  assert.deepEqual(sums(log), { got: 65, unsure: 2, minutes: 5, listen: 67, readRight: null, read: null, speak: 71, write: null });
+  assert.deepEqual([sums([]).got, sums([]).unsure], [null, null]);
   assert.equal(keepers(log).length, 1);
 });
 test('the test comes first, then again after 30 days', () => {

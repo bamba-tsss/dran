@@ -39,6 +39,8 @@ export type Entry = {
   right?: number; of?: number; wpm?: number; words?: number; help?: number; text?: string; better?: Pair[];
   /** How it felt, how it compares with the person's step, whether the text had to be made easier, the step found by a test. */
   feel?: Feel; fit?: Fit; easier?: boolean; step?: number;
+  /** How much of what they heard they say they understood, in percent. Questions they answered with "I don't know"; these are not in `right`. */
+  got?: number; unsure?: number;
   /** Words they said in another language, because the German one was missing. */
   gaps?: Gap[];
   /** Earlier mistakes that were right this time. */
@@ -104,12 +106,14 @@ export function spokenEntry(said: { text: string; secs: number }[], help?: numbe
 
 const mean = (n: number[]) => (n.length ? Math.round(n.reduce((a, b) => a + b, 0) / n.length) : null);
 const some = (list: (number | undefined)[]) => list.filter((x): x is number => x !== undefined);
-export type Sums = { minutes: number; listen: number | null; read: number | null; readRight: number | null; speak: number | null; write: number | null };
+export type Sums = { got: number | null; unsure: number | null; minutes: number; listen: number | null; read: number | null; readRight: number | null; speak: number | null; write: number | null };
 /** Percent right for listening, words a minute for reading and speaking, words per text for writing. */
 export function sums(log: Entry[]): Sums {
   const of = (kind: Entry['kind']) => log.filter((e) => e.kind === kind);
   const right = (list: Entry[]) => { const a = list.filter((e) => e.of); const n = a.reduce((x, e) => x + e.of!, 0); return n ? Math.round((100 * a.reduce((x, e) => x + (e.right ?? 0), 0)) / n) : null; };
   return {
+    got: mean(some(of('listen').map((e) => e.got))),
+    unsure: log.some((e) => e.unsure !== undefined) ? log.reduce((a, e) => a + (e.unsure ?? 0), 0) : null,
     minutes: Math.round(log.reduce((a, e) => a + e.secs, 0) / 60),
     listen: right(of('listen')), readRight: right(of('read')), read: mean(some(of('read').map((e) => e.wpm))), speak: mean(some(of('speak').map((e) => e.wpm))), write: mean(some(of('write').map((e) => e.words))),
   };

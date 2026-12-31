@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Text, useWindowDimensions, View } from 'react-native';
-import { German, Page, useBack } from './parts';
+import { German, Page, Slider, useBack } from './parts';
 import { countWords, partsOf, perMinute, placeOf, type Entry, type Text as Story } from './plan';
 import { Pick } from './Pick';
 import { usePlace } from './place';
@@ -16,10 +16,12 @@ type Props = { app: AppState; t: T; story: Story; mode: 'listen' | 'read'; label
   /** Called with a simpler version of the same text, when there was not one already. */
   easier?: (x: Story) => void };
 
-type Stage = 'listen' | 'ask' | 'text' | 'pick';
-type Place = { stage: Stage; ask: number; picked: number | null; right: number; help: number; secs: number; readSecs: number; line: number; heard: boolean; y: number; result: Omit<Entry, 'at'> | null };
+/** The place of "I don't know" among the answers. */
+const UNSURE = -1;
+type Stage = 'listen' | 'got' | 'ask' | 'text' | 'pick';
+type Place = { stage: Stage; ask: number; picked: number | null; right: number; got?: number | null; unsure?: number; help: number; secs: number; readSecs: number; line: number; heard: boolean; y: number; result: Omit<Entry, 'at'> | null };
 
-/** Listening: hear it, answer, then read along. Reading: read it, answer. `again`: only the text, once more, nothing is counted. */
+/** Listening: hear it, say how much came across, answer, then read along. Reading: read it, answer. `again`: only the text, once more, nothing is counted. */
 export function Understand({ app, t, story, mode, label, done, close, test, again, easier, id, own, simplify }: Props) {
   const { width } = useWindowDimensions();
   const { before, now } = usePlace<Place>(app, placeOf(again ? 'again' : 'text', `${id ?? story.title}${story.easier ? ' *' : ''}`));
@@ -27,6 +29,8 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
   const [ask, setAsk] = useState(before?.ask ?? 0);
   const [picked, setPicked] = useState<number | null>(before?.picked ?? null);
   const [right, setRight] = useState(before?.right ?? 0);
+  const [got, setGot] = useState<number | null>(before?.got ?? null);
+  const [unsure, setUnsure] = useState(before?.unsure ?? 0);
   const [word, setWord] = useState<{ key: string; text: string; from: string } | null>(null);
   const [meaning, setMeaning] = useState<Meaning | null>(null);
   const [problem, setProblem] = useState('');
@@ -68,7 +72,7 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
     readFrom.current = Date.now() - readSecs.current * 1000;
     setStage('text');
   };
-  useBack(making ? stopMaking : word ? closeWord : stage === 'ask' ? goBack : close);
+  useBack(making ? stopMaking : word ? closeWord : stage === 'ask' || stage === 'got' ? goBack : close);
   useEffect(() => hush, []);
 
   const total = countWords(story.lines.map((l) => l.text).join(' '));
@@ -79,7 +83,7 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
   const since = (from: number) => Math.round((Date.now() - from) / 1000);
   const fresh = () => stage === (mode === 'listen' && !again ? 'listen' : 'text') && y.current < 40 && !reader.where().line && !reader.heard;
   now.current = () => (over.current || fresh() ? null : {
-    stage, right, help: help.current, secs: since(began.current), readSecs: stage === 'text' ? since(readFrom.current) : readSecs.current, y: stage === 'text' ? y.current : 0, result: result.current, ...reader.where(),
+    stage, right, got, unsure, help: help.current, secs: since(began.current), readSecs: stage === 'text' ? since(readFrom.current) : readSecs.current, y: stage === 'text' ? y.current : 0, result: result.current, ...reader.where(),
     // An answer already given stays given, or it could be counted twice.
     ask, picked,
   });
@@ -91,7 +95,7 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
     setStage('pick');
   };
   const measured = (): Omit<Entry, 'at'> => ({
-    kind: mode, right, of: story.questions.length || undefined, help: help.current, test, own, easier: story.easier,
+    kind: mode, right, of: story.questions.length || undefined, unsure: story.questions.length ? unsure : undefined, got: got ?? undefined, help: help.current, test, own, easier: story.easier,
     // Half an hour with the screen left open is not half an hour of training.
     secs: Math.min(1800, Math.round((Date.now() - began.current) / 1000)),
     wpm: mode === 'read' ? perMinute(total, readSecs.current) : undefined,
@@ -113,11 +117,29 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
 
   // In the test the words come after the questions, so marking them changes no result.
   if (stage === 'pick') return <Pick app={app} t={t} story={story} done={() => end(result.current!)} close={close} />;
+  const afterHearing = () => setStage(story.questions.length ? 'ask' : 'text');
+  const onward = story.questions.length ? t.toQuestions : t.toText;
+  // Once a question is answered the estimate stays: the answers would change it. Without a voice there was nothing to understand.
+  const skip = ask > 0 || picked !== null || (reader.failed && !reader.heard);
+  if (stage === 'got') {
+    return (
+      <>
+        <Top back={t.backToHear} onBack={goBack} />
+        <Page color={c.sky} foot={<Btn kind="main" big label={onward} disabled={got === null} onPress={afterHearing} />}>
+          <Title max={44} width={width - 64}>{t.gotTitle}</Title>
+          <Art scene="think" />
+          {got === null ? <Text style={[s.p, s.mid]}>{t.gotHelp}</Text> : <German size={44}>{`${got} %`}</German>}
+          <Slider label={t.gotTitle} low={t.gotNone} high={t.gotAll} value={got} change={setGot} />
+          {got !== null && got < 50 ? lost : null}
+        </Page>
+      </>
+    );
+  }
   if (stage === 'listen') {
     return (
       <>
         {top}
-        <Page color={c.mint} foot={<Btn kind="main" big label={story.questions.length ? t.toQuestions : t.toText} disabled={!reader.heard && !reader.failed} onPress={() => { reader.pause(); setStage(story.questions.length ? 'ask' : 'text'); }} />}>
+        <Page color={c.mint} foot={<Btn kind="main" big label={skip ? onward : t.next} disabled={!reader.heard && !reader.failed} onPress={() => { reader.pause(); if (skip) afterHearing(); else setStage('got'); }} />}>
           <Text style={[s.p, s.mid]}>{t.listenFirst}</Text>
           <Title max={44} width={width - 64}>{story.title}</Title>
           <Art scene="listen" />
@@ -127,7 +149,7 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
           {mute}
           {voice}
           {reader.at !== null && parts.length > 30 ? <Btn kind="quiet" label={t.bit} onPress={reader.back} /> : null}
-          {lost}
+          {reader.heard ? null : lost}
         </Page>
       </>
     );
@@ -148,6 +170,7 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
             <Btn key={o} big label={o} disabled={picked !== null && i !== picked && i !== q.right} color={picked === null ? undefined : i === q.right ? c.mint : i === picked ? c.rose : undefined}
               onPress={() => { if (picked !== null) return; setPicked(i); if (i === q.right) setRight(right + 1); }} />
           ))}
+          <Btn big kind={picked === UNSURE ? 'plain' : 'quiet'} label={t.dontKnow} disabled={picked !== null && picked !== UNSURE} onPress={() => { if (picked !== null) return; setPicked(UNSURE); setUnsure(unsure + 1); }} />
         </Page>
       </>
     );

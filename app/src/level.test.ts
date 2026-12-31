@@ -23,6 +23,12 @@ test('a text called easy but not understood does not push up; a simplified one p
   assert.equal(points(e('01-05', { right: 1, of: 3, feel: 'easy' })), 0);
   assert.equal(points(e('01-05', { right: 3, of: 3, easier: true, feel: 'easy' })), -2);
 });
+test('who says they understood little is believed, whatever the answers', () => {
+  const all = { right: 3, of: 3 };
+  assert.deepEqual([undefined, 90, 60, 50, 30].map((got) => points(e('01-05', { ...all, got }))), [1, 1, 1, 0, -1]);
+  assert.equal(points(e('01-05', { ...all, got: 20, feel: 'easy' })), 0);
+  assert.equal(points(e('01-05', { right: 2, of: 3, unsure: 1 })), 0);
+});
 test('the first test sets the step, a later one moves it by one, and the ends hold', () => {
   const first = e('01-01', { kind: 'write', test: true, step: 2 });
   assert.equal(levels([first]).write, 2);

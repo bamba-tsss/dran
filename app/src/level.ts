@@ -54,8 +54,10 @@ export function points(e: Entry): number {
   if (e.easier) return -2;
   const share = e.of ? (e.right ?? 0) / e.of : null;
   const help = e.help ?? 0;
-  const good = share !== null ? share === 1 && help <= 5 : e.fit === 'above';
-  const bad = share !== null ? share < 0.5 || help > 15 : e.fit === 'below';
+  // Right answers can be lucky: whoever says they understood little is believed.
+  const got = e.got ?? 100;
+  const good = got >= 60 && (share !== null ? share === 1 && help <= 5 : e.fit === 'above');
+  const bad = got <= 30 || (share !== null ? share < 0.5 || help > 15 : e.fit === 'below');
   if (e.feel === 'hard') return -2;
   if (e.feel === 'easy') return bad ? 0 : 2;
   if (e.feel === 'right') return good ? 1 : 0;

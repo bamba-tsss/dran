@@ -24,7 +24,7 @@ export function Report({ app, t, week, close }: { app: AppState; t: T; week: num
   const percent = (n: number | null) => (n === null ? null : `${n} %`);
   const earlier = entries(week - 1).length > 0;
   const rows: [string, string | number | null, string | number | null][] = [
-    [t.rDays, days(week), days(week - 1)], [t.rMinutes, a.minutes, b.minutes], [t.rListen, percent(a.listen), percent(b.listen)], [t.rRead, percent(a.readRight), percent(b.readRight)],
+    [t.rDays, days(week), days(week - 1)], [t.rMinutes, a.minutes, b.minutes], [t.rListen, percent(a.listen), percent(b.listen)], [t.rGot, percent(a.got), percent(b.got)], [t.rRead, percent(a.readRight), percent(b.readRight)], [t.rUnsure, a.unsure, b.unsure],
     [t.rReadPace, a.read, b.read], [t.rSpeak, a.speak, b.speak], [t.rWrite, a.write, b.write], [t.rUsed, used(week), used(week - 1)],
   ];
   const keep = keepers(entries(week));
