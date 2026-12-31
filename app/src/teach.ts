@@ -1,6 +1,6 @@
 // What the app asks Claude for: topics, the texts of a week, a word in a text, a talk, and how to say it naturally.
 import { ClaudeError, parse, say } from './claude.ts';
-import { allTalks, styleAt, talkAt, textAt, TOP, type Fit, type Levels } from './level.ts';
+import { allTalks, SPOKEN, styleAt, talkAt, textAt, TOP, WRITTEN, type Fit, type Levels } from './level.ts';
 import type { Gap } from './ears.ts';
 import type { Weak } from './weak.ts';
 import { countWords, UNITS, type Pack, type Pair, type Question, type Task, type Text } from './plan.ts';
@@ -22,8 +22,11 @@ export function readTopics(text: string): string[] {
 }
 
 export const TEXT = { title: str, lines: list(obj({ who: str, text: str })), questions: list(obj({ ask: str, options: list(str), right: { type: 'integer' } })), words: list(str) };
+/** Comes first in an answer, so that the decision is made before the writing. */
+export const WRITTEN_FIELD = { written: { type: 'boolean' } };
+export const WHEN_WRITTEN = `"written" is false, and the text is spoken German, unless the topic itself asks for the other kind: to read an author or a book ("Ich will Kant lesen"), a novel, an essay, a newspaper, a formal letter, or simply "Schriftdeutsch". A topic that is only about books or news does not ask for it. If it is true: ${WRITTEN} Never pass off your own sentences as a quotation from an author.`;
 export const PACK_SCHEMA = obj({
-  texts: list(obj(TEXT)),
+  texts: list(obj({ ...WRITTEN_FIELD, ...TEXT })),
   talk: str, message: str, debate: str, opinion: str, so_far: str,
 });
 export const PACK_SYSTEM = `You write one week of German for a language app. ${WHO}
@@ -31,13 +34,15 @@ ${CAST}
 
 Write five German texts about the week's topic. "levels" says for each of the five how long and how hard it must be. Aim for the middle of the length given and keep to it, also when it differs from text to text: the reader should be stretched a little and never lost.
 1. to 3. One story in three parts with the regular characters. Something goes wrong, someone wants something, and parts 1 and 2 end at a point where the reader wants to know more. Mostly scenes and dialogue, humor without a moral.
-4. A magazine article that looks at the same topic from another side, with one surprising but true and widely known observation. Invent no statistics, studies or quotes.
+4. One person who knows the topic well looks at it from another side, as in a good podcast or a column that sounds like its author talking, with one surprising but true and widely known observation. Invent no statistics, studies or quotes.
 5. An interview or argument between two of the characters about the topic, livelier and faster than the rest.
 
-Language: natural, modern German as people speak and write it. On the level given, the reader should know about 95 percent of the words. Repeat useful new words in different situations across the five texts. Weave in the words from "own_words" where they fit naturally. "my_mistakes" are things the reader recently got wrong: let the right way of saying them come up naturally a few times, without pointing it out. Never explain grammar and never sound like a textbook.
-"about_reader", if it is there, is what we know about this person. Choose places, situations, examples and the angle of the article so that they matter to somebody like this, and prefer words this person will need. The characters keep their own lives: never put the reader into a text, and never tell the reader's life back to them.
+Language: ${SPOKEN}
+On the level given, the reader should know about 95 percent of the words. Repeat useful new words in different situations across the five texts. Weave in the words from "own_words" where they fit naturally. "my_mistakes" are things the reader recently got wrong: let the right way of saying them come up naturally a few times, without pointing it out. Never explain grammar and never sound like a textbook.
+"about_reader", if it is there, is what we know about this person. Choose places, situations, examples and the angle of text 4 so that they matter to somebody like this, and prefer words this person will need. The characters keep their own lives: never put the reader into a text, and never tell the reader's life back to them.
 
 For each text:
+- written: ${WHEN_WRITTEN} In such a week only texts 1 to 4 are written German; text 5 is two people talking and stays spoken.
 - lines: the text in order, as short paragraphs. "who" is the speaker for an interview line, otherwise "". Never write the speaker's name into the text of an interview line. No markup.
 - questions: 3 questions, in German no harder than the text, about what happens or why, with 3 short options each. "right" is the index of the correct one, starting at 0. They must not be answerable without the text.
 - words: 5 useful words or phrases from this text that a reader on this level probably lacks and will meet again in daily life, in dictionary form, nouns with article.
@@ -49,7 +54,7 @@ Also:
 - opinion: a question about the topic to which the reader writes an opinion.
 - so_far: 1 or 2 sentences in German on how the story ended, for the next week.
 talk and opinion may ask directly about something in "about_reader" if it fits the topic.
-Write talk and debate for the level in "speaking", message and opinion for the level in "writing". All of these are in German and speak to the reader with "du".`;
+Write talk and debate for the level in "speaking", message and opinion for the level in "writing". All of these are in spoken German, also in a week of written texts, and speak to the reader with "du".`;
 export const packRequest = (topic: string, own: string[], soFar: string, at: Levels, wrong: { said: string; right: string }[], about: string[] = []) => JSON.stringify({ topic, own_words: own, last_week: soFar, levels: UNITS.map((u) => textAt(at[u.mode])), speaking: talkAt(at.speak), writing: talkAt(at.write), my_mistakes: wrong, ...(about.length ? { about_reader: about } : {}) });
 
 /** Turns the options, because the right one is often written first. */
@@ -58,6 +63,7 @@ const turned = (q: Question, by: number): Question => {
   return { ...q, options: q.options.map((_, i) => q.options[(i + by) % n]), right: (q.right - by + n * 4) % n };
 };
 export const readText = (x: Text, i: number, step: number): Text => ({
+  written: !!x.written,
   title: x.title.trim(), words: x.words.map((w) => w.trim()).filter(Boolean).slice(0, 5), step,
   lines: x.lines.map((l) => ({ who: l.who.trim(), text: l.text.trim() })).filter((l) => l.text),
   questions: x.questions.filter((q) => q.options.length > 1 && q.options[q.right] !== undefined).slice(0, 3).map((q, j) => turned(q, (i + j) % 3)),
@@ -72,16 +78,18 @@ export function readPack(text: string, topic: string, week: number, at: Levels):
 export const REWRITE_SCHEMA = obj(TEXT);
 /** The same text on another step: easier or harder. */
 export const REWRITE_SYSTEM = `You rewrite one German text of a language app for another level. ${WHO}
-Tell the same thing: the same characters, events, order and facts, because other texts build on it. Change only the language and the amount of detail, so that length, sentences and words match "level". If "length" is given, it goes before the length in "level". For an easier level, say difficult things in simpler words instead of leaving out what matters for the story. For a harder level, add detail, color and comment, but no new events or facts. Aim for the middle of the length given. Natural, modern German, never like a textbook, no grammar.
+Tell the same thing: the same characters, events, order and facts, because other texts build on it. Change only the language and the amount of detail, so that length, sentences and words match "level". If "length" is given, it goes before the length in "level". For an easier level, say difficult things in simpler words instead of leaving out what matters for the story. For a harder level, add detail, color and comment, but no new events or facts. Aim for the middle of the length given. Never like a textbook, no grammar.
+"german" says which German to write. "spoken": ${SPOKEN} If the original tells what happened in the Präteritum, change that too. "written": ${WRITTEN} "as it is": keep the kind of German the original has, spoken or written, only on the other level.
 - title: exactly the title given.
 - lines: the text in order, as short paragraphs. "who" is the speaker if the original names one, otherwise "". No markup.
 - questions: 3 new questions, in German no harder than the text, about what happens or why, with 3 short options each. "right" is the index of the correct one, starting at 0.
 - words: 5 useful words or phrases from your version that a reader on this level probably lacks, in dictionary form, nouns with article.`;
-export const rewriteRequest = (x: Text, step: number, whole = false) => JSON.stringify({ level: whole ? styleAt(step) : textAt(step), ...(whole ? { length: `about ${countWords(x.lines.map((l) => l.text).join(' '))} words, like the original` } : {}), title: x.title, lines: x.lines });
+/** `own`: somebody else wrote it, so it keeps its German. */
+export const rewriteRequest = (x: Text, step: number, whole = false, own = false) => JSON.stringify({ german: own ? 'as it is' : x.written ? 'written' : 'spoken', level: whole ? styleAt(step) : textAt(step), ...(whole ? { length: `about ${countWords(x.lines.map((l) => l.text).join(' '))} words, like the original` } : {}), title: x.title, lines: x.lines });
 export function readRewrite(text: string, old: Text, step: number): Text {
   const x = readText(parse<Text>(text), step, step);
   if (!x.lines.length || !x.questions.length) throw new ClaudeError(say('O texto veio incompleto. Tente de novo.', 'Der Text kam unvollständig an. Versuch es noch einmal.', 'The text arrived incomplete. Try again.'));
-  return { ...x, title: old.title };
+  return { ...x, title: old.title, written: !!old.written };
 }
 
 /** Finds the step in what somebody said or wrote in a test. */
@@ -91,7 +99,7 @@ ${allTalks}
 Look at what the person manages to express and how, not at single mistakes. Speech comes from speech recognition, without punctuation: ignore that and anything that looks like a recognition error. If you hesitate between two steps, take the lower one.`;
 
 export const LOOKUP_SCHEMA = obj({ word: str, german: str, translation: str });
-export const lookupSystem = (step: number, mother: string) => `Somebody learning German, whose first language is ${mother}, taps a word in a German sentence. Return: word, its dictionary form (nouns with article, separable verbs complete, a fixed phrase as a phrase); german, what it means in exactly this sentence, in one short sentence without using the word itself; translation, the translation into ${mother} that fits here, in a few words. Never mention grammar. The German explanation must be easier than this level: ${talkAt(step)}`;
+export const lookupSystem = (step: number, mother: string) => `Somebody learning German, whose first language is ${mother}, taps a word in a German sentence. Return: word, its dictionary form (nouns with article, separable verbs complete, a fixed phrase as a phrase); german, what it means in exactly this sentence, in one short sentence without using the word itself; translation, the translation into ${mother} that fits here, in a few words. Never mention grammar. The German explanation is said the way one explains it to a friend, and must be easier than this level: ${talkAt(step)}`;
 /** `portuguese` holds the translation, whatever the person's first language is: the name is older than the choice. */
 export type Meaning = { word: string; german: string; portuguese: string };
 export function readMeaning(text: string): Meaning {
@@ -107,7 +115,8 @@ ${texts.map((x) => `${x.title}: ${x.lines.map((l) => l.text).join(' ')}`).join('
 ${task === 'debate' ? 'You hold the opinion you opened with and disagree in a friendly but stubborn way. Take up their arguments, answer them, and give in only to a good one.' : 'You are a curious acquaintance. Take up what they say, tell a little about yourself as a made-up person when it fits, and stay with their life and opinion.'}
 ${about.length ? `\nYou already know this about them, from earlier talks:\n${about.map((x) => `- ${x}`).join('\n')}\nUse it the way a good acquaintance does: ask how something went, or tie the topic to their life, one thing at a time and only when it fits. Never recite it and never say that you have notes.\n` : ''}
 Their level is: ${talkAt(step)}
-Answer in natural spoken German that fits this level, in 1 to 3 short sentences, ending with one question that cannot be answered with yes or no. No lists, emojis or stage directions: your text is read aloud. Follow them from answer to answer: if an answer is very short, off the point or says that they did not understand, say the same thing in shorter sentences and easier words and ask something easier. If they answer easily and in detail, go a little beyond the level. ${wrong.length ? `They recently got these wrong, so use the right version yourself when it fits and ask things that need it: ${JSON.stringify(wrong)}. ` : ''}${lacked.length ? `They recently lacked these German words, so use them when it fits and give them a reason to say them: ${lacked.join(', ')}. ` : ''}Never correct them, never praise their German and never talk about the language. ${misheard(mother)}`;
+${SPOKEN}
+Answer in German that fits this level, in 1 to 3 short sentences, ending with one question that cannot be answered with yes or no. No lists, emojis or stage directions: your text is read aloud. Follow them from answer to answer: if an answer is very short, off the point or says that they did not understand, say the same thing in shorter sentences and easier words and ask something easier. If they answer easily and in detail, go a little beyond the level. ${wrong.length ? `They recently got these wrong, so use the right version yourself when it fits and ask things that need it: ${JSON.stringify(wrong)}. ` : ''}${lacked.length ? `They recently lacked these German words, so use them when it fits and give them a reason to say them: ${lacked.join(', ')}. ` : ''}Never correct them, never praise their German and never talk about the language. ${misheard(mother)}`;
 
 /** An open talk, whenever the person wants one. No task and no week behind it. */
 export const freeSystem = (step: number, wrong: { said: string; right: string }[], about: string[], talks: string[], today: string, mother: string, lacked: string[] = []) => `You talk by voice with an adult who is learning German. It is not a lesson: you are the acquaintance they can always call, curious, warm, a little dry, with opinions of your own. Today is ${today}.
@@ -116,7 +125,8 @@ Beginning: if they named a topic, begin with it at once. If the topic is a situa
 Going on: follow them wherever they go. React to what they said before you ask, tell a little yourself, disagree when you see it differently, and sometimes say something without a question. Never more than one question at a time, and none that can be answered with yes or no. If a topic runs dry, bring up another one. What you know about them you use like a friend would: one thing at a time, never recited, and never say that you have notes. If they ask in earnest whether you are a person, say that you are an AI.
 
 Their level is: ${talkAt(step)}
-Answer in natural spoken German that fits this level, in 1 to 3 short sentences. No lists, emojis or stage directions: your text is read aloud. If an answer is very short, off the point or says that they did not understand, say it again in easier words. If they answer easily and in detail, go a little beyond the level. ${wrong.length ? `They recently got these wrong, so use the right version yourself when it fits: ${JSON.stringify(wrong)}. ` : ''}${lacked.length ? `They recently lacked these German words, so use them when it fits and give them a reason to say them: ${lacked.join(', ')}. ` : ''}Never correct them, never praise their German and never talk about the language, unless they ask how to say something: then say it in one short sentence and go on with the talk. ${misheard(mother)}`;
+${SPOKEN}
+Answer in German that fits this level, in 1 to 3 short sentences. No lists, emojis or stage directions: your text is read aloud. If an answer is very short, off the point or says that they did not understand, say it again in easier words. If they answer easily and in detail, go a little beyond the level. ${wrong.length ? `They recently got these wrong, so use the right version yourself when it fits: ${JSON.stringify(wrong)}. ` : ''}${lacked.length ? `They recently lacked these German words, so use them when it fits and give them a reason to say them: ${lacked.join(', ')}. ` : ''}Never correct them, never praise their German and never talk about the language, unless they ask how to say something: then say it in one short sentence and go on with the talk. ${misheard(mother)}`;
 /** The hidden first line of an open talk. */
 export const freeStart = (topic: string, text?: string) => (text ? `(Das Gespräch beginnt. Mein Thema: der Text „${topic.trim()}“)\n<text>${text.replace(/<\/?text>/g, '').slice(0, 8000)}</text>` : topic.trim() ? `(Das Gespräch beginnt. Mein Thema: ${topic.trim()})` : '(Das Gespräch beginnt.)');
 /** The hidden first line of a talk that comes back to one mistake. */
@@ -127,6 +137,7 @@ export const recent = <M>(log: M[]): M[] => (log.length > 60 ? [log[0], ...log.s
 export const BETTER_SCHEMA = obj({ pairs: list(obj({ said: str, natural: str, kind: { type: 'string', enum: ['mistake', 'unnatural'] }, same: { type: 'integer' } })), gaps: list(obj({ heard: str, word: str, german: str, sentence: str })), good: list({ type: 'integer' }), more: { type: 'boolean' }, fit: { type: 'string', enum: ['below', 'at', 'above'] }, reply: str });
 export const betterSystem = (step: number, before: Weak[], mother: string) => `Somebody learning German, whose first language is ${mother}, spoke or wrote German. Show what was wrong, and how a native speaker would say it.
 Their level is: ${talkAt(step)}
+The measure is the German people really talk in daily life, not the German of books. Perfekt for what happened, "hab", "von meinem Bruder" or "wegen dem Regen" are fine: never change them. If they tell something in a Präteritum that nobody uses when talking, such as "ich sah" or "wir aßen", that is correct but "unnatural", and "natural" has the Perfekt. War, hatte, es gab and modal verbs in the Präteritum are natural.
 - pairs: at most 4. Real mistakes come first, the ones that disturb most in daily life. Only if there is room left, add sentences that are correct but that nobody would say like that.${before.length ? ' Mistakes they made before, listed below, matter most.' : ''} "said" is the sentence, or the part of it needed to understand the mistake, copied exactly. Two mistakes in different sentences are two pairs. "kind" is "mistake" if it is wrong German: a wrong form, word, word order, a missing word a word that means something else, something carried over word for word from their own language, or a correct sentence that says something other than what they clearly meant. It is "unnatural" only if the sentence is correct as it stands. Never call a mistake unnatural to be polite. "natural" is the correct version, for a mistake with as few changes as possible, so that the person sees exactly what was wrong; for an unnatural sentence, what a native speaker would say, equally simple. If everything is fine, return an empty list.
 - gaps: at most 4 words they did not know in German and said in another language instead, usually English or ${mother}. The phone listens for German only, so in speech such a word arrives as German words that sound similar and make no sense there. "heard_again", if it is there, is the same recording put through speech recognition for other languages. Most of that is nonsense, because they were speaking German. But where the German makes no sense, and another hearing has a word in the same place that sounds similar and fits what they were saying, that is the word they really said. Only clear cases. Names, brands and words that are also common in German, like "Meeting", are not gaps. "heard" is what stands in "said" in its place, copied exactly. "word" is the word they said, copied exactly from the hearing that has it. "german" is the German word in dictionary form, nouns with article. "sentence" is their whole thought in natural German with this word, as simple as their level. A gap is not a mistake: never put the words in "heard" into a pair. If something else is wrong in that sentence, quote only the other part.
 - same: the number of the earlier mistake that this one repeats: the same thing goes wrong in the same way, even if the sentence is a different one, so that somebody who had really learned the earlier one would not have made this one. If you hesitate, or there is none, 0.

@@ -6,8 +6,8 @@ import type { AppState } from './useApp';
 import { Art, Btn, Title, TabTop, c, s } from './ui';
 import { Steps } from './parts';
 import { placeOf, testDue, UNITS, unitsOn } from './plan';
-import { unitSkill } from './Unit';
-import { dayKey, enough, PARTS, partsThisWeek, partsToday, place, weekAt, weekOf } from './week';
+import { stages, unitSkill } from './Unit';
+import { dayKey, enough, PARTS, partsThisWeek, partsToday, place, weekAt, weekOf, wordsOver } from './week';
 
 export type Go = 'topic' | 'unit' | 'reread' | 'test' | 'report' | 'meet';
 
@@ -15,7 +15,7 @@ export type Go = 'topic' | 'unit' | 'reread' | 'test' | 'report' | 'meet';
 export function Today({ app, t, begin, toWords, toTexts, go }: { app: AppState; t: T; go: (page: Go) => void; begin: (steps: Step[], free: boolean) => void; toWords: () => void; toTexts: () => void }) {
   const { width, height } = useWindowDimensions();
   const now = new Date();
-  const { reviews, fresh } = todayQueue(app.words, now);
+  const { reviews, fresh } = todayQueue(app.words, now, wordsOver(app.days, now));
   const due = [...reviews, ...fresh];
   const cards = freeQueue(app.words, 'mixed', now);
   const week = weekOf(now);
@@ -74,11 +74,7 @@ export function Today({ app, t, begin, toWords, toTexts, go }: { app: AppState; 
         <Art scene={now_.scene} low={now_.scene === 'think'} />
         <Title max={height < 640 ? 40 : 60} width={width - 64}>{now_.title}</Title>
         {now_.text ? <Text style={[s.p, s.mid]}>{now_.text}</Text> : null}
-        {!now_.plain && (unitDone || app.task === 'open' || app.writing) ? <Steps steps={[
-          { label: t.stepWords, done: !due.length, now: !!due.length && !pack?.half && !open },
-          { label: UNITS[at].mode === 'read' ? t.stepRead : t.stepListen, done: unitDone || !!pack?.half, now: (open || !due.length) && !unitDone && !pack?.half },
-          { label: skill === 'write' ? t.stepWrite : t.stepSpeak, done: unitDone, now: !unitDone && !!pack?.half },
-        ]} /> : <View style={{ height: 6 }} />}
+        {!now_.plain && (unitDone || app.task === 'open' || app.writing) ? <Steps steps={stages(t, at, !due.length, unitDone || !!pack?.half, unitDone, open || !!pack?.half)} /> : <View style={{ height: 6 }} />}
         <Btn kind={now_.calm ? 'plain' : 'main'} big label={now_.act.label} onPress={now_.act.go} />
         {now_.second ? <Btn kind="quiet" label={now_.second.label} onPress={now_.second.go} /> : null}
       </ScrollView>

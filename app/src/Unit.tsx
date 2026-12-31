@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Feel } from './Feel';
 import { Text, useWindowDimensions } from 'react-native';
 import { needsWords } from './level';
-import { Page, useBack } from './parts';
+import { Page, Steps, useBack } from './parts';
 import { skillOf, UNITS, type Text as Story } from './plan';
 import { Retell, Talk } from './Speak';
 import type { T } from './strings';
@@ -26,7 +26,7 @@ export function Unit({ app, t, close }: { app: AppState; t: T; close: () => void
   const leave = useRef(() => {});
   leave.current = () => app.inUnit(false);
   if (asking) return <Feel t={t} done={(f) => { if (f) app.felt(asking.at, f); setAsking(null); if (asking.last) setEnded(true); else close(); }} />;
-  if (ended) return <End app={app} t={t} before={before} close={close} />;
+  if (ended) return <End app={app} t={t} before={before} n={pack!.done.length} close={close} />;
   const unit = pack && UNITS[pack.done.length];
   if (!unit) return null;
   const story = easier ?? pack.texts[pack.done.length];
@@ -42,7 +42,7 @@ export function Unit({ app, t, close }: { app: AppState; t: T; close: () => void
   return <Write {...props} own={unit.task === 'opinion'} ask={unit.task === 'message' ? pack.message : pack.opinion} topic={pack.topic} words={words} />;
 }
 
-function End({ app, t, before, close }: { app: AppState; t: T; /** The parts done before this one. */ before: number; close: () => void }) {
+function End({ app, t, before, n, close }: { app: AppState; t: T; /** The parts done before this one. */ before: number; /** Which unit it was. */ n: number; close: () => void }) {
   const { width } = useWindowDimensions();
   const [prize, setPrize] = useState(false);
   const [bored, setBored] = useState(false);
@@ -60,7 +60,8 @@ function End({ app, t, before, close }: { app: AppState; t: T; /** The parts don
       <Top right={counted && card <= CARDS.length ? t.dayDone(card, all - (card - 1) * PARTS) : undefined} />
       <Page color={c.rose} foot={<Btn kind="main" big label={won ? t.toCard : counted && full ? t.finish : t.next} onPress={won ? () => setPrize(true) : close} />}>
         <Art scene={counted ? 'lift' : 'week-18'} pop={counted} />
-        <Title max={52} width={width - 64}>{!counted ? t.stillWords : full ? t.todayTitle : t.partTitle}</Title>
+        <Title max={52} width={width - 64}>{!counted ? t.stillWords(app.leftToday()) : full ? t.todayTitle : t.partTitle}</Title>
+        {counted ? null : <><Text style={[s.p, s.mid]}>{t.thenCounts}</Text><Steps steps={stages(t, n, false, true, true)} /></>}
         {counted && !full ? <Text style={[s.p, s.mid]}>{t.partsToday(perDay(pace) - partsToday(app.days, now))}</Text> : null}
         {bored ? <Text style={[s.p, s.mid]}>{t.boredOk}</Text> : <Btn kind="quiet" label={t.bored} onPress={() => { app.bored(); setBored(true); }} />}
       </Page>
@@ -73,4 +74,10 @@ export function Reread({ app, t, close }: { app: AppState; t: T; close: () => vo
   const story = pack?.texts[pack.done.length - (pack.half ? 0 : 1)];
   return story ? <Understand app={app} t={t} story={story} mode="listen" again close={close} done={close} /> : null;
 }
+/** The three stages of a part, the same wherever they are shown. `busy`: the unit goes before the words that are left. */
+export const stages = (t: T, n: number, words: boolean, understood: boolean, used: boolean, busy = false) => {
+  const now = !understood && (busy || words) ? 1 : understood && !used ? 2 : words ? 3 : 0;
+  return [t.stepWords, UNITS[Math.min(n, UNITS.length - 1)].mode === 'read' ? t.stepRead : t.stepListen, unitSkill(n) === 'write' ? t.stepWrite : t.stepSpeak]
+    .map((label, i) => ({ label, done: [words, understood, used][i], now: now === i }));
+};
 export const unitSkill = (n: number) => skillOf(UNITS[Math.min(n, UNITS.length - 1)].task);

@@ -202,7 +202,7 @@ export function Understand({ app, t, story, mode, label, done, close, test, agai
               <German left size={26}>{meaning?.word ?? word.text}</German>
               {meaning ? <><Text style={s.p}>{meaning.german}</Text><Text style={s.soft}>{meaning.portuguese}</Text></> : problem ? <Text style={s.bad}>{problem}</Text> : <Text style={s.p}>{t.asking}</Text>}
               <Row>
-                {meaning ? <Btn label={kept.includes(meaning.word) ? t.kept : t.keep} disabled={kept.includes(meaning.word)} color={c.card} onPress={() => { app.add(meaning.word, story.title); setKept([...kept, meaning.word]); }} /> : null}
+                {meaning ? <Btn label={kept.includes(meaning.word) ? t.kept : t.keep} disabled={kept.includes(meaning.word)} color={c.card} onPress={() => { app.add(meaning.word, story.title, word?.from); setKept([...kept, meaning.word]); }} /> : null}
                 <Btn label={t.back} color={c.card} onPress={closeWord} />
               </Row>
             </View>

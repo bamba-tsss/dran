@@ -80,7 +80,7 @@ export function Better({ app, t, at, request, source, skill, note, done }: { ski
             {g.sentence ? <Text style={s.p}>{g.sentence}</Text> : null}
             <Row>
               <Btn label={t.hear} color={c.card} onPress={() => say(g.sentence || g.german)} />
-              <Btn label={kept.includes(g.german) ? t.kept : t.keep} disabled={kept.includes(g.german)} color={c.card} onPress={() => { app.add(g.german, t.gapFrom); setKept([...kept, g.german]); }} />
+              <Btn label={kept.includes(g.german) ? t.kept : t.keep} disabled={kept.includes(g.german)} color={c.card} onPress={() => { app.add(g.german, t.gapFrom, g.sentence); setKept([...kept, g.german]); }} />
             </Row>
           </View>
         ))}

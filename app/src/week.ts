@@ -5,7 +5,9 @@ export const WEEKS = 50;
 export const CARDS_FOR_A_DAY = 10;
 
 /** `done` holds the day of every finished part, so a day with two parts is in it twice. */
-export type Days = { done: string[]; day: string; count: number };
+export type Days = { done: string[]; day: string; count: number;
+  /** The last day on which the words were finished before the text was opened. What is added later that day waits until tomorrow, so a finished stage never opens again. */
+  words?: string };
 export const NO_DAYS: Days = { done: [], day: '', count: 0 };
 
 export const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -46,6 +48,10 @@ export const perDay = (pace: Pace) => (pace > 7 ? 2 : 1);
 export const enough = (days: Days, pace: Pace, now: Date) => partsToday(days, now) >= perDay(pace) || partsThisWeek(days, now) >= pace;
 /** When the last card is won at this pace, counted from what is really left. */
 export const finish = (days: Days, pace: Pace, now: Date) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + Math.ceil((Math.max(0, ALL - days.done.length) / pace) * 7));
+
+/** The text is being opened. With no word left, the words of this day are over. */
+export const closeWords = (days: Days, left: number, now: Date): Days => (left || days.words === dayKey(now) ? days : { ...days, words: dayKey(now) });
+export const wordsOver = (days: Days, now: Date) => days.words === dayKey(now);
 
 /** One more answer today. */
 export function addAnswer(days: Days, now: Date): Days {

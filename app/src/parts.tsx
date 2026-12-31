@@ -39,7 +39,7 @@ export const Steps = ({ steps }: { steps: { label: string; done: boolean; now: b
     {steps.map((x) => (
       <View key={x.label} style={{ flex: 1, gap: 6 }}>
         <View style={{ height: 10, borderRadius: 5, backgroundColor: x.done ? c.ink : c.card }} />
-        <Text maxFontSizeMultiplier={1.2} style={[s.mid, { fontFamily: x.now ? font.strong : font.text, fontSize: 15, lineHeight: 20, color: c.ink }]}>{x.label}</Text>
+        <Text maxFontSizeMultiplier={1.2} style={[s.mid, { fontFamily: x.now ? font.strong : font.text, fontSize: 15, lineHeight: 20, color: c.ink }]}>{x.done ? `${x.label} ✓` : x.label}</Text>
       </View>
     ))}
   </View>

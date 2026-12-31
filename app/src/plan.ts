@@ -8,6 +8,8 @@ export type Question = { ask: string; options: string[]; right: number };
 export type Text = { title: string; lines: Line[]; questions: Question[]; words: string[];
   /** How hard it was written. Missing in texts from before the app adapted. */
   step?: number;
+  /** In the German of books, because the person asked for it. False: as people talk. Missing in texts from before the app knew the difference. */
+  written?: boolean;
   /** Rewritten, because the first version was too hard. */
   easier?: boolean };
 export type Pack = {

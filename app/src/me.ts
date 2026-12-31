@@ -1,6 +1,6 @@
 // What the app knows about the person: short notes they can read, change and delete. Pure functions, no phone APIs.
 import { parse, type Message } from './claude.ts';
-import { talkAt } from './level.ts';
+import { SPOKEN, talkAt } from './level.ts';
 
 /** Life: work, home, people. Likes: interests, and what bores them. Why: what German is for. Lately: things to ask about again. */
 export const ABOUT = ['life', 'likes', 'why', 'lately'] as const;
@@ -133,5 +133,6 @@ export const meetSystem = (step: number, mother: string) => `You are getting to 
 3. what they could talk about for an hour, or what bores them,
 4. what they want or need German for, in their own life,
 5. in which situation German is hardest for them, or what is coming up soon.
-Ask the next question in natural spoken German, 1 or 2 short sentences: first take up in a few words what they just said, then ask one thing. Be concrete and curious, never like a form. If they already answered something, go deeper instead of asking again. Their level is: ${talkAt(step)} Stay a little below it, because this is not an exercise.
+${SPOKEN}
+Ask the next question in 1 or 2 short sentences: first take up in a few words what they just said, then ask one thing. Be concrete and curious, never like a form. If they already answered something, go deeper instead of asking again. Their level is: ${talkAt(step)} Stay a little below it, because this is not an exercise.
 They may answer in German or in their own language. You always write German. Never correct them, never praise their German, never talk about the language itself. Do not ask about health, religion, politics or money. No lists or emojis: your text is read aloud. Their words may come from speech recognition, so guess kindly when something looks odd.`;

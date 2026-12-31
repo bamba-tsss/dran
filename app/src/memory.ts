@@ -47,8 +47,9 @@ function step(w: Word, side: Side): Step {
   return { id: w.id, side, kind: side === 'understand' ? (odd ? 'listen' : 'read') : odd ? 'write' : 'recall' };
 }
 
-/** Reviews first, then today's share of new words, oldest capture first. */
-export function todayQueue(words: Word[], now: Date): { reviews: Step[]; fresh: Step[] } {
+/** Reviews first, then today's share of new words, oldest capture first. `over`: the words of this day are finished, and nothing is added to them. */
+export function todayQueue(words: Word[], now: Date, over = false): { reviews: Step[]; fresh: Step[] } {
+  if (over) return { reviews: [], fresh: [] };
   const reviews = words
     .filter((w) => w.info && w.startedAt && !seenToday(w, now))
     .flatMap((w) => {
@@ -60,8 +61,8 @@ export function todayQueue(words: Word[], now: Date): { reviews: Step[]; fresh: 
     .map((x) => x.s);
   const started = words.filter((w) => w.startedAt && sameDay(w.startedAt, now)).length;
   const fresh = words
-    // A word from today's text waits until tomorrow, so the day's list does not grow while it is done.
-    .filter((w) => w.info && !w.startedAt && !(w.fromApp && sameDay(w.addedAt, now)))
+    // A word from a text, given or marked today, waits until tomorrow, so the day's list does not grow while it is done.
+    .filter((w) => w.info && !w.startedAt && !((w.fromApp || w.from) && sameDay(w.addedAt, now)))
     // The person's own words go first.
     .sort((a, b) => Number(!!a.fromApp) - Number(!!b.fromApp) || a.addedAt.localeCompare(b.addedAt))
     .slice(0, reviews.length > TOO_MANY ? 0 : Math.max(0, NEW_PER_DAY - started))

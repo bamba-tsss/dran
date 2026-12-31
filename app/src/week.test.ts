@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addAnswer, ALL, cardsWon, closeDay, dayKey, enough, finish, firstMonday, mondayOf, NO_DAYS, partsThisWeek, partsToday, place, startYear, weekOf, type Days } from './week.ts';
+import { todayQueue, type Word } from './memory.ts';
+import { addAnswer, ALL, cardsWon, closeDay, closeWords, dayKey, enough, finish, firstMonday, mondayOf, NO_DAYS, partsThisWeek, partsToday, place, startYear, weekOf, wordsOver, type Days } from './week.ts';
 
 const words = (d: Days, now: Date, left: number, free: boolean) => closeDay(addAnswer(d, now), now, left, free, 0, true);
 const having = (n: number, day = '2027-01-05'): Days => ({ ...NO_DAYS, done: Array<string>(n).fill(day) });
@@ -71,4 +72,19 @@ test('a faster pace ends sooner, counted from what is left', () => {
   assert.equal(dayKey(finish(NO_DAYS, 5, now)), '2027-12-16');
   assert.equal(dayKey(finish(having(240), 10, now)), '2027-01-07');
   assert.equal(dayKey(finish(having(ALL + 9), 5, now)), '2026-12-31');
+});
+test('words finished before the text stay finished, whatever is added later that day', () => {
+  const now = new Date(2027, 0, 5, 10);
+  const new_ = (id: string, more: object = {}): Word => ({ id, typed: id, place: '', addedAt: now.toISOString(), forgot: 0, info: { word: id, plural: '', german: 'g', portuguese: 'p', sentences: [{ text: 'a x', hit: 'x' }] }, ...more });
+  const left = (list: Word[], d: Days, at = now) => { const q = todayQueue(list, at, wordsOver(d, at)); return q.reviews.length + q.fresh.length; };
+  // Words done, text opened, then words marked and heard, the text used: the part counts at once.
+  const d = closeWords(NO_DAYS, left([], NO_DAYS), now);
+  const list = [new_('markiert', { from: 'Ein Satz.' }), new_('gehört')];
+  assert.equal(left(list, d), 0);
+  assert.equal(closeDay(d, now, left(list, d), false, 1, false).done.length, 1);
+  assert.equal(left(list, d, new Date(2027, 0, 6, 10)), 2);
+  // Words that were left when the text was opened are still left afterwards, and marked ones do not join them.
+  const early = closeWords(NO_DAYS, left(list, NO_DAYS), now);
+  assert.equal(left(list, early), 1);
+  assert.equal(closeDay(early, now, left(list, early), false, 1, false).done.length, 0);
 });

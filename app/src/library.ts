@@ -1,8 +1,8 @@
 // Texts outside the week: brought by the person, long ones to listen to, and those of past weeks. Pure functions, no phone APIs.
 import { ClaudeError, parse, say } from './claude.ts';
-import { paceAt, START, styleAt, TOP } from './level.ts';
+import { paceAt, SPOKEN, START, styleAt, TOP } from './level.ts';
 import { countWords, type Line, type Text } from './plan.ts';
-import { obj, list, readText, str, TEXT, WHO, CAST } from './teach.ts';
+import { obj, list, readText, str, TEXT, WHEN_WRITTEN, WHO, WRITTEN_FIELD, CAST } from './teach.ts';
 
 export type Kept = {
   id: string; at: string;
@@ -50,7 +50,7 @@ export const LENGTHS = [5, 10] as const;
 /** About 140 words a minute, at the speed the person hears. */
 export const minutesOf = (x: Text, step: number) => Math.max(1, Math.round(countWords(x.lines.map((l) => l.text).join(' ')) / (140 * paceAt(step))));
 export const wordsFor = (minutes: number, step: number) => Math.round((minutes * 140 * paceAt(step)) / 50) * 50;
-export const LONG_SCHEMA = obj(TEXT);
+export const LONG_SCHEMA = obj({ ...WRITTEN_FIELD, ...TEXT });
 export const LONG_SYSTEM = `You write something to listen to for a language app. ${WHO}
 ${CAST}
 
@@ -59,7 +59,9 @@ Choose the form that suits the topic best, and not always the same one: two of t
 "earlier_titles" are the last ones: bring something new.
 "about_reader", if it is there, is what we know about this person. Let it guide the topic, the places and the angle, but never put them into the text and never tell their life back to them.
 It must hold somebody who only listens: begin in the middle of something, one thread, short scenes or thoughts, little surprises on the way, a real ending. Say important things twice in different words, as people do when they talk. Say who speaks or where we are in the words themselves. No headings, lists, numbers in a row or brackets. If something is told as a fact, it must be true and widely known: invent no statistics, studies or quotes.
-Language: natural, modern spoken German that fits "level". The listener should know about 95 percent of the words, and useful new words come back several times. Never explain grammar and never sound like a textbook.
+Language: German that fits "level". ${SPOKEN}
+The listener should know about 95 percent of the words, and useful new words come back several times. Never explain grammar and never sound like a textbook.
+- written: ${WHEN_WRITTEN}
 - title: 2 to 6 words.
 - lines: the text in order, as paragraphs of at most 5 sentences. "who" is the speaker if two people talk, otherwise "". Never more than two speakers, and never the speaker's name at the start of the text of a line. No markup.
 - questions: 3 questions in German, no harder than the text: one about the beginning, one about the middle, one about the end, with 3 short options each. "right" is the index of the correct one, starting at 0. They must not be answerable without the text.

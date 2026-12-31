@@ -19,6 +19,8 @@ The teacher is an AI, Claude, and it says so.
 - **Your progress.** You next to yourself: last week, the last test, the last time you got this wrong.
 
 You acquire the language by using it. You hear, read, speak and write real German, and nobody explains grammar.
+It is the German people talk: "ich hab sie gesehen", not "ich sah sie". Want the German of books? Name it as your topic, for
+example "Ich will Kant lesen", or bring the text itself.
 It is for people from A2 to C1, not for the very first words. No ads, no account and no server: you bring your own Claude key.
 
 *Du bist dran* means "it is your turn". *Dranbleiben* means "to keep at it".
@@ -138,7 +140,7 @@ npm run typecheck
 | `app/src/plan.ts`, `week.ts`, `memory.ts` | The rules: units, parts, cards, pace, words. No screens, covered by tests |
 | `app/src/me.ts` | What the app knows about you: the notes, their rules, and what Claude is asked to note |
 | `app/src/weak.ts` | Mistakes that come back, and when they count as mastered |
-| `app/src/level.ts`, `startTest.ts` | The level per skill, and the first test |
+| `app/src/level.ts`, `startTest.ts` | The level per skill, what counts as spoken German, and the first test |
 | `app/src/Welcome.tsx` | The first four cards a new person sees |
 | `app/src/ears.ts`, `voice.ts` | Listening and speaking, and hearing a recording again in other languages |
 | `app/src/remind.ts`, `notify.ts` | When to remind, and the reminder on the phone |

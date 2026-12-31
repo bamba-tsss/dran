@@ -14,6 +14,15 @@ export const TOP = 8;
 /** The middle of B1, where everybody starts. */
 export const START = 4;
 
+/** The German of the whole app, unless somebody asks for written German. Books are full of another one, so it has to be said. */
+export const SPOKEN = `Write German the way people in Germany really talk today, not the way books, newspapers or textbooks write it. This holds for stories and narration too: tell them as somebody tells a friend what happened.
+- What happened is told in the Perfekt: "Ich hab sie gestern gesehen", "Dann ist er einfach gegangen", never "Ich sah sie", "Dann ging er". Only the verbs people really use in the Präteritum when they talk stay in it: war, hatte, the modal verbs (wollte, konnte, musste, sollte, durfte), es gab, and now and then wusste, dachte, fand, meinte, stand, saß, lag, or ging and kam in fixed phrases such as "es ging nicht". When it gets exciting, people switch to the present: "Ich mach die Tür auf, und da steht er." Do not write "hat gesagt" after every line of dialogue: often it is clear who speaks.
+- Sentences are built as in speech: one thought after the other. No long nested sentences, no chains of nouns, no participles in front of a noun, no "jedoch", "sowie", "welcher", "dessen" or "da" for "weil". "Das Auto von meinem Bruder", not "das Auto meines Bruders". "Ich würde gehen", not "ich ginge".
+- Small words such as doch, mal, halt, ja, eigentlich and schon stand where a native speaker would say them, and short forms such as "hab", "gibt's" or "was" for "etwas" are welcome. Do not overdo either. No dialect, no youth slang, no swearing.
+The level says how rich and how fast the German is, never that it becomes bookish: a high level is a clever, quick, funny person talking.`;
+/** Only when somebody asked for it: to read Kant one day, one has to meet it. */
+export const WRITTEN = 'Written German, because the reader asked for it: the language of good books and newspapers, with the Präteritum for telling, the Genitiv, and sentences built for the eye. The level still says how hard it may be.';
+
 /** What a text looks like on each step. */
 const TEXTS = [
   'A2: 90 to 120 words. Sentences of 5 to 9 words with one idea each. Only the most common everyday words, no idioms.',
@@ -22,8 +31,8 @@ const TEXTS = [
   'B1: 200 to 260 words. Natural everyday sentences of mixed length. Everyday words and a few common idioms.',
   'strong B1: 240 to 300 words. Longer sentences now and then, more exact words, common idioms, some things only hinted at.',
   'B2: 280 to 340 words. Varied sentences, exact and also abstract words, idioms, irony, opinions between the lines.',
-  'strong B2: 320 to 380 words. The German of a good magazine or a quick talk between friends, with nothing simplified.',
-  'C1: 360 to 420 words. The German of a newspaper essay or a novel: exact, idiomatic, playful, with long sentences next to very short ones, and much that is meant but not said.',
+  'strong B2: 320 to 380 words. The German of adults among themselves, quick and exact, with nothing simplified.',
+  'C1: 360 to 420 words. Exact, idiomatic, playful German with rare words, longer sentences next to very short ones, and much that is meant but not said.',
 ];
 /** What the person says and writes, and is spoken to with, on each step. */
 const TALKS = [

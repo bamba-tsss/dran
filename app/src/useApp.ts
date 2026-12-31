@@ -15,7 +15,7 @@ import { heardIn, lacking, otherEars, speechRequest, type Gap, type Said } from 
 import { BETTER_SCHEMA, betterSystem, freeSystem, LOOKUP_SCHEMA, lookupSystem, PACK_SCHEMA, PACK_SYSTEM, packRequest, readBetter, readMeaning, readPack, readRewrite, readTopics, recent, REWRITE_SCHEMA, REWRITE_SYSTEM, rewriteRequest, STEP_SCHEMA, STEP_SYSTEM, talkSystem, TOPICS_SCHEMA, TOPICS_SYSTEM, topicsRequest } from './teach';
 import { paceAs } from './voice';
 import { compareWith, focus } from './weak';
-import { addAnswer, closeDay, dayKey, firstMonday, NO_DAYS, startYear, type Days, type Pace } from './week';
+import { addAnswer, closeDay, closeWords, dayKey, firstMonday, NO_DAYS, startYear, wordsOver, type Days, type Pace } from './week';
 
 export type Settings = { lang: Lang; cap: number; month: string; spent: number; topics?: string[]; boring?: string[]; later?: string; reportSeen?: number; folder?: string; backups?: string[]; backupAt?: string; backupFailed?: boolean; laterBackup?: string; laterMeet?: string; places?: Record<string, unknown>; talk?: OpenTalk; free?: OpenTalk;
   /** The Monday of week 1. Missing only until the welcome is over. */ start?: string; /** The card of the welcome that is open. */ welcome?: number;
@@ -139,7 +139,7 @@ export function useApp() {
   const about = () => known(now.current.me, new Date());
   const mother = () => motherOf(now.current.me);
   const putDays = (d: Days) => { now.current.days = d; putItem('days', d); showDays(d); };
-  const leftToday = () => { const { reviews, fresh } = todayQueue(now.current.words, new Date()); return reviews.length + fresh.length; };
+  const leftToday = () => { const { reviews, fresh } = todayQueue(now.current.words, new Date(), wordsOver(now.current.days, new Date())); return reviews.length + fresh.length; };
   const addLog = (e: Omit<Entry, 'at'>) => {
     const last = now.current.log.at(-1)?.at;
     // Two entries in the same moment must not overwrite each other.
@@ -157,12 +157,12 @@ export function useApp() {
     putItem(`log:${at}`, now.current.log.find((e) => e.at === at));
     showLog(now.current.log);
   };
-  const rewrite = async (x: Text, step: number, whole = false) => readRewrite((await call(MODEL, { system: REWRITE_SYSTEM, messages: user(rewriteRequest(x, step, whole)), maxTokens: whole ? 24000 : 10000, schema: REWRITE_SCHEMA })).text, x, step);
+  const rewrite = async (x: Text, step: number, whole = false, own = false) => readRewrite((await call(MODEL, { system: REWRITE_SYSTEM, messages: user(rewriteRequest(x, step, whole, own)), maxTokens: whole ? 24000 : 10000, schema: REWRITE_SCHEMA })).text, x, step);
 
   // Both run by themselves and stay silent when they fail: the exercises work without them.
   const inUnit = useRef(false);
   const tuning = useRef(false);
-  /** The next text was written days ago. If the person's step has moved since, it moves too, as long as nobody has opened it. */
+  /** The next text was written days ago. If the person's step has moved since, it moves too, as long as nobody has opened it. So does one from before the app wrote as people talk. */
   const tune = async () => {
     const p = packNow();
     const i = p ? p.done.length + (p.half ? 1 : 0) : 0;
@@ -170,7 +170,7 @@ export function useApp() {
     if (!p || !x || !apiKey || tuning.current || inUnit.current || x.easier) return;
     const step = levels(now.current.log)[UNITS[i].mode];
     const opened = () => placeOf('text', x.title) in (now.current.settings.places ?? {});
-    if ((x.step ?? START) === step || opened()) return;
+    if (((x.step ?? START) === step && x.written !== undefined) || opened()) return;
     tuning.current = true;
     try {
       const y = await rewrite(x, step);
@@ -342,7 +342,7 @@ export function useApp() {
     /** The whole text on the person's level. The real one stays behind it. */
     easierText: async (id: string): Promise<Text> => {
       const k = textNow(id)!;
-      const easy = { ...await rewrite(k.text, Math.max(1, stepOf(k, levels(now.current.log).read) - 2), true), easier: true };
+      const easy = { ...await rewrite(k.text, Math.max(1, stepOf(k, levels(now.current.log).read) - 2), true, k.from === 'own'), easier: true };
       const still = textNow(id);
       if (still) putText({ ...still, easy });
       return easy;
@@ -366,7 +366,8 @@ export function useApp() {
     dropNote: (id: string) => putMe(dropFact(now.current.me, id)),
     wipeNotes: () => putMe(wipe(now.current.me)),
     log, level, addLog, measuring, pack: packNow(), task: taskNow(), writing, packProblem,
-    add: (typed: string, place: string) => putWord({ id: `${Date.now()}`, typed: typed.trim(), place: place.trim(), addedAt: new Date().toISOString(), info: null, forgot: 0 }),
+    /** `from`: the sentence it stood in, when it comes from a text or a correction. */
+    add: (typed: string, place: string, from?: string) => putWord({ id: `${Date.now()}`, typed: typed.trim(), place: place.trim(), ...(from ? { from } : {}), addedAt: new Date().toISOString(), info: null, forgot: 0 }),
     /** Words marked in a text, all at once. Words already on the cards are left out. */
     addMarked: (list: { text: string; from: string }[], place: string) => {
       const time = Date.now();
@@ -388,7 +389,7 @@ export function useApp() {
       if (s.retry) return;
       const at = new Date();
       putWord(applyGrade(w, s.side, grade, at));
-      const { reviews, fresh } = todayQueue(now.current.words, at);
+      const { reviews, fresh } = todayQueue(now.current.words, at, wordsOver(now.current.days, at));
       close(addAnswer(now.current.days, at), at, reviews.length + fresh.length, free);
     },
     topics: async () => readTopics((await call(MODEL, { system: TOPICS_SYSTEM, messages: user(topicsRequest(now.current.settings.topics ?? [], now.current.settings.boring ?? [], about())), maxTokens: 4000, schema: TOPICS_SCHEMA })).text),
@@ -432,7 +433,13 @@ export function useApp() {
       close(now.current.days, at, leftToday(), false);
     },
     /** While a text is open it is not exchanged. Afterwards the next one may be. */
-    inUnit: (yes: boolean) => { inUnit.current = yes; if (!yes) tune(); },
+    inUnit: (yes: boolean) => {
+      inUnit.current = yes;
+      if (!yes) { tune(); return; }
+      const d = closeWords(now.current.days, leftToday(), new Date());
+      if (d !== now.current.days) putDays(d);
+    },
+    leftToday,
     felt: (at: string, feel: Feel) => patchLog(at, { feel }),
     /** The same text, two steps easier, for somebody who is lost in it. */
     easier: (x: Text) => rewrite(x, Math.max(1, (x.step ?? START) - 2)),

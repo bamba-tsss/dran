@@ -1,6 +1,6 @@
 // Asks Claude to complete captured words: what it means, its article and plural, sentences to meet it in.
 import { parse } from './claude.ts';
-import { talkAt } from './level.ts';
+import { SPOKEN, talkAt } from './level.ts';
 import type { Info, Word } from './memory.ts';
 
 const obj = (properties: Record<string, unknown>) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
@@ -20,6 +20,8 @@ For each entry, return its id and:
 - german: what it means, in one short sentence of very simple German, without using the word itself.
 - translation: the natural translation of that meaning into ${mother}, in a few words.
 - sentences: 4 different sentences a native speaker would really say, in different everyday situations, 5 to 14 words each. Apart from the word itself, use only words that are easy on this level. Make the meaning guessable from the situation. If a place was noted, set the first sentence there.${about.length ? ` Where it comes naturally, let one of the four come from a life like theirs: ${JSON.stringify(about)}.` : ''} "hit" is the part of the sentence that is the word, copied exactly as it appears there; for separable verbs, copy the conjugated part.
+
+The sentences are spoken German. ${SPOKEN} If the word itself belongs to written German, let the sentence show where one meets it.
 
 If a word has several meanings, use the one that fits the note, otherwise the most common. Never mention grammar.`;
 
